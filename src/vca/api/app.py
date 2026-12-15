@@ -15,7 +15,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from pydantic import BaseModel, Field, field_validator
 
 from vca.api.engine import Engine, EngineStartupError
@@ -24,6 +24,7 @@ from vca.api.storage import MAX_UPLOAD_BYTES, RunStore, UploadError, validate_up
 from vca.explain.build import text_layers
 from vca.explain.student import VERSION, explain_record
 from vca.outputs.braille import braille_output
+from vca.outputs.narration import render_narration, system_voices
 from vca.outputs.spice import SpiceRequest, available, simulate
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -319,3 +320,30 @@ def calculate(request: SpiceRequest):
         return simulate(request)
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from None
+
+
+class NarrationRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+    voice: str = Field(min_length=1, max_length=100)
+
+
+@app.get("/api/narration/voices")
+def narration_voices():
+    return system_voices()
+
+
+@app.post("/api/narration")
+def narration(request: NarrationRequest):
+    try:
+        audio = render_narration(request.text, request.voice)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+    except (OSError, subprocess.SubprocessError):
+        raise HTTPException(
+            status_code=503, detail="The selected voice could not generate audio."
+        ) from None
+    return Response(
+        audio,
+        media_type="audio/wav",
+        headers={"Cache-Control": "private, max-age=86400"},
+    )

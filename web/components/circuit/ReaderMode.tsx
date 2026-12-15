@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useId, type ReactNode } from "react";
 import { AudioBar } from "@/components/ui/AudioBar";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
@@ -83,12 +83,14 @@ export function ReaderMode({
   const [announcement, setAnnouncement] = useState("");
   const [pictureVisible, setPictureVisible] = useState(true);
   const [largerOpen, setLargerOpen] = useState(false);
-  const audio = useLessonAudio();
-  const { play, stop } = audio;
+  const audio = useLessonAudio("en", true);
+  const { play, stop, prefetch } = audio;
+  const voiceSelectId = useId();
   const [waiting, setWaiting] = useState(false);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingIndex = useRef<number | null>(null);
   const pausedSpeech = useRef(false);
+  const continueReading = useRef(false);
   const [canSpeak, setCanSpeak] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -128,6 +130,7 @@ export function ReaderMode({
     pendingIndex.current = null;
     pausedSpeech.current = false;
     stop();
+    continueReading.current = andSpeak;
     if (!narration.length) return;
     const clamped = Math.max(0, Math.min(narration.length - 1, index));
     const item = narration[clamped];
@@ -135,24 +138,28 @@ export function ReaderMode({
     setHighlightIds(item.components);
     setAnnouncement(item.text);
     if (andSpeak) {
+      const upcoming = narration[clamped + 1];
+      if (upcoming) prefetch({ text: upcoming.text, lang: "en" });
       play({ text: item.text, lang: "en" }, () => {
-        if (clamped >= narration.length - 1) return;
+        if (!continueReading.current || clamped >= narration.length - 1) return;
         pendingIndex.current = clamped + 1;
         setWaiting(true);
         advanceTimer.current = setTimeout(() => navigate(clamped + 1, { andSpeak: true }), 2500);
       });
     }
-  }, [narration, play, stop, clearAdvance]);
+  }, [narration, play, stop, prefetch, clearAdvance]);
 
   function playPause() {
     if (audio.playing || waiting) {
       pausedSpeech.current = audio.playing;
+      continueReading.current = false;
       clearAdvance();
       audio.pause();
     } else if (pendingIndex.current !== null) {
       goTo(pendingIndex.current, { andSpeak: true });
     } else if (pausedSpeech.current) {
       pausedSpeech.current = false;
+      continueReading.current = true;
       audio.resume();
     } else {
       goTo(followIndex ?? 0, { andSpeak: true });
@@ -161,6 +168,24 @@ export function ReaderMode({
 
   function repeat() {
     goTo(followIndex ?? 0, { andSpeak: true });
+  }
+
+  function testVoice() {
+    continueReading.current = false;
+    clearAdvance();
+    pendingIndex.current = null;
+    pausedSpeech.current = false;
+    setFollowIndex(null);
+    setHighlightIds([]);
+    const text = "This is the selected reading voice. I will read your circuit explanation clearly.";
+    setAnnouncement(text);
+    play({ text, lang: "en" });
+  }
+
+  function changeReadingVoice(id: string) {
+    audio.changeVoice(id);
+    const upcoming = narration[(followIndex ?? -1) + 1];
+    if (upcoming) prefetch({ text: upcoming.text, lang: "en" });
   }
 
   function changeRate(delta: number) {
@@ -219,7 +244,7 @@ export function ReaderMode({
       <h2>{t("listener.nowSpeaking")}</h2>
       {audio.voiceUnavailable && (
         <p role="alert">
-          Read aloud could not start. Select Resume to retry, or check that an English voice is installed.
+          Could not play the selected voice. Try Test voice or choose another reading voice.
         </p>
       )}
       <p className={styles.announcement} aria-live="polite" role="status">
@@ -243,18 +268,55 @@ export function ReaderMode({
               <Button variant="primary" onClick={() => goTo(0, { andSpeak: true })}>Start reading</Button>
             )}
             <BrailleDownload circuit={circuit} />
-            <label className={styles.voiceField}>
-              Reading voice
-              <select value={audio.selectedVoiceId} onChange={(event) => audio.changeVoice(event.target.value)}
-                disabled={audio.availableVoices.length === 0}>
-                {audio.availableVoices.length === 0 && <option value="">Browser default</option>}
-                {audio.availableVoices.map((voice) => (
-                  <option key={voiceId(voice)} value={voiceId(voice)}>{voice.name} ({voice.lang})</option>
-                ))}
-              </select>
-            </label>
           </div>
-          {explanationControls}
+          <div className={styles.voiceField}>
+            <label htmlFor={voiceSelectId}>Reading voice</label>
+            <select id={voiceSelectId} value={audio.selectedVoiceId}
+              onChange={(event) => changeReadingVoice(event.target.value)}
+              disabled={audio.availableVoices.length === 0}>
+              {audio.availableVoices.length === 0 && <option value="">Browser default</option>}
+              {audio.availableVoices.map((voice) => (
+                <option key={voiceId(voice)} value={voiceId(voice)}>{voice.name} ({voice.lang})</option>
+              ))}
+            </select>
+            <Button variant="secondary" onClick={testVoice}>Test voice</Button>
+          </div>
+          {nowSpeaking}
+          {(canSpeak || audio.availableVoices.some((voice) => voice.voiceURI?.startsWith("native:"))) && (
+            <AudioBar
+              className={styles.inlineAudio}
+              playing={audio.playing || waiting}
+              idleLabel={followIndex === null && !announcement ? "Play" : "Resume"}
+              hideCaption
+              caption={announcement || t("audio.idle")}
+              onPlayPause={playPause}
+              onRepeat={repeat}
+              onSlower={() => changeRate(-RATE_STEP)}
+              onFaster={() => changeRate(RATE_STEP)}
+            />
+          )}
+          <section className={styles.follow} aria-label={t("listener.follow.title")}>
+            <h2>{t("listener.follow.title")}</h2>
+            <div className={styles.followButtons}>
+              <Button
+                variant="secondary"
+                onClick={() => goTo((followIndex ?? 0) - 1, { andSpeak: audio.playing || waiting })}
+                disabled={followIndex === null || followIndex === 0}
+              >
+                {t("listener.follow.previous")}
+              </Button>
+              <Button variant="primary" disabled={followIndex !== null && followIndex >= narration.length - 1} onClick={() => goTo((followIndex ?? -1) + 1, { andSpeak: audio.playing || waiting || followIndex === null })}>
+                {followIndex === null ? t("listener.follow.start") : t("listener.follow.next")}
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => followIndex !== null && goTo(followIndex)}
+                disabled={followIndex === null}
+              >
+                {t("listener.follow.whereAmI")}
+              </Button>
+            </div>
+          </section>
           <Tabs
             className={styles.tabs}
             label={t("listener.tabs.label")}
@@ -307,30 +369,7 @@ export function ReaderMode({
             ]}
           />
 
-          {nowSpeaking}
 
-          <section className={styles.follow} aria-label={t("listener.follow.title")}>
-            <h2>{t("listener.follow.title")}</h2>
-            <div className={styles.followButtons}>
-              <Button
-                variant="secondary"
-                onClick={() => goTo((followIndex ?? 0) - 1, { andSpeak: audio.playing || waiting })}
-                disabled={followIndex === null || followIndex === 0}
-              >
-                {t("listener.follow.previous")}
-              </Button>
-              <Button variant="primary" disabled={followIndex !== null && followIndex >= narration.length - 1} onClick={() => goTo((followIndex ?? -1) + 1, { andSpeak: audio.playing || waiting || followIndex === null })}>
-                {followIndex === null ? t("listener.follow.start") : t("listener.follow.next")}
-              </Button>
-              <Button
-                variant="secondary"
-                onClick={() => followIndex !== null && goTo(followIndex)}
-                disabled={followIndex === null}
-              >
-                {t("listener.follow.whereAmI")}
-              </Button>
-            </div>
-          </section>
         </div>
 
         <div className={styles.rightCol}>
@@ -360,17 +399,7 @@ export function ReaderMode({
         <DiagramOverlay circuit={circuit} highlightIds={highlightIds} />
       </Dialog>
 
-      {canSpeak && (
-        <AudioBar
-          className={flowLayout ? styles.inlineAudio : undefined}
-          playing={audio.playing || waiting}
-          caption={announcement || t("audio.idle")}
-          onPlayPause={playPause}
-          onRepeat={repeat}
-          onSlower={() => changeRate(-RATE_STEP)}
-          onFaster={() => changeRate(RATE_STEP)}
-        />
-      )}
+      {explanationControls}
     </div>
   );
 }

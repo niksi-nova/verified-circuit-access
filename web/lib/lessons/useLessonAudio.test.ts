@@ -1,4 +1,4 @@
-import { act, cleanup, renderHook } from "@testing-library/react";
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useLessonAudio } from "./useLessonAudio";
 
@@ -140,6 +140,47 @@ describe("useLessonAudio", () => {
     act(() => listeners.dispatchEvent(new Event("voiceschanged")));
     expect(result.current.selectedVoiceId).toBe("samantha");
     expect(result.current.availableVoices).toHaveLength(1);
+  });
+
+  it("plays the selected system voice as audio and honours Pause while audio is loading", async () => {
+    const nativeVoices = [
+      { name: "Samantha", lang: "en-US", voiceURI: "native:Samantha" },
+      { name: "Rishi", lang: "en-IN", voiceURI: "native:Rishi" },
+    ];
+    let finishLoading!: (value: object) => void;
+    const loading = new Promise<object>((resolve) => { finishLoading = resolve; });
+    const audioInstances: { play: ReturnType<typeof vi.fn>; pause: ReturnType<typeof vi.fn>; playbackRate: number }[] = [];
+    vi.stubGlobal("URL", Object.assign(class extends URL {}, {
+      createObjectURL: vi.fn(() => "blob:narration-test"), revokeObjectURL: vi.fn(),
+    }));
+    vi.stubGlobal("Audio", class {
+      playbackRate = 1;
+      play = vi.fn(() => Promise.resolve());
+      pause = vi.fn();
+      constructor() { audioInstances.push(this); }
+    });
+    const response = { ok: true, headers: new Headers({ "Content-Type": "audio/wav" }), blob: async () => new Blob(["x".repeat(100)]) };
+    const fetcher = vi.fn((url: string, options?: RequestInit) => {
+      if (url.endsWith("/voices")) return Promise.resolve({ ok: true, json: async () => nativeVoices });
+      const voice = JSON.parse(options!.body as string).voice;
+      return voice === "Samantha" ? loading : Promise.resolve(response);
+    });
+    vi.stubGlobal("fetch", fetcher);
+    const { result } = renderHook(() => useLessonAudio("en", true));
+    await waitFor(() => expect(result.current.selectedVoiceId).toBe("native:Samantha"));
+    act(() => result.current.play({ ...request, text: "A system narration sentence." }));
+    act(() => result.current.pause());
+    await act(async () => { finishLoading(response); await loading; });
+    expect(audioInstances).toHaveLength(0);
+    act(() => result.current.resume());
+    await waitFor(() => expect(audioInstances).toHaveLength(1));
+    expect(audioInstances[0].play).toHaveBeenCalled();
+    act(() => result.current.changeRate(0.25));
+    expect(audioInstances[0].playbackRate).toBe(1.25);
+    act(() => result.current.changeVoice("native:Rishi"));
+    await waitFor(() => expect(audioInstances).toHaveLength(2));
+    expect(fetcher.mock.calls.some(([, options]) => options && JSON.parse(options.body as string).voice === "Rishi")).toBe(true);
+    expect(synthesis.speak).not.toHaveBeenCalled();
   });
 
 });

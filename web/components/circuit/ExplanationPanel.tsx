@@ -32,12 +32,11 @@ export function ExplanationPanel({ circuit, review, onUpdate }: {
   const student = circuit.student_explanation;
   return <section className={styles.panel} aria-label="Student explanation">
     <div className={styles.head}>
-      <p>{student?.source === "gemini" ? "AI-arranged explanation; every statement is linked to the extracted circuit." : "Structured explanation from the extracted circuit."}</p>
+      <p>{student?.source === "gemini" ? "Explanation arranged from the extracted circuit." : "Explanation based on the extracted circuit."} Text, audio and braille share the same source; teacher review is still needed.</p>
       <Button variant="secondary" disabled={busy} onClick={() => update({})}>
         {busy ? "Preparing explanation…" : "Simplify explanation"}
       </Button>
     </div>
-    <p className={styles.note}>The displayed explanation, read aloud, text download and braille use the same source. Circuit connections still need teacher review.</p>
     {student?.status === "fallback" && <p role="status">The AI service was unavailable or its response did not pass the fact checks. The grounded offline explanation is shown.</p>}
     {busy && <p role="status">Updating the student text and braille…</p>}
     {error && <p role="alert">{error}</p>}

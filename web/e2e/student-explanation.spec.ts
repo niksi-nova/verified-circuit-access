@@ -42,6 +42,7 @@ test("grounded student text, narration, refresh and teacher labels work together
     } });
     window.addEventListener("finish-student-speech", () => current?.onend?.(new Event("end") as SpeechSynthesisEvent));
   });
+  await page.route("**/api/narration/voices", (route) => route.fulfill({ json: [] }));
   await page.route("**/api/health", (route) => route.fulfill({ json: { status: "ready" } }));
   await page.route("**/api/runs", (route) => route.fulfill({ json: [] }));
   await page.route(`**/api/runs/${run}`, (route) => route.fulfill({ json: { result: circuit, from_saved: true, saved_timestamp: "2026-12-15T00:00:00Z" } }));
@@ -78,8 +79,11 @@ test("grounded student text, narration, refresh and teacher labels work together
   await page.getByRole("button", { name: "Pause", exact: true }).click();
   await page.clock.runFor(5000);
   await expect(speaking).toHaveText(text);
+  const note = page.getByRole("region", { name: "Student explanation", exact: true });
+  const tabs = page.getByRole("tablist", { name: "Explanation layer", exact: true });
+  expect((await note.boundingBox())!.y).toBeGreaterThan((await tabs.boundingBox())!.y);
   await page.getByRole("button", { name: "Simplify explanation" }).click();
-  await expect(page.getByText(/AI-arranged explanation/)).toBeVisible();
+  await expect(page.getByText(/Explanation arranged from the extracted circuit/)).toBeVisible();
   await page.getByRole("radio", { name: "Review (teacher)" }).click();
   await page.getByText("Confirm labels from the drawing", { exact: true }).click();
   await page.getByRole("textbox", { name: "Drawing label for C1" }).fill("VBIAS");
@@ -95,4 +99,40 @@ test("grounded student text, narration, refresh and teacher labels work together
   await page.getByRole("button", { name: "Start reading", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-spoken-voice", "Rishi");
   expect(errors).toEqual([]);
+});
+
+test("system voice changes produce playable audio in the selected voice", async ({ page, request }) => {
+  const inventory = await request.get("/api/narration/voices");
+  const voices: { name: string; voiceURI: string }[] = inventory.ok() ? await inventory.json() : [];
+  test.skip(!voices.some((voice) => voice.name === "Samantha") || !voices.some((voice) => voice.name === "Rishi"), "Local macOS system voices are not installed.");
+  const circuits: Circuit[] = JSON.parse(await readFile(path.resolve("../demo/data/circuits.json"), "utf8"));
+  const circuit = circuits.find((entry) => entry.id === "015")!;
+  await page.route("**/api/health", (route) => route.fulfill({ json: { status: "ready" } }));
+  await page.route("**/api/runs", (route) => route.fulfill({ json: [] }));
+  await page.route(`**/api/runs/${run}`, (route) => route.fulfill({ json: { result: circuit, from_saved: true, saved_timestamp: "2026-12-15T00:00:00Z" } }));
+  await page.addInitScript(() => {
+    const original = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      return original.call(this).then(() => {
+        document.documentElement.dataset.mediaStarts = String(Number(document.documentElement.dataset.mediaStarts ?? 0) + 1);
+      });
+    };
+  });
+  await page.goto(`/try?run=${run}`);
+  const chooser = page.getByRole("combobox", { name: "Reading voice" });
+  await expect(chooser).toHaveValue("native:Samantha");
+  for (const voice of ["Samantha", "Rishi"]) {
+    const starts = await page.evaluate(() => Number(document.documentElement.dataset.mediaStarts ?? 0));
+    const responseEvent = page.waitForResponse((response) => response.url().endsWith("/api/narration") && response.request().method() === "POST");
+    await chooser.selectOption(`native:${voice}`);
+    await page.getByRole("button", { name: "Test voice", exact: true }).click();
+    const response = await responseEvent;
+    expect(response.request().postDataJSON().voice).toBe(voice);
+    expect(response.ok()).toBe(true);
+    const bytes = await response.body();
+    expect(bytes.subarray(0, 4).toString()).toBe("RIFF");
+    expect(bytes.length).toBeGreaterThan(4096);
+    await expect.poll(() => page.evaluate(() => Number(document.documentElement.dataset.mediaStarts ?? 0))).toBeGreaterThan(starts);
+    await expect(page.getByRole("region", { name: "Now speaking" }).getByRole("alert")).toHaveCount(0);
+  }
 });

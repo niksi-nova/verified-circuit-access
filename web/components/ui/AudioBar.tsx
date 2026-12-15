@@ -2,12 +2,14 @@ import { Button } from "@/components/ui/Button";
 import { FasterIcon, PauseIcon, PlayIcon, RepeatIcon, SlowerIcon } from "@/components/ui/icons";
 import styles from "./AudioBar.module.css";
 
-/** Bottom audio control bar for built-in voice mode. Presentational: the
+/** Audio control bar for built-in voice mode. Presentational: the
  * caller supplies state and handlers so it can sit on top of either the
  * Web Speech API (lib/speech.ts) or a screen-reader-only layout where
  * these controls are hidden entirely. */
 export function AudioBar({
   className,
+  hideCaption = false,
+  idleLabel = "Resume",
   playing,
   caption,
   onPlayPause,
@@ -16,6 +18,8 @@ export function AudioBar({
   onFaster,
 }: {
   className?: string;
+  hideCaption?: boolean;
+  idleLabel?: "Play" | "Resume";
   playing: boolean;
   caption: string;
   onPlayPause: () => void;
@@ -25,16 +29,16 @@ export function AudioBar({
 }) {
   return (
     <div className={`${styles.bar} ${className ?? ""}`} role="group" aria-label="Audio controls">
-      <p className={styles.caption} aria-live="polite">
+      {!hideCaption && <p className={styles.caption} aria-live="polite">
         {caption}
-      </p>
+      </p>}
       <div className={styles.controls}>
         <Button variant="icon" onClick={onSlower} aria-label="Slower">
           <SlowerIcon />
         </Button>
-        <Button variant="primary" onClick={onPlayPause} aria-label={playing ? "Pause" : "Resume"}>
+        <Button variant="primary" onClick={onPlayPause} aria-label={playing ? "Pause" : idleLabel}>
           {playing ? <PauseIcon /> : <PlayIcon />}
-          {playing ? "Pause" : "Resume"}
+          {playing ? "Pause" : idleLabel}
         </Button>
         <Button variant="icon" onClick={onRepeat} aria-label="Repeat">
           <RepeatIcon />

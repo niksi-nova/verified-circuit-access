@@ -218,8 +218,9 @@
 }
 
 .voiceField {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
   gap: var(--space-xs);
   min-width: 0;
   max-width: 100%;
@@ -231,7 +232,7 @@
   width: 100%;
   max-width: 22rem;
   min-width: 0;
-  min-height: 44px;
+  min-height: 48px;
   padding: var(--space-xs) var(--space-sm);
   font: inherit;
   color: var(--color-ink);
@@ -249,4 +250,9 @@
   .flowLayout .diagramPane {
     max-height: calc(100dvh - 9rem);
   }
+}
+
+@media (max-width: 600px) {
+  .voiceField { grid-template-columns: minmax(0, 1fr) max-content; }
+  .voiceField label { grid-column: 1 / -1; }
 }

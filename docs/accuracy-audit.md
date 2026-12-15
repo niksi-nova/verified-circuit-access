@@ -144,3 +144,10 @@ remembers the selection in this browser. English narration prefers Samantha
 when available, with compatible installed voices as fallbacks; neutral pitch
 and the existing speed controls are retained. Voice availability and sound
 depend on the browser and operating system.
+
+On macOS, result narration now uses the local system voice to generate PCM WAV
+audio. This makes the selected voice independent of the browser's speech
+synthesis voice mapping. Other platforms use the browser voices. **Test voice**
+previews the selection; playback controls and Now speaking are above the text,
+with the source note and Simplify control in a compact footer. Upcoming
+narration is prefetched to preserve prompt automatic continuation.

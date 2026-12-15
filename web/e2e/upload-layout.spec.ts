@@ -51,8 +51,10 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 800, height: 600 
     await expect(audio).toBeAttached();
     expect(await audio.evaluate((el) => getComputedStyle(el).position)).toBe("static");
     const audioBox = await audio.boundingBox();
-    const followBox = await page.getByRole("region", { name: "Follow the wire" }).boundingBox();
-    expect(audioBox!.y).toBeGreaterThanOrEqual(followBox!.y + followBox!.height);
+    const textTabs = await page.getByRole("tablist", { name: "Explanation layer" }).boundingBox();
+    const speakingBox = await nowSpeaking.boundingBox();
+    expect(audioBox!.y).toBeGreaterThanOrEqual(speakingBox!.y + speakingBox!.height);
+    expect(audioBox!.y + audioBox!.height).toBeLessThanOrEqual(textTabs!.y);
     await expectNoHorizontalOverflow(page);
     await page.getByRole("button", { name: "Analyse another image" }).scrollIntoViewIfNeeded();
     expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);

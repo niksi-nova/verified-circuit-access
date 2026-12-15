@@ -66,9 +66,6 @@ export function CircuitClient({
 
   const content = (
     <>
-      {mode !== "reader" && (
-        <ExplanationPanel circuit={circuit} review={mode === "review"} onUpdate={setCircuit} />
-      )}
       <ShortcutsDialog open={shortcutsDialogOpen} onOpenChange={setShortcutsDialogOpen} />
       {mode === "reader" ? (
         <ReaderMode
@@ -117,6 +114,9 @@ export function CircuitClient({
             </table>
           </aside>
         </div>
+      )}
+      {mode !== "reader" && (
+        <ExplanationPanel circuit={circuit} review={mode === "review"} onUpdate={setCircuit} />
       )}
     </>
   );
