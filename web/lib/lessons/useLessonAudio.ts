@@ -11,6 +11,19 @@ export interface PlayRequest {
   lang: "en" | "kn";
 }
 
+/** `HTMLMediaElement.play()` is specified to return a Promise, but not
+ * every environment honours that (jsdom returns undefined outright) —
+ * wrap it so a missing/throwing implementation is treated the same as
+ * a rejection instead of crashing the caller. */
+function safePlay(audio: HTMLAudioElement): Promise<void> {
+  try {
+    const result = audio.play();
+    return result instanceof Promise ? result : Promise.reject(new Error("play() did not return a promise"));
+  } catch (error) {
+    return Promise.reject(error instanceof Error ? error : new Error(String(error)));
+  }
+}
+
 /** Audio-file-first, speech-synthesis-fallback playback for lessons:
  * tries the manifest mp3 named by `url` (when given); if it fails to
  * load (file not committed, or missing for this step) or no url is
@@ -45,7 +58,21 @@ export function useLessonAudio() {
       const effectiveRate = rateOverride ?? rate;
       const speechLang = speechLangFor(request.lang);
 
+      let fellBack = false;
       const fallbackToSpeech = () => {
+        // Both the <audio> error event and the play() promise rejection
+        // can fire for the same failure — only act on the first.
+        if (fellBack) return;
+        fellBack = true;
+        // The audio element that got us here (404, unsupported source,
+        // autoplay rejection, ...) is unusable — clear it so pause/
+        // resume/changeRate route to speechSynthesis instead of
+        // retrying .play()/.pause() on a broken element.
+        if (audioRef.current) {
+          audioRef.current.onerror = null;
+          audioRef.current.onended = null;
+          audioRef.current = null;
+        }
         if (!speechSupported()) {
           setVoiceUnavailable(true);
           setPlaying(false);
@@ -76,7 +103,7 @@ export function useLessonAudio() {
       };
       audio.onerror = fallbackToSpeech;
       audioRef.current = audio;
-      audio.play().then(
+      safePlay(audio).then(
         () => setPlaying(true),
         () => fallbackToSpeech(),
       );
@@ -92,13 +119,25 @@ export function useLessonAudio() {
 
   const resume = useCallback(() => {
     if (audioRef.current) {
-      void audioRef.current.play();
-      setPlaying(true);
+      const current = audioRef.current;
+      safePlay(current).then(
+        () => setPlaying(true),
+        () => {
+          // The element turned out to be unplayable after all (a
+          // delayed error, or the browser rejecting a stale element).
+          // There is no paused speechSynthesis utterance to resume in
+          // this case — restart playback from scratch instead of
+          // leaving it stuck.
+          if (audioRef.current === current) audioRef.current = null;
+          if (lastRequest.current) play(lastRequest.current, onEndRef.current ?? undefined);
+          else setPlaying(false);
+        },
+      );
     } else if (lastRequest.current) {
       resumeSpeech();
       setPlaying(true);
     }
-  }, []);
+  }, [play]);
 
   const repeat = useCallback(() => {
     if (lastRequest.current) play(lastRequest.current, onEndRef.current ?? undefined);
