@@ -1,3 +1,5 @@
+
+import { Localized } from "@/lib/i18n/Localized";
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { ScreenShell } from "@/components/ScreenShell";
 import { LibraryList, type CircuitSummary } from "@/components/LibraryList";
@@ -5,7 +7,7 @@ import { dataAvailable, getAllCircuits } from "@/lib/data";
 
 export default function LibraryPage() {
   if (!dataAvailable()) {
-    return (
+    return <Localized>{(
       <ScreenShell header={<ScreenHeader brand back={{ href: "/", label: "Home" }} />}>
         <h1>Library</h1>
         <p>
@@ -14,7 +16,7 @@ export default function LibraryPage() {
           <code>npm run sync-data</code> (or rely on the symlink).
         </p>
       </ScreenShell>
-    );
+    )}</Localized>;
   }
 
   const circuits = getAllCircuits();
@@ -24,9 +26,9 @@ export default function LibraryPage() {
     flaggedCount: c.flagged_count,
   }));
 
-  return (
+  return <Localized>{(
     <ScreenShell header={<ScreenHeader brand back={{ href: "/", label: "Home" }} />}>
       <LibraryList circuits={summaries} />
     </ScreenShell>
-  );
+  )}</Localized>;
 }

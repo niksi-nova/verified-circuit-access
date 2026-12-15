@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import * as RadixDialog from "@radix-ui/react-dialog";
 import type { ReactNode } from "react";
 import { CloseIcon } from "@/components/ui/icons";
@@ -18,7 +20,7 @@ export function Dialog({
   children: ReactNode;
   describedBy?: string;
 }) {
-  return (
+  return <Localized>{(
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
       <RadixDialog.Portal>
         <RadixDialog.Overlay className={styles.overlay} />
@@ -33,5 +35,5 @@ export function Dialog({
         </RadixDialog.Content>
       </RadixDialog.Portal>
     </RadixDialog.Root>
-  );
+  )}</Localized>;
 }

@@ -88,7 +88,7 @@ export interface Circuit {
   image_url?: string;
   student_explanation?: {
     version: number;
-    language: "en";
+    language: "en" | "kn";
     source: string;
     model: string | null;
     status: "offline" | "accepted" | "fallback";

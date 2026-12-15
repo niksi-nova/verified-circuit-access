@@ -1,3 +1,5 @@
+
+import { Localized } from "@/lib/i18n/Localized";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import styles from "./Button.module.css";
 
@@ -15,7 +17,7 @@ export function Button({
   children?: ReactNode;
   className?: string;
 } & ButtonHTMLAttributes<HTMLButtonElement>) {
-  return (
+  return <Localized>{(
     <button
       type="button"
       className={`${styles.button} ${styles[variant]} ${className ?? ""}`}
@@ -24,5 +26,5 @@ export function Button({
       {icon}
       {children}
     </button>
-  );
+  )}</Localized>;
 }

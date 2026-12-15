@@ -1,3 +1,5 @@
+
+import { Localized } from "@/lib/i18n/Localized";
 import { Button } from "@/components/ui/Button";
 import { FasterIcon, PauseIcon, PlayIcon, RepeatIcon, SlowerIcon } from "@/components/ui/icons";
 import styles from "./AudioBar.module.css";
@@ -27,7 +29,7 @@ export function AudioBar({
   onSlower: () => void;
   onFaster: () => void;
 }) {
-  return (
+  return <Localized>{(
     <div className={`${styles.bar} ${className ?? ""}`} role="group" aria-label="Audio controls">
       {!hideCaption && <p className={styles.caption} aria-live="polite">
         {caption}
@@ -48,5 +50,5 @@ export function AudioBar({
         </Button>
       </div>
     </div>
-  );
+  )}</Localized>;
 }

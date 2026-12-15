@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import * as RadixTabs from "@radix-ui/react-tabs";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
@@ -45,7 +47,7 @@ export function Tabs({
     return () => window.removeEventListener("keydown", handleKey);
   }, [items, numberKeyShortcuts, onValueChange]);
 
-  return (
+  return <Localized>{(
     <RadixTabs.Root value={value} onValueChange={onValueChange} className={`${styles.root} ${className ?? ""}`}>
       <RadixTabs.List className={styles.list} aria-label={label}>
         {items.map((item) => (
@@ -61,5 +63,5 @@ export function Tabs({
         </RadixTabs.Content>
       ))}
     </RadixTabs.Root>
-  );
+  )}</Localized>;
 }

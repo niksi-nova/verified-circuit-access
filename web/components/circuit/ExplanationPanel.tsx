@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useState } from "react";
 import { api } from "@/lib/engine";
 import type { Circuit } from "@/lib/types";
@@ -30,7 +32,7 @@ export function ExplanationPanel({ circuit, review, onUpdate }: {
   }
 
   const student = circuit.student_explanation;
-  return <section className={styles.panel} aria-label="Student explanation">
+  return <Localized>{<section className={styles.panel} aria-label="Student explanation">
     <div className={styles.head}>
       <p>{student?.source === "gemini" ? "Explanation arranged from the extracted circuit." : "Explanation based on the extracted circuit."} Text, audio and braille share the same source; teacher review is still needed.</p>
       <Button variant="secondary" disabled={busy} onClick={() => update({})}>
@@ -58,5 +60,5 @@ export function ExplanationPanel({ circuit, review, onUpdate }: {
         <Button type="submit" variant="primary" disabled={busy}>Save checked labels</Button>
       </form>
     </details>}
-  </section>;
+  </section>}</Localized>;
 }

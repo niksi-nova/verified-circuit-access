@@ -1,3 +1,5 @@
+
+import { Localized } from "@/lib/i18n/Localized";
 import type { LessonReview } from "@/lib/lessons/schema";
 import { CheckIcon, DocumentIcon } from "@/components/ui/icons";
 import styles from "./LessonStamp.module.css";
@@ -8,7 +10,7 @@ import styles from "./LessonStamp.module.css";
  * borrow that language. */
 export function LessonStamp({ review }: { review: LessonReview }) {
   const checked = Boolean(review.english_reviewed_by && review.kannada_reviewed_by);
-  return (
+  return <Localized>{(
     <span className={`${styles.wrap} ${checked ? styles.checked : ""}`}>
       <span className={styles.stamp}>
         {checked ? <CheckIcon width={16} height={16} /> : <DocumentIcon width={16} height={16} />}
@@ -18,5 +20,5 @@ export function LessonStamp({ review }: { review: LessonReview }) {
         {checked ? `Checked by ${review.english_reviewed_by}` : "Not yet checked by a teacher"}
       </span>
     </span>
-  );
+  )}</Localized>;
 }

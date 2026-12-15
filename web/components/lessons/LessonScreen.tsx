@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { ScreenShell } from "@/components/ScreenShell";
 import { LessonStamp } from "@/components/lessons/LessonStamp";
@@ -20,7 +22,7 @@ export function LessonScreen({
   const purpose = lesson.steps.find((s) => s.kind === "purpose");
   const figureAlt = purpose ? localize(purpose.text, locale).text : title;
 
-  return (
+  return <Localized>{(
     <ScreenShell
       header={
         <ScreenHeader
@@ -32,5 +34,5 @@ export function LessonScreen({
     >
       <LessonReader lesson={lesson} figureSrc={figureSrc} figureAlt={figureAlt} />
     </ScreenShell>
-  );
+  )}</Localized>;
 }

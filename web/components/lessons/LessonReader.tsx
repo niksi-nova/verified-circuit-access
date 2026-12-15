@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AudioBar } from "@/components/ui/AudioBar";
 import { Button } from "@/components/ui/Button";
@@ -167,15 +169,15 @@ export function LessonReader({
 
   function renderStepText(text: { en: string; kn: string }, key: string) {
     const localized = localize(text, locale);
-    return (
+    return <Localized>{(
       <p key={key} className={styles.checkText}>
         {localized.text}
         {localized.usedFallback && <span className={styles.voiceWarning}> (English — ಕನ್ನಡ not yet available)</span>}
       </p>
-    );
+    )}</Localized>;
   }
 
-  return (
+  return <Localized>{(
     <div className={styles.layout}>
       <div className={styles.columns}>
         <div className={styles.leftCol}>
@@ -292,5 +294,5 @@ export function LessonReader({
         onFaster={() => audio.changeRate(RATE_STEP)}
       />
     </div>
-  );
+  )}</Localized>;
 }

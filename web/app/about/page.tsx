@@ -1,8 +1,10 @@
+
+import { Localized } from "@/lib/i18n/Localized";
 import { ScreenHeader } from "@/components/ScreenHeader";
 import styles from "./page.module.css";
 
 export default function AboutPage() {
-  return (
+  return <Localized>{(
     <div className={styles.page}>
       <ScreenHeader back={{ href: "/", label: "Home" }} title="About" />
       <div className={styles.wrap}>
@@ -54,5 +56,5 @@ export default function AboutPage() {
         </p>
       </div>
     </div>
-  );
+  )}</Localized>;
 }

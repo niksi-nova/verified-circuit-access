@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="176" viewBox="0 0 176 176">
+  <g opacity="0.24">
+    <path d="M-58 30H48V74H118V30H224M48 118H118V162M-5 118H22V92" fill="none" stroke="#808080" stroke-width="1.5" />
+    <g fill="#808080">
+      <circle cx="48" cy="30" r="3.5" />
+      <circle cx="118" cy="74" r="3.5" />
+      <circle cx="48" cy="118" r="3.5" />
+      <circle cx="118" cy="118" r="3.5" />
+    </g>
+  </g>
+</svg>

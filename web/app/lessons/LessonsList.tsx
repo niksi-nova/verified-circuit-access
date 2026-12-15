@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useState } from "react";
 import Link from "next/link";
 import { Tabs } from "@/components/ui/Tabs";
@@ -20,7 +22,7 @@ export function LessonsList({ lessonsByLevel }: { lessonsByLevel: Record<LessonL
   const { locale } = useI18n();
   const levels: LessonLevel[] = ["easy", "medium", "hard"];
 
-  return (
+  return <Localized>{(
     <div className={styles.wrap}>
       <Tabs
         className={styles.levelTabs}
@@ -48,5 +50,5 @@ export function LessonsList({ lessonsByLevel }: { lessonsByLevel: Record<LessonL
         }))}
       />
     </div>
-  );
+  )}</Localized>;
 }

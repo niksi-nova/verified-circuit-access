@@ -24,6 +24,7 @@ from vca.api.storage import MAX_UPLOAD_BYTES, RunStore, UploadError, validate_up
 from vca.explain.build import text_layers
 from vca.explain.student import VERSION, explain_record
 from vca.outputs.braille import braille_output
+from vca.outputs.localization import translate_text
 from vca.outputs.narration import render_narration, system_voices
 from vca.outputs.spice import SpiceRequest, available, simulate
 
@@ -347,3 +348,45 @@ def narration(request: NarrationRequest):
         media_type="audio/wav",
         headers={"Cache-Control": "private, max-age=86400"},
     )
+
+
+class KannadaTranslationRequest(BaseModel):
+    texts: list[str] = Field(min_length=1, max_length=100)
+
+    @field_validator("texts")
+    @classmethod
+    def bounded_text(cls, texts: list[str]) -> list[str]:
+        if any(len(text) > 2000 for text in texts) or sum(map(len, texts)) > 40000:
+            raise ValueError("Translation request is too large")
+        return texts
+
+
+@app.post("/api/localization/kannada")
+def kannada_translation(payload: KannadaTranslationRequest):
+    translations = {}
+    unavailable = []
+    for text in dict.fromkeys(payload.texts):
+        try:
+            translations[text] = translate_text(text)
+        except (OSError, ValueError, RuntimeError, KeyError):
+            translations[text] = text
+        if translations[text] == text and re.search(r"[A-Za-z]", text):
+            unavailable.append(text)
+    return {"translations": translations, "unavailable": unavailable}
+
+
+class LocalizedBrailleRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=100000)
+
+
+@app.post("/api/localization/kannada/braille")
+def kannada_braille(payload: LocalizedBrailleRequest):
+    try:
+        from vca.outputs.braille import translate
+
+        return translate(payload.text, "kn.tbl")
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        raise HTTPException(
+            status_code=503,
+            detail="Kannada braille is unavailable on this installation.",
+        ) from None

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { STIX_Two_Text, Atkinson_Hyperlegible, Spline_Sans_Mono, Noto_Sans_Kannada, Lexend } from "next/font/google";
 import "./globals.css";
 import { ThemeInitScript } from "@/components/ThemeInitScript";
-import { CircuitTraceBackground } from "@/components/ui/CircuitTraceBackground";
+import { Localized } from "@/lib/i18n/Localized";
 import { I18nProvider } from "@/lib/i18n";
 
 const heading = STIX_Two_Text({
@@ -60,11 +60,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         <ThemeInitScript />
-        <CircuitTraceBackground fixed />
         <I18nProvider>
-          <a href="#main" className="skip-link">
+          <Localized><a href="#main" className="skip-link">
             Skip to main content
-          </a>
+          </a></Localized>
           <main id="main">{children}</main>
         </I18nProvider>
       </body>

@@ -1,3 +1,5 @@
+
+import { Localized } from "@/lib/i18n/Localized";
 import { OutputStatus } from "@/components/OutputStatus";
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { getAllCircuits, getStatus } from "@/lib/data";
@@ -13,15 +15,15 @@ const EVALUATIONS_NOT_RUN = [
 
 function MetricsTable({ title, block }: { title: string; block: MetricsBlock }) {
   if (block === "not available") {
-    return (
+    return <Localized>{(
       <section>
         <h2>{title}</h2>
         <p>not available</p>
       </section>
-    );
+    )}</Localized>;
   }
   const entries = Object.entries(block).filter(([, v]) => typeof v !== "object");
-  return (
+  return <Localized>{(
     <section>
       <h2>{title}</h2>
       <table className={styles.table}>
@@ -35,14 +37,14 @@ function MetricsTable({ title, block }: { title: string; block: MetricsBlock }) 
         </tbody>
       </table>
     </section>
-  );
+  )}</Localized>;
 }
 
 export default function StatusPage() {
   const status = getStatus();
   const circuits = getAllCircuits();
 
-  return (
+  return <Localized>{(
     <div className={styles.page}>
       <ScreenHeader back={{ href: "/", label: "Home" }} title="Status" />
       <div className={styles.wrap}>
@@ -79,5 +81,5 @@ export default function StatusPage() {
       </ul>
       </div>
     </div>
-  );
+  )}</Localized>;
 }

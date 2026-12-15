@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
@@ -79,7 +81,7 @@ export function LibraryList({ circuits }: { circuits: CircuitSummary[] }) {
     }
   }
 
-  return (
+  return <Localized>{(
     <div className={styles.book}>
       <section className={styles.leftPage} aria-labelledby="library-heading">
         <div>
@@ -205,5 +207,5 @@ export function LibraryList({ circuits }: { circuits: CircuitSummary[] }) {
         </nav>
       </section>
     </div>
-  );
+  )}</Localized>;
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useEffect, useState } from "react";
 import * as Switch from "@radix-ui/react-switch";
 import { DiagramOverlay } from "@/components/circuit/DiagramOverlay";
@@ -60,7 +62,7 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
   const flaggedSet = new Set(flagged.map((c) => c.id));
   const missedErrors = evaluation?.true_error_component_ids.filter((id) => !flaggedSet.has(id));
 
-  return (
+  return <Localized>{(
     <div className={styles.layout}>
       <section className={styles.diagramPane} aria-hidden="true">
         <div className={styles.diagramHead}>
@@ -98,7 +100,7 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
           {flagged.map((c) => {
             const decision = review.components[c.id];
             const noteOpen = noteOpenFor === c.id;
-            return (
+            return <Localized key={c.id}>{(
               <li
                 key={c.id}
                 className={`${styles.part} ${styles.flaggedPart}`}
@@ -159,7 +161,7 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
                   </span>
                 )}
               </li>
-            );
+            )}</Localized>;
           })}
 
           {rest.map((c) => (
@@ -246,5 +248,5 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
         </p>
       </section>
     </div>
-  );
+  )}</Localized>;
 }

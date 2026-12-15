@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import * as Switch from "@radix-ui/react-switch";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -234,7 +236,7 @@ export function TryFlow() {
 
   const step = current && run ? 3 : busy || jobId ? 2 : 1;
 
-  return (
+  return <Localized>{(
     <ScreenShell
       scrollable
       header={
@@ -404,5 +406,5 @@ export function TryFlow() {
         </div>
       </div>
     </ScreenShell>
-  );
+  )}</Localized>;
 }

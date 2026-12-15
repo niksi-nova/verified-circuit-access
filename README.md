@@ -46,6 +46,23 @@ the six example caches with fresh CPU results. The interface labels saved
 results and offers **Run again**. Older saved analyses need a fresh run to
 generate the newer outputs.
 
+## Kannada
+
+Choose **ಕನ್ನಡ** in the header to switch pages, accessible labels, lessons and
+circuit explanations. Interface messages, all prepared lesson content and the
+standard circuit explanation templates are translated locally. Component IDs,
+connection references and numerical values stay unchanged. Text downloads and
+Liblouis Kannada braille (`kn.tbl`) use the displayed Kannada explanation.
+Read-aloud uses an installed Kannada voice; it reports when no suitable voice
+is available instead of reading Kannada with an English voice.
+
+For prose outside the offline catalog, optionally set `SARVAM_API_KEY` in the
+project-root `.env` and restart the API. `SARVAM_TRANSLATE_MODEL` defaults to
+`sarvam-translate:v1`. Only untranslated text is sent to Sarvam; keys stay on
+the server. Translation responses that change protected IDs or values are
+rejected and the source text remains visible. No Gemini calls are used for
+translation. This does not replace a Kannada-speaking teacher's review.
+
 ## System architecture
 
 ```mermaid

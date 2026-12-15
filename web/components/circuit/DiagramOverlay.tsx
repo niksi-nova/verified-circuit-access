@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import type { Circuit } from "@/lib/types";
 import styles from "./DiagramOverlay.module.css";
 
@@ -20,7 +22,7 @@ export function DiagramOverlay({
   const width = circuit.image_width ?? 1000;
   const height = circuit.image_height ?? 1000;
 
-  return (
+  return <Localized>{(
     <div className={styles.wrap}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -41,7 +43,7 @@ export function DiagramOverlay({
             const flagged = c.flags.level === "needs check";
             const isCurrent = highlighted.has(c.id);
             const fontSize = Math.max(14, Math.min(c.bbox!.width, c.bbox!.height) * 0.3);
-            return (
+            return <Localized key={c.id}>{(
               <g key={c.id}>
                 <rect
                   x={c.bbox!.x}
@@ -64,9 +66,9 @@ export function DiagramOverlay({
                   {circuit.confirmed_labels?.[c.id] ?? c.id}
                 </text>
               </g>
-            );
+            )}</Localized>;
           })}
       </svg>
     </div>
-  );
+  )}</Localized>;
 }

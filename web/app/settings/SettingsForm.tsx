@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Tabs } from "@/components/ui/Tabs";
@@ -65,7 +67,7 @@ const PREVIEW_SENTENCE =
 
 export function SettingsForm() {
   const t = useT();
-  const { locale } = useI18n();
+  const { locale, text: translate } = useI18n();
   const voices = useVoices();
   const [tab, setTab] = useState("voice");
   const [theme, setTheme] = useState<Theme>("braille-press");
@@ -127,7 +129,7 @@ export function SettingsForm() {
         ? '"OpenDyslexic", var(--font-body)'
         : "var(--font-body)";
 
-  return (
+  return <Localized>{(
     <div className={styles.studio}>
       <div className={styles.left}>
         <Tabs
@@ -190,7 +192,7 @@ export function SettingsForm() {
                         <Button
                           variant="primary"
                           onClick={() => {
-                            speak(PREVIEW_SENTENCE, { rate: audio.rate });
+                            speak(translate(PREVIEW_SENTENCE), { rate: audio.rate, lang: locale === "kn" ? "kn-IN" : "en-IN" });
                             setStatus(`Playing sample at ${audio.rate.toFixed(1)}x speed.`);
                           }}
                         >
@@ -262,7 +264,7 @@ export function SettingsForm() {
                     <div className={styles.themeGrid} role="group" aria-label={t("settings.theme")}>
                       {THEMES.map((option) => {
                         const preview = THEME_PREVIEW[option];
-                        return (
+                        return <Localized key={option}>{(
                           <button
                             key={option}
                             type="button"
@@ -274,7 +276,7 @@ export function SettingsForm() {
                           >
                             {THEME_LABELS[option]}
                           </button>
-                        );
+                        )}</Localized>;
                       })}
                     </div>
                   </div>
@@ -425,5 +427,5 @@ export function SettingsForm() {
         </div>
       </aside>
     </div>
-  );
+  )}</Localized>;
 }

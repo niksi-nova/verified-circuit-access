@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useState, type FormEvent } from "react";
 import { api } from "@/lib/engine";
 import type { Circuit } from "@/lib/types";
@@ -16,7 +18,7 @@ export interface SpiceResult {
 }
 
 export function CalculationResult({ result }: { result: SpiceResult }) {
-  return (
+  return <Localized>{(
     <section aria-label="Calculation result">
       <p>Calculated by ngspice from values entered by the teacher.</p>
       <ul>
@@ -32,7 +34,7 @@ export function CalculationResult({ result }: { result: SpiceResult }) {
         <pre className={styles.deck}>{result.deck}</pre>
       </details>
     </section>
-  );
+  )}</Localized>;
 }
 
 export function Calculation({ circuit, result, onResult }: {
@@ -71,7 +73,7 @@ export function Calculation({ circuit, result, onResult }: {
     }
   }
 
-  return (
+  return <Localized>{(
     <details className={styles.calculation}>
       <summary>Add values to calculate</summary>
       {!netlist ? <p>Not run. Reanalyse the image or rebuild the Library to include its netlist.</p>
@@ -116,5 +118,5 @@ export function Calculation({ circuit, result, onResult }: {
       {error && <p role="alert">{error}</p>}
       {result && <CalculationResult result={result} />}
     </details>
-  );
+  )}</Localized>;
 }

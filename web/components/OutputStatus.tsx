@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useEffect, useState } from "react";
 import { api } from "@/lib/engine";
 
@@ -23,7 +25,7 @@ export function OutputStatus({ libraryBraille, libraryTactile }: {
     return () => { controller.abort(); clearTimeout(timer); };
   }, []);
 
-  return (
+  return <Localized>{(
     <section aria-labelledby="output-status">
       <h2 id="output-status">Output status</h2>
       <ul>
@@ -34,5 +36,5 @@ export function OutputStatus({ libraryBraille, libraryTactile }: {
           : "not run. The local simulator is unavailable."}</li>
       </ul>
     </section>
-  );
+  )}</Localized>;
 }

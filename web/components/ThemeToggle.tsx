@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useEffect, useState } from "react";
 import { applyTheme, readStoredTheme, THEME_LABELS, THEMES, type Theme } from "@/lib/theme";
 import styles from "./ThemeToggle.module.css";
@@ -21,7 +23,7 @@ export function ThemeToggle() {
     applyTheme(next);
   }
 
-  return (
+  return <Localized>{(
     <select
       className={styles.select}
       value={theme}
@@ -33,5 +35,5 @@ export function ThemeToggle() {
         </option>
       ))}
     </select>
-  );
+  )}</Localized>;
 }

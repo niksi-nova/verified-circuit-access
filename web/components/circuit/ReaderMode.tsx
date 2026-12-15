@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useCallback, useEffect, useMemo, useRef, useState, useId, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
@@ -9,7 +11,7 @@ import { voiceId } from "@/lib/narrationVoices";
 import { DiagramOverlay } from "@/components/circuit/DiagramOverlay";
 import { summarizeCircuit } from "@/lib/circuitSummary";
 import { followTheWireOrder } from "@/lib/followTheWire";
-import { useT } from "@/lib/i18n";
+import { useI18n, useT } from "@/lib/i18n";
 import { useLessonAudio } from "@/lib/lessons/useLessonAudio";
 import { plainName } from "@/lib/plainNames";
 import { isTypingTarget } from "@/lib/shortcuts";
@@ -42,7 +44,7 @@ function SentenceRow({
   onShowSource: (s: ExplanationSentence) => void;
 }) {
   const hasSource = sentence.components.length > 0 || sentence.nets.length > 0;
-  return (
+  return <Localized>{(
     <p className={styles.sentence}>
       <span>{sentence.text}</span>
       {hasSource && (
@@ -56,7 +58,7 @@ function SentenceRow({
         </button>
       )}
     </p>
-  );
+  )}</Localized>;
 }
 
 export function ReaderMode({
@@ -75,13 +77,14 @@ export function ReaderMode({
   explanationControls?: ReactNode;
 }) {
   const t = useT();
+  const { locale, text: translate } = useI18n();
   const [tab, setTab] = useState("overview");
   const [followIndex, setFollowIndex] = useState<number | null>(null);
   const [highlightIds, setHighlightIds] = useState<string[]>([]);
   const [announcement, setAnnouncement] = useState("");
   const [pictureVisible, setPictureVisible] = useState(true);
   const [largerOpen, setLargerOpen] = useState(false);
-  const audio = useLessonAudio("en", true);
+  const audio = useLessonAudio(locale, locale === "en");
   const { play, stop, prefetch } = audio;
   const voiceSelectId = useId();
   const [waiting, setWaiting] = useState(false);
@@ -108,8 +111,8 @@ export function ReaderMode({
         { text: section.title, components: [], nets: [] }, ...section.sentences,
       ]);
     }
-    return order.map((id) => ({ text: describeStep(circuit, id), components: [id], nets: [] }));
-  }, [circuit, order]);
+    return order.map((id) => ({ text: translate(describeStep(circuit, id)), components: [id], nets: [] }));
+  }, [circuit, order, translate]);
 
   const clearAdvance = useCallback(() => {
     if (advanceTimer.current !== null) clearTimeout(advanceTimer.current);
@@ -131,15 +134,15 @@ export function ReaderMode({
     setAnnouncement(item.text);
     if (andSpeak) {
       const upcoming = narration[clamped + 1];
-      if (upcoming) prefetch({ text: upcoming.text, lang: "en" });
-      play({ text: item.text, lang: "en" }, () => {
+      if (upcoming) prefetch({ text: upcoming.text, lang: locale });
+      play({ text: item.text, lang: locale }, () => {
         if (!continueReading.current || clamped >= narration.length - 1) return;
         pendingIndex.current = clamped + 1;
         setWaiting(true);
         advanceTimer.current = setTimeout(() => navigate(clamped + 1, { andSpeak: true }), 2500);
       });
     }
-  }, [narration, play, stop, prefetch, clearAdvance]);
+  }, [narration, play, stop, prefetch, clearAdvance, locale]);
 
   function playPause() {
     if (audio.playing || waiting) {
@@ -169,15 +172,15 @@ export function ReaderMode({
     pausedSpeech.current = false;
     setFollowIndex(null);
     setHighlightIds([]);
-    const text = "This is the selected reading voice. I will read your circuit explanation clearly.";
+    const text = translate("This is the selected reading voice. I will read your circuit explanation clearly.");
     setAnnouncement(text);
-    play({ text, lang: "en" });
+    play({ text, lang: locale });
   }
 
   function changeReadingVoice(id: string) {
     audio.changeVoice(id);
     const upcoming = narration[(followIndex ?? -1) + 1];
-    if (upcoming) prefetch({ text: upcoming.text, lang: "en" });
+    if (upcoming) prefetch({ text: upcoming.text, lang: locale });
   }
 
   function changeRate(delta: number) {
@@ -195,7 +198,7 @@ export function ReaderMode({
       if (advanceTimer.current !== null) clearTimeout(advanceTimer.current);
       stop();
     };
-  }, [stop, circuit.id, circuit.image_url, circuit.student_explanation?.text_sha256]);
+  }, [stop, circuit.id, circuit.image_url, circuit.student_explanation?.text_sha256, circuit.student_explanation?.text]);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -245,7 +248,7 @@ export function ReaderMode({
     </section>
   );
 
-  return (
+  return <Localized>{(
     <div ref={containerRef} className={`${styles.layout} ${flowLayout ? styles.flowLayout : ""}`}>
       {showBanner && status === "unreviewed" && (
         <p className={styles.banner} role="note">
@@ -372,5 +375,5 @@ export function ReaderMode({
 
       {explanationControls}
     </div>
-  );
+  )}</Localized>;
 }

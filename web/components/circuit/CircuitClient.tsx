@@ -1,5 +1,9 @@
 "use client";
 
+import { useLocalizedCircuit } from "@/lib/i18n/useLocalizedCircuit";
+import { useI18n } from "@/lib/i18n";
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useEffect, useRef, useState } from "react";
 import { ExplanationPanel } from "@/components/circuit/ExplanationPanel";
 import { Calculation, type SpiceResult } from "@/components/circuit/Calculation";
@@ -29,7 +33,13 @@ export function CircuitClient({
   embedded?: boolean;
   verifierNote: string;
 }) {
-  const [circuit, setCircuit] = useState(initialCircuit);
+  const [sourceCircuit, setCircuit] = useState(initialCircuit);
+  const circuit = useLocalizedCircuit(sourceCircuit);
+  const { locale } = useI18n();
+  const localizedDownloads = locale === "en" ? textDownloads : Object.fromEntries([
+    ...Object.entries(circuit.explanation).map(([, sentences], index) => [`layer${index + 1}`, sentences.map((sentence) => sentence.text).join("\n\n")]),
+    ["all", circuit.student_explanation?.text ?? Object.values(circuit.explanation).flat().map((sentence) => sentence.text).join("\n\n")],
+  ].map(([layer, content]) => [layer, `data:text/plain;charset=utf-8,${encodeURIComponent(content)}`]));
   const initialRevision = `${initialCircuit.id}:${initialCircuit.image_url ?? ""}:${initialCircuit.student_explanation?.text_sha256 ?? ""}`;
   const previousRevision = useRef(initialRevision);
   useEffect(() => {
@@ -86,7 +96,7 @@ export function CircuitClient({
           <div className={styles.downloadsMain}>
             <Downloads
               circuit={circuit}
-              textDownloads={textDownloads}
+              textDownloads={localizedDownloads}
               calculation={calculation}
               onReview={() => setMode("review")}
             />
@@ -122,7 +132,7 @@ export function CircuitClient({
   );
 
   if (embedded) {
-    return (
+    return <Localized>{(
       <div className={styles.embedded}>
         <div className={styles.embeddedHead}>
           <h3>
@@ -132,7 +142,7 @@ export function CircuitClient({
         </div>
         {content}
       </div>
-    );
+    )}</Localized>;
   }
 
   const back: ScreenBack =
@@ -142,7 +152,7 @@ export function CircuitClient({
 
   const title = mode === "review" ? `Teacher review: Circuit ${circuit.id}` : mode === "downloads" ? "Output formats" : `Circuit ${circuit.id}`;
 
-  return (
+  return <Localized>{(
     <ScreenShell
       header={
         <ScreenHeader
@@ -162,5 +172,5 @@ export function CircuitClient({
     >
       {content}
     </ScreenShell>
-  );
+  )}</Localized>;
 }

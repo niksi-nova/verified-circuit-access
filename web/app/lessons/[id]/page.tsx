@@ -1,3 +1,5 @@
+
+import { Localized } from "@/lib/i18n/Localized";
 import fs from "node:fs";
 import path from "node:path";
 import { notFound } from "next/navigation";
@@ -12,5 +14,5 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[id]">)
   const figurePath = path.join(process.cwd(), "public", "figures", `${id}.png`);
   const figureSrc = fs.existsSync(figurePath) ? `/figures/${id}.png` : undefined;
 
-  return <LessonScreen lesson={lesson} figureSrc={figureSrc} />;
+  return <Localized>{<LessonScreen lesson={lesson} figureSrc={figureSrc} />}</Localized>;
 }

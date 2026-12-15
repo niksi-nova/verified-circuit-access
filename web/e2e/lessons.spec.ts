@@ -15,6 +15,10 @@ async function expectAccessible(page: Page) {
 for (const theme of THEMES) {
   for (const locale of LOCALES) {
     test.describe(`lessons — ${theme} theme, ${locale} locale`, () => {
+      const label = (english: string) => locale === "en" ? english : ({
+        "Lessons": "ಪಾಠಗಳು", "Show the question": "ಪ್ರಶ್ನೆ ತೋರಿಸಿ", "Show and hear the answer": "ಉತ್ತರ ನೋಡಿ ಮತ್ತು ಕೇಳಿ",
+        "Main blocks": "ಮುಖ್ಯ ವಿಭಾಗಗಳು", "Every part": "ಪ್ರತಿಯೊಂದು ಭಾಗ", "Explanation layer": "ವಿವರಣೆಯ ಹಂತ",
+      } as Record<string, string>)[english];
       test.beforeEach(async ({ page }) => {
         await page.addInitScript(
           ([t, l]) => {
@@ -27,7 +31,7 @@ for (const theme of THEMES) {
 
       test("/lessons has no WCAG violations and fits one viewport", async ({ page }) => {
         await page.goto("/lessons");
-        await expect(page.getByRole("heading", { name: "Lessons" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: label("Lessons") })).toBeVisible();
         const [scrollHeight, viewportHeight] = await page.evaluate(() => [
           document.documentElement.scrollHeight,
           window.innerHeight,
@@ -54,22 +58,22 @@ for (const theme of THEMES) {
 
         test(`/lessons/${id}: check yourself reveals the question then the answer on request`, async ({ page }) => {
           await page.goto(`/lessons/${id}`);
-          await page.getByRole("button", { name: "Show the question" }).click();
-          await expect(page.getByRole("button", { name: "Show and hear the answer" })).toBeVisible();
+          await page.getByRole("button", { name: label("Show the question") }).click();
+          await expect(page.getByRole("button", { name: label("Show and hear the answer") })).toBeVisible();
           await expectAccessible(page);
-          await page.getByRole("button", { name: "Show and hear the answer" }).click();
-          await expect(page.getByRole("button", { name: "Show and hear the answer" })).toHaveCount(0);
+          await page.getByRole("button", { name: label("Show and hear the answer") }).click();
+          await expect(page.getByRole("button", { name: label("Show and hear the answer") })).toHaveCount(0);
           await expectAccessible(page);
         });
 
         test(`/lessons/${id}: layer tabs switch between big picture, main blocks and every part`, async ({ page }) => {
           await page.goto(`/lessons/${id}`);
-          await page.getByRole("tab", { name: "Main blocks" }).click();
-          await expect(page.getByRole("tab", { name: "Main blocks" })).toHaveAttribute("data-state", "active");
-          await page.getByRole("tab", { name: "Every part" }).click();
-          await expect(page.getByRole("tab", { name: "Every part" })).toHaveAttribute("data-state", "active");
+          await page.getByRole("tab", { name: label("Main blocks") }).click();
+          await expect(page.getByRole("tab", { name: label("Main blocks") })).toHaveAttribute("data-state", "active");
+          await page.getByRole("tab", { name: label("Every part") }).click();
+          await expect(page.getByRole("tab", { name: label("Every part") })).toHaveAttribute("data-state", "active");
           // Measure the settled tab colors, rather than an intermediate animation frame.
-          await page.getByRole("tablist", { name: "Explanation layer" }).evaluate(async (tabs) => {
+          await page.getByRole("tablist", { name: label("Explanation layer") }).evaluate(async (tabs) => {
             await Promise.all(tabs.getAnimations({ subtree: true }).map((animation) => animation.finished));
           });
           await expectAccessible(page);

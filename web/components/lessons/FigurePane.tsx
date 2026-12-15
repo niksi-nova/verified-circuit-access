@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import styles from "./FigurePane.module.css";
@@ -12,7 +14,7 @@ import styles from "./FigurePane.module.css";
 export function FigurePane({ src, alt }: { src: string; alt: string }) {
   const [visible, setVisible] = useState(true);
 
-  return (
+  return <Localized>{(
     <div className={styles.pane}>
       <div className={styles.head}>
         <h2>Diagram</h2>
@@ -27,5 +29,5 @@ export function FigurePane({ src, alt }: { src: string; alt: string }) {
         </div>
       )}
     </div>
-  );
+  )}</Localized>;
 }

@@ -1,3 +1,5 @@
+
+import { Localized } from "@/lib/i18n/Localized";
 import { notFound } from "next/navigation";
 import fs from "node:fs";
 import path from "node:path";
@@ -21,7 +23,7 @@ export default async function CircuitPage({ params }: PageProps<"/circuit/[id]">
       ? status.verifier_note
       : "not available";
 
-  return (
+  return <Localized>{(
     <CircuitClient
       circuit={circuit}
       textDownloads={Object.fromEntries(availableTextLayers(id).map((layer) => [
@@ -29,5 +31,5 @@ export default async function CircuitPage({ params }: PageProps<"/circuit/[id]">
       ]))}
       verifierNote={verifierNote}
     />
-  );
+  )}</Localized>;
 }

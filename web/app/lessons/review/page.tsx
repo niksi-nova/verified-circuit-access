@@ -1,3 +1,5 @@
+
+import { Localized } from "@/lib/i18n/Localized";
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { ScreenShell } from "@/components/ScreenShell";
 import { getAllLessons } from "@/lib/lessons/data";
@@ -11,7 +13,7 @@ import styles from "./page.module.css";
 export default function LessonsReviewPage() {
   const lessons = getAllLessons();
 
-  return (
+  return <Localized>{(
     <ScreenShell header={<ScreenHeader back={{ href: "/lessons", label: "Lessons" }} title="Teacher desk" />}>
       <ul className={styles.list} tabIndex={0} aria-label="Lessons needing figure review">
 
@@ -35,5 +37,5 @@ export default function LessonsReviewPage() {
         ))}
       </ul>
     </ScreenShell>
-  );
+  )}</Localized>;
 }

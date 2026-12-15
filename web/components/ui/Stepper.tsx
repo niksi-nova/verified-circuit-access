@@ -1,3 +1,5 @@
+
+import { Localized } from "@/lib/i18n/Localized";
 import { CheckIcon } from "@/components/ui/icons";
 import styles from "./Stepper.module.css";
 
@@ -16,13 +18,13 @@ export function Stepper({
   current: number;
   className?: string;
 }) {
-  return (
+  return <Localized>{(
     <ol className={`${styles.list} ${className ?? ""}`}>
       {steps.map((step, index) => {
         const stepNumber = index + 1;
         const isCurrent = stepNumber === current;
         const isDone = stepNumber < current;
-        return (
+        return <Localized key={step.label}>{(
           <li
             key={step.label}
             className={`${styles.step} ${isCurrent ? styles.current : ""} ${isDone ? styles.done : ""}`}
@@ -33,8 +35,8 @@ export function Stepper({
             </span>
             {step.label}
           </li>
-        );
+        )}</Localized>;
       })}
     </ol>
-  );
+  )}</Localized>;
 }

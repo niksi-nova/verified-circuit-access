@@ -27,3 +27,6 @@
 .kannada {
   font-family: var(--font-kannada);
 }
+
+.field { min-width: 0; max-width: 100%; }
+.note { margin: .25rem 0 0; max-width: 30rem; font-size: .8rem; }

@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { Dialog } from "@/components/ui/Dialog";
 import { LISTENER_SHORTCUTS } from "./shortcuts";
 import styles from "./ShortcutsDialog.module.css";
@@ -11,7 +13,7 @@ export function ShortcutsDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
-  return (
+  return <Localized>{(
     <Dialog open={open} onOpenChange={onOpenChange} title="Keyboard shortcuts">
       <table className={styles.table}>
         <caption className="visually-hidden">Keyboard shortcuts reference</caption>
@@ -37,5 +39,5 @@ export function ShortcutsDialog({
         entirely in Settings.
       </p>
     </Dialog>
-  );
+  )}</Localized>;
 }

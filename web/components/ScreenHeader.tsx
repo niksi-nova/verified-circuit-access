@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrailleCell, DIVIDER_PATTERN } from "@/components/BrailleCell";
@@ -46,7 +48,7 @@ export function ScreenHeader({
       </label>
     </div>
   );
-  return (
+  return <Localized>{(
     <header className={styles.header}>
       <div className={styles.left}>
         {brand && (
@@ -88,5 +90,5 @@ export function ScreenHeader({
         </details>
       ) : preferences}
     </header>
-  );
+  )}</Localized>;
 }

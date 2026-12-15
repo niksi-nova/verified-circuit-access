@@ -1,3 +1,5 @@
+
+import { Localized } from "@/lib/i18n/Localized";
 import type { ReactNode } from "react";
 import styles from "./ScreenShell.module.css";
 
@@ -18,11 +20,11 @@ export function ScreenShell({
   scrollable?: boolean;
   children: ReactNode;
 }) {
-  return (
+  return <Localized>{(
     <div className={`${styles.shell} ${narrow ? styles.narrow : ""} ${scrollable ? styles.scrollable : ""}`}>
       {header}
       <div className={styles.main}>{children}</div>
       {footer}
     </div>
-  );
+  )}</Localized>;
 }

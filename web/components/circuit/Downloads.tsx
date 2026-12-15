@@ -1,5 +1,7 @@
 "use client";
 
+import { Localized } from "@/lib/i18n/Localized";
+
 import { useState } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import { Button } from "@/components/ui/Button";
@@ -30,7 +32,7 @@ export function Downloads({
   const tactileUrl = tactile ? `data:image/svg+xml,${encodeURIComponent(tactile.svg)}` : "";
   const hasText = Object.keys(textDownloads).length > 0;
 
-  return (
+  return <Localized>{(
     <Tabs.Root defaultValue="text" className={styles.tabs}>
       <Tabs.List className={styles.cardGrid} aria-label="Downloads and other outputs">
         <Tabs.Trigger className={styles.card} value="text">
@@ -139,5 +141,5 @@ export function Downloads({
         </Tabs.Content>
       </div>
     </Tabs.Root>
-  );
+  )}</Localized>;
 }

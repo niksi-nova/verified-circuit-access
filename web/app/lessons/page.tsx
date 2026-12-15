@@ -1,3 +1,5 @@
+
+import { Localized } from "@/lib/i18n/Localized";
 import Link from "next/link";
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { ScreenShell } from "@/components/ScreenShell";
@@ -14,7 +16,7 @@ export default function LessonsPage() {
     hard: lessons.filter((l) => l.level === "hard"),
   };
 
-  return (
+  return <Localized>{(
     <ScreenShell
       header={
         <ScreenHeader
@@ -31,5 +33,5 @@ export default function LessonsPage() {
       <h1 className={styles.title}>Lessons</h1>
       <LessonsList lessonsByLevel={lessonsByLevel} />
     </ScreenShell>
-  );
+  )}</Localized>;
 }

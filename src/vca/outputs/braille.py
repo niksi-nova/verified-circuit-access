@@ -6,6 +6,7 @@ import os
 import shutil
 import subprocess
 import threading
+import unicodedata
 
 WIDTH = 40
 HEIGHT = 25
@@ -49,6 +50,12 @@ def _wrap(ascii_line: str, unicode_line: str):
 
 def translate(text: str, table: str | None = None) -> dict:
     table = table or os.environ.get("VCA_BRAILLE_TABLE", DEFAULT_TABLE)
+    # Kannada joiners control print shaping, not braille cells. Liblouis otherwise
+    # emits an unsupported computer-braille escape and may truncate BRF output.
+    if table in {"kn.tbl", "ka-in-g1.utb", "kannada.cti"}:
+        text = unicodedata.normalize("NFC", text).translate(
+            {0x200C: None, 0x200D: None}
+        )
     header, body = "Braille Press", text.strip()
     content = f"{header}\n{body}"
     ascii_lines = _translate(content, table, "en-us-brf.dis").split("\n")
