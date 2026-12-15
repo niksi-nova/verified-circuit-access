@@ -26,14 +26,26 @@ export function ScreenHeader({
   title,
   stamp,
   extra,
+  compactPreferences = false,
 }: {
   brand?: boolean;
   back?: ScreenBack;
   title?: ReactNode;
   stamp?: ReactNode;
   extra?: ReactNode;
+  compactPreferences?: boolean;
 }) {
   const t = useT();
+  const preferences = (
+    <div className={styles.right}>
+      {extra}
+      <LanguageSwitch />
+      <label className={styles.themeField}>
+        <span className={styles.themeLabel}>{t("theme.label")}</span>
+        <ThemeToggle />
+      </label>
+    </div>
+  );
   return (
     <header className={styles.header}>
       <div className={styles.left}>
@@ -69,14 +81,12 @@ export function ScreenHeader({
         {stamp}
       </div>
 
-      <div className={styles.right}>
-        {extra}
-        <LanguageSwitch />
-        <label className={styles.themeField}>
-          <span className={styles.themeLabel}>{t("theme.label")}</span>
-          <ThemeToggle />
-        </label>
-      </div>
+      {compactPreferences ? (
+        <details className={styles.preferences}>
+          <summary>Preferences</summary>
+          {preferences}
+        </details>
+      ) : preferences}
     </header>
   );
 }

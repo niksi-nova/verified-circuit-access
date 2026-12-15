@@ -168,10 +168,10 @@
 }
 
 .resultIntro {
-  display: grid;
-  gap: var(--space-sm);
-  padding-bottom: var(--space-md);
-  border-bottom: 1px solid var(--color-outline-variant);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
 }
 
 .resultIntro p {
@@ -203,3 +203,9 @@
     text-align: center;
   }
 }
+
+.resultIntro .banner { border: 0; padding: 0; color: var(--color-ink-muted); font-size: .9rem; }
+.analysisDetails { border-top: 1px solid var(--color-outline-variant); padding-top: var(--space-sm); }
+.analysisDetails summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.analysisDetails summary::before { content: "▸"; margin-right: .5em; }
+.analysisDetails[open] summary::before { content: "▾"; }

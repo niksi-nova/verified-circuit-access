@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useId, type ReactNode } from "react";
-import { AudioBar } from "@/components/ui/AudioBar";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { Tabs } from "@/components/ui/Tabs";
@@ -14,7 +13,6 @@ import { useT } from "@/lib/i18n";
 import { useLessonAudio } from "@/lib/lessons/useLessonAudio";
 import { plainName } from "@/lib/plainNames";
 import { isTypingTarget } from "@/lib/shortcuts";
-import { speechSupported } from "@/lib/speech";
 import type { Circuit, ExplanationSentence, ReviewStatus } from "@/lib/types";
 import styles from "./ReaderMode.module.css";
 
@@ -91,17 +89,11 @@ export function ReaderMode({
   const pendingIndex = useRef<number | null>(null);
   const pausedSpeech = useRef(false);
   const continueReading = useRef(false);
-  const [canSpeak, setCanSpeak] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // speechSynthesis is browser-only; avoid an SSR/client markup mismatch.
-    setCanSpeak(speechSupported());
-  }, []);
-
-  useEffect(() => {
     // Collapse the picture by default on narrow screens so "Now speaking"
-    // and "Follow the wire" are visible without scrolling.
+    // and the explanation are visible without scrolling.
     if (window.matchMedia("(max-width: 760px)").matches) {
       setPictureVisible(false);
     }
@@ -261,14 +253,18 @@ export function ReaderMode({
         </p>
       )}
 
-      <div className={styles.columns}>
-        <div className={styles.leftCol}>
-          <div className={styles.readingTools}>
-            {circuit.student_explanation && (
-              <Button variant="primary" onClick={() => goTo(0, { andSpeak: true })}>Start reading</Button>
-            )}
-            <BrailleDownload circuit={circuit} />
-          </div>
+      <div className={styles.playback} role="group" aria-label="Audio controls">
+        <Button variant="primary" onClick={playPause}>
+          {audio.playing || waiting ? "Pause" : followIndex === null && !announcement ? "Start reading" : "Resume"}
+        </Button>
+        <Button variant="secondary" onClick={() => goTo((followIndex ?? 0) - 1, { andSpeak: audio.playing || waiting })}
+          disabled={followIndex === null || followIndex === 0}>Previous part</Button>
+        <Button variant="secondary" onClick={() => goTo((followIndex ?? -1) + 1, { andSpeak: audio.playing || waiting })}
+          disabled={followIndex !== null && followIndex >= narration.length - 1}>Next part</Button>
+        <BrailleDownload circuit={circuit} />
+      </div>
+      <details className={styles.readingOptions}>
+        <summary>Reading options</summary>
           <div className={styles.voiceField}>
             <label htmlFor={voiceSelectId}>Reading voice</label>
             <select id={voiceSelectId} value={audio.selectedVoiceId}
@@ -281,42 +277,16 @@ export function ReaderMode({
             </select>
             <Button variant="secondary" onClick={testVoice}>Test voice</Button>
           </div>
-          {nowSpeaking}
-          {(canSpeak || audio.availableVoices.some((voice) => voice.voiceURI?.startsWith("native:"))) && (
-            <AudioBar
-              className={styles.inlineAudio}
-              playing={audio.playing || waiting}
-              idleLabel={followIndex === null && !announcement ? "Play" : "Resume"}
-              hideCaption
-              caption={announcement || t("audio.idle")}
-              onPlayPause={playPause}
-              onRepeat={repeat}
-              onSlower={() => changeRate(-RATE_STEP)}
-              onFaster={() => changeRate(RATE_STEP)}
-            />
-          )}
-          <section className={styles.follow} aria-label={t("listener.follow.title")}>
-            <h2>{t("listener.follow.title")}</h2>
-            <div className={styles.followButtons}>
-              <Button
-                variant="secondary"
-                onClick={() => goTo((followIndex ?? 0) - 1, { andSpeak: audio.playing || waiting })}
-                disabled={followIndex === null || followIndex === 0}
-              >
-                {t("listener.follow.previous")}
-              </Button>
-              <Button variant="primary" disabled={followIndex !== null && followIndex >= narration.length - 1} onClick={() => goTo((followIndex ?? -1) + 1, { andSpeak: audio.playing || waiting || followIndex === null })}>
-                {followIndex === null ? t("listener.follow.start") : t("listener.follow.next")}
-              </Button>
-              <Button
-                variant="secondary"
-                onClick={() => followIndex !== null && goTo(followIndex)}
-                disabled={followIndex === null}
-              >
-                {t("listener.follow.whereAmI")}
-              </Button>
-            </div>
-          </section>
+        <div className={styles.optionActions}>
+          <Button variant="secondary" onClick={repeat}>Repeat</Button>
+          <Button variant="secondary" onClick={() => changeRate(-RATE_STEP)}>Slower</Button>
+          <Button variant="secondary" onClick={() => changeRate(RATE_STEP)}>Faster</Button>
+          <Button variant="secondary" onClick={() => followIndex !== null && goTo(followIndex)} disabled={followIndex === null}>Where am I</Button>
+        </div>
+      </details>
+      {nowSpeaking}
+      <div className={styles.columns}>
+        <div className={styles.leftCol}>
           <Tabs
             className={styles.tabs}
             label={t("listener.tabs.label")}

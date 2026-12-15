@@ -43,8 +43,15 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 800, height: 600 
     const nowSpeaking = page.getByRole("region", { name: "Now speaking" });
     if (viewport.width > 760) {
       const diagramBox = await diagram.boundingBox();
-      const textBox = await nowSpeaking.boundingBox();
+      const textBox = await page.getByRole("tabpanel").boundingBox();
       expect(diagramBox!.x).toBeGreaterThanOrEqual(textBox!.x + textBox!.width);
+    }
+    if (viewport.width === 1366) {
+      await expect(page.getByRole("navigation", { name: "Upload steps" })).toHaveCount(0);
+      await expect(page.getByRole("combobox", { name: "Reading voice" })).not.toBeVisible();
+      const explanation = await page.getByRole("tabpanel").boundingBox();
+      expect(explanation!.y).toBeLessThan(460);
+      await expect(page.getByRole("button", { name: "Start reading", exact: true })).toHaveCount(1);
     }
     await page.screenshot({ path: testInfo.outputPath("result-top.png") });
     const audio = page.getByRole("group", { name: "Audio controls" });
@@ -53,7 +60,7 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 800, height: 600 
     const audioBox = await audio.boundingBox();
     const textTabs = await page.getByRole("tablist", { name: "Explanation layer" }).boundingBox();
     const speakingBox = await nowSpeaking.boundingBox();
-    expect(audioBox!.y).toBeGreaterThanOrEqual(speakingBox!.y + speakingBox!.height);
+    expect(audioBox!.y + audioBox!.height).toBeLessThanOrEqual(speakingBox!.y);
     expect(audioBox!.y + audioBox!.height).toBeLessThanOrEqual(textTabs!.y);
     await expectNoHorizontalOverflow(page);
     await page.getByRole("button", { name: "Analyse another image" }).scrollIntoViewIfNeeded();

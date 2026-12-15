@@ -117,6 +117,7 @@ for (const theme of THEMES) {
       await expect(page.getByText(/Not supported yet:.*mos/)).toBeVisible();
       await expectAccessible(page);
       await page.reload();
+      await page.getByText("Analysis details", { exact: true }).click();
       await expect(page.getByText(/Saved result from/)).toBeVisible();
       await page.getByText("Downloads", { exact: true }).click();
       await expect(page.getByRole("link", { name: "All layers" })).toBeVisible();

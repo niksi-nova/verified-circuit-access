@@ -240,20 +240,21 @@ export function TryFlow() {
       header={
         <ScreenHeader
           back={{ href: "/", label: "Home" }}
-          title="Add a circuit"
+          title={current ? "Circuit result" : "Add a circuit"}
+          compactPreferences={!!current}
           extra={<EngineStatus />}
         />
       }
     >
       <div className={styles.wrap}>
-        <nav aria-label="Upload steps" className={styles.stepNav}>
+        {!current && <nav aria-label="Upload steps" className={styles.stepNav}>
           {STEPS.map((s) => (
             <span key={s.num} className={styles.stepItem} aria-current={s.num === step ? "step" : undefined}>
               <span className={styles.stepNum}>{s.num}</span>
               {s.label}
             </span>
           ))}
-        </nav>
+        </nav>}
 
         <div className={styles.status} role="status" aria-live="polite">
           {engine === "offline" ? "The local analysis engine is offline."
@@ -276,6 +277,16 @@ export function TryFlow() {
               <div className={styles.resultIntro}>
                 <h2 id="result-heading" ref={heading} tabIndex={-1}>3. Result</h2>
                 <p className={styles.banner}>Machine-read, not yet checked by a teacher</p>
+              </div>
+              <CircuitClient
+                key={`${run}:${current.saved_timestamp}`}
+                embedded
+                circuit={currentCircuit!}
+                textDownloads={Object.fromEntries(LAYERS.map((layer) => [layer, `/api/runs/${run}/text/${layer}`]))}
+                verifierNote={`Verifier source: ${current.result.verifier_source ?? "unavailable"}`}
+              />
+              <details className={styles.analysisDetails}>
+                <summary>Analysis details</summary>
                 {current.from_saved && (
                   <div className={styles.savedResult}>
                     <p>Saved result from {new Date(current.saved_timestamp).toLocaleString()}.</p>
@@ -285,14 +296,7 @@ export function TryFlow() {
                   </div>
                 )}
                 {current.result.warnings?.map((warning) => <p key={warning}>{warning}</p>)}
-              </div>
-              <CircuitClient
-                key={`${run}:${current.saved_timestamp}`}
-                embedded
-                circuit={currentCircuit!}
-                textDownloads={Object.fromEntries(LAYERS.map((layer) => [layer, `/api/runs/${run}/text/${layer}`]))}
-                verifierNote={`Verifier source: ${current.result.verifier_source ?? "unavailable"}`}
-              />
+              </details>
               <Button variant="secondary" onClick={reset}>Analyse another image</Button>
             </section>
           ) : ready && run ? (

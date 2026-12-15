@@ -43,39 +43,22 @@
 }
 
 .scrollPane {
-  padding: var(--space-sm) var(--space-md);
+  padding: 0;
 }
 
 .tabs {
   min-height: 140px;
 }
 
-.nowSpeaking,
-.follow {
-  flex: 0 0 auto;
-  border: 2px solid var(--color-outline);
-  border-radius: var(--radius);
-  background: var(--color-surface-low);
-  padding: var(--space-sm) var(--space-md);
-}
-
-.nowSpeaking h2,
-.follow h2 {
-  margin: 0 0 var(--space-xs);
-  font-size: 1.05rem;
-}
-
-.announcement {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-}
-
-.followButtons {
-  display: flex;
-  gap: var(--space-sm);
-  flex-wrap: wrap;
-}
+.nowSpeaking { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs); flex: 0 0 auto; padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-outline-variant); }
+.nowSpeaking h2 { display: inline; font-size: 1rem; margin: 0 .5em 0 0; }
+.announcement { display: inline; margin: 0; }
+.playback, .optionActions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
+.playback a { text-decoration: none; }
+.readingOptions summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: .5em; }
+.readingOptions summary::before { content: "▸"; }
+.readingOptions[open] summary::before { content: "▾"; }
+.optionActions { margin-top: var(--space-sm); }
 
 .diagramHead {
   flex: 0 0 auto;
@@ -186,16 +169,6 @@
   max-height: none;
 }
 
-.inlineAudio {
-  position: static;
-  flex: 0 0 auto;
-  min-width: 0;
-}
-
-.inlineAudio > div {
-  flex-wrap: wrap;
-}
-
 @media (max-width: 760px) {
   .flowLayout .columns {
     grid-template-columns: minmax(0, 1fr);
@@ -204,17 +177,6 @@
 
 .flowLayout .hiddenDiagram {
   display: none;
-}
-
-.readingTools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.readingTools a {
-  text-decoration: none;
 }
 
 .voiceField {

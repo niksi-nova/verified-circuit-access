@@ -60,6 +60,7 @@ test("grounded student text, narration, refresh and teacher labels work together
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`/try?run=${run}`);
+  await page.getByText("Reading options", { exact: true }).click();
   await expect(page.getByRole("combobox", { name: "Reading voice" })).toHaveValue("samantha");
   const downloadEvent = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download braille (.brf)", exact: true }).click();
@@ -93,8 +94,10 @@ test("grounded student text, narration, refresh and teacher labels work together
   expect(violations).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath("teacher-labels.png"), fullPage: true });
   await page.getByRole("radio", { name: "Reader (student)" }).click();
+  await page.getByText("Reading options", { exact: true }).click();
   await page.getByRole("combobox", { name: "Reading voice" }).selectOption("rishi");
   await page.reload();
+  await page.getByText("Reading options", { exact: true }).click();
   await expect(page.getByRole("combobox", { name: "Reading voice" })).toHaveValue("rishi");
   await page.getByRole("button", { name: "Start reading", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-spoken-voice", "Rishi");
@@ -119,6 +122,7 @@ test("system voice changes produce playable audio in the selected voice", async 
     };
   });
   await page.goto(`/try?run=${run}`);
+  await page.getByText("Reading options", { exact: true }).click();
   const chooser = page.getByRole("combobox", { name: "Reading voice" });
   await expect(chooser).toHaveValue("native:Samantha");
   for (const voice of ["Samantha", "Rishi"]) {
