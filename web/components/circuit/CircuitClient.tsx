@@ -103,6 +103,9 @@ export function CircuitClient({
           </>
         ) : (
           <>
+            <button type="button" className={styles.shortcutsLink} onClick={() => setShortcutsDialogOpen(true)}>
+              Keyboard shortcuts
+            </button>
             <Downloads
               circuit={circuit}
               textDownloads={textDownloads}

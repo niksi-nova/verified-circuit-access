@@ -7,9 +7,17 @@ export interface StepItem {
 
 /** Horizontal step indicator for a multi-step flow. `current` is a
  * 1-based step number. Announces progress via aria-current. */
-export function Stepper({ steps, current }: { steps: StepItem[]; current: number }) {
+export function Stepper({
+  steps,
+  current,
+  className,
+}: {
+  steps: StepItem[];
+  current: number;
+  className?: string;
+}) {
   return (
-    <ol className={styles.list}>
+    <ol className={`${styles.list} ${className ?? ""}`}>
       {steps.map((step, index) => {
         const stepNumber = index + 1;
         const isCurrent = stepNumber === current;

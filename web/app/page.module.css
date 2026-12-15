@@ -4,15 +4,86 @@
   padding: var(--space-xl) var(--space-lg) var(--space-2xl);
 }
 
+.hero {
+  position: relative;
+  padding: var(--space-xl) var(--space-lg);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-surface-low);
+  overflow: hidden;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+}
+
 .intro {
   max-width: 42rem;
   color: var(--color-ink);
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 0 var(--space-md);
+  margin-block: var(--space-md);
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.primary:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-md);
+  margin: var(--space-xl) 0;
+}
+
+.card {
+  display: block;
+  padding: var(--space-md);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-surface-low);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color var(--motion-state) ease-out, background-color var(--motion-state) ease-out;
+}
+
+.card:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+}
+
+.card h2 {
+  margin: var(--space-sm) 0 var(--space-xs);
+  font-size: 1.2rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
+}
+
+.cardIcon {
+  color: var(--color-accent);
 }
 
 .startHere {
   margin: var(--space-lg) 0 var(--space-xl);
   padding: var(--space-md);
   border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius);
 }
 
 .startHereTitle {
@@ -35,6 +106,7 @@
 .startHereList a {
   font-family: var(--font-mono);
   border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius);
   padding: 2px 8px;
   text-decoration: none;
   color: var(--color-ink);
@@ -48,15 +120,6 @@
 .notice {
   color: var(--color-ink-muted);
   font-size: 0.85rem;
-}
-
-.primary {
-  display: inline-block;
-  border: 2px solid currentColor;
-  border-radius: 0.25rem;
-  padding: 0.65rem 1.15rem;
-  margin-block: var(--space-md);
-  font-weight: 700;
 }
 
 .steps {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { STIX_Two_Text, Atkinson_Hyperlegible, Spline_Sans_Mono, Noto_Sans_Kannada } from "next/font/google";
+import { STIX_Two_Text, Atkinson_Hyperlegible, Spline_Sans_Mono, Noto_Sans_Kannada, Lexend } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeInitScript } from "@/components/ThemeInitScript";
@@ -37,6 +37,14 @@ const kannada = Noto_Sans_Kannada({
   fallback: ["Atkinson Hyperlegible", "sans-serif"],
 });
 
+const lexend = Lexend({
+  variable: "--font-lexend",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+  fallback: ["Atkinson Hyperlegible", "sans-serif"],
+});
+
 export const metadata: Metadata = {
   title: "Braille Press — circuit reading room",
   description:
@@ -47,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${heading.variable} ${body.variable} ${mono.variable} ${kannada.variable}`}
+      className={`${heading.variable} ${body.variable} ${mono.variable} ${kannada.variable} ${lexend.variable}`}
       suppressHydrationWarning
     >
       <body>

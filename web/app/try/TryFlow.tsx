@@ -5,9 +5,12 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CircuitClient } from "@/components/circuit/CircuitClient";
 import controlStyles from "@/components/circuit/ControlsPanel.module.css";
+import { Stepper } from "@/components/ui/Stepper";
 import { api, useEngineStatus } from "@/lib/engine";
 import type { Circuit } from "@/lib/types";
 import styles from "./TryFlow.module.css";
+
+const STEPS = [{ label: "Choose picture" }, { label: "Reading it" }, { label: "Result" }];
 
 const EXAMPLE_DRAG_TYPE = "application/x-braille-press-example";
 const EXAMPLES = ["002", "003", "014", "015", "019", "085", "095"];
@@ -217,9 +220,12 @@ export function TryFlow() {
     : progress?.status === "queued" ? "Waiting for the current analysis to finish"
     : STAGES[progress?.stage ?? ""] ?? "Waiting for the engine";
 
+  const step = current && run ? 3 : busy || jobId ? 2 : 1;
+
   return (
     <div className={styles.wrap}>
       <h1>Try it</h1>
+      <Stepper steps={STEPS} current={step} className={styles.stepper} />
       <div role="status" aria-live="polite" className={styles.status}>
         {engine === "offline" ? "The local analysis engine is offline."
           : engine === "starting" ? "The local analysis engine is starting."

@@ -200,6 +200,17 @@
   --letter-body: 0.02em;
 }
 
+:root[data-reading-font="lexend"] {
+  --font-body: var(--font-lexend), "Segoe UI", Arial, sans-serif;
+}
+
+/* OpenDyslexic has no Google Fonts CDN entry (license terms keep it off
+ * Google's catalogue); this names the family for anyone who has it
+ * installed locally and falls back to Atkinson Hyperlegible otherwise. */
+:root[data-reading-font="open-dyslexic"] {
+  --font-body: "OpenDyslexic", "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
+}
+
 :root[data-motion="reduced"] {
   --motion-state: 0.001ms;
   --motion-surface: 0.001ms;

@@ -8,14 +8,31 @@
   display: none;
 }
 
+.stepper {
+  margin: var(--space-md) 0 var(--space-lg);
+}
+
 .drop {
-  border: 2px dashed currentColor;
+  border: 2px dashed var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-surface-low);
   padding: var(--space-xl);
   margin-bottom: var(--space-lg);
 }
 
 .drop[data-dragging="true"] {
   border-style: solid;
+  border-color: var(--color-accent);
+}
+
+.drop button {
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
 }
 
 .examples {

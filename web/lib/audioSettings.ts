@@ -106,3 +106,27 @@ export function saveReadingSettings(settings: ReadingSettings): void {
     // localStorage unavailable; settings apply for this session only.
   }
 }
+
+const FONT_ATTRIBUTE: Record<ReadingFont, string | null> = {
+  atkinson: null,
+  lexend: "lexend",
+  openDyslexic: "open-dyslexic",
+};
+
+export function applyReadingFont(font: ReadingFont): void {
+  const attribute = FONT_ATTRIBUTE[font];
+  if (attribute) document.documentElement.setAttribute("data-reading-font", attribute);
+  else document.documentElement.removeAttribute("data-reading-font");
+}
+
+export const READING_FONT_INIT_SOURCE = `
+(function () {
+  try {
+    var stored = JSON.parse(window.localStorage.getItem("${READING_SETTINGS_STORAGE_KEY}") || "null");
+    var attrs = { lexend: "lexend", openDyslexic: "open-dyslexic" };
+    if (stored && attrs[stored.font]) {
+      document.documentElement.setAttribute("data-reading-font", attrs[stored.font]);
+    }
+  } catch (e) {}
+})();
+`;

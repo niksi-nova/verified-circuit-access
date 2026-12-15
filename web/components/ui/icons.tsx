@@ -170,6 +170,33 @@ export function VoltmeterIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function UploadIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Icon {...props}>
+      <path d="M12 16V4M12 4l-5 5M12 4l5 5" />
+      <path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" />
+    </Icon>
+  );
+}
+
+export function LibraryIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Icon {...props}>
+      <path d="M4 4h4v16H4zM10 4h4v16h-4z" />
+      <path d="M16 5l3.5 1-2 15-3.5-1z" />
+    </Icon>
+  );
+}
+
+export function SettingsIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 3v2M12 19v2M4.2 7l1.7 1M18.1 16l1.7 1M3 12h2M19 12h2M4.2 17l1.7-1M18.1 8l1.7-1" />
+    </Icon>
+  );
+}
+
 export function CircuitTraceIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>

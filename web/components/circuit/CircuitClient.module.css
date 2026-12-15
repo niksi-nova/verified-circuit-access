@@ -31,6 +31,19 @@
   overflow: hidden;
 }
 
+.shortcutsLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 var(--space-md);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-surface-low);
+  color: var(--color-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .fitBody {
   flex: 1 1 auto;
   min-height: 0;

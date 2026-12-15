@@ -50,6 +50,7 @@ for (const theme of THEMES) {
       ["/try", "1. Add an image"],
       ["/library", "Library"],
       ["/status", "Status"],
+      ["/settings", "Settings"],
       ["/circuit/015", "Circuit 015"],
     ]) {
       test(`${url} has no WCAG violations`, async ({ page }) => {
