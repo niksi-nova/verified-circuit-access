@@ -11,6 +11,11 @@
   }
 }
 
+.counts {
+  font-weight: 700;
+  margin-top: 0;
+}
+
 .list {
   list-style: none;
   margin: 0;
@@ -18,7 +23,9 @@
 }
 
 .part {
-  border: 1px solid var(--color-outline-variant);
+  border: 2px solid var(--color-outline-variant);
+  border-radius: var(--radius);
+  background: var(--color-surface-low);
   padding: var(--space-md);
   margin-bottom: var(--space-md);
   position: relative;
@@ -28,14 +35,32 @@
   border-color: var(--color-accent);
 }
 
-.marginMark {
-  position: absolute;
-  left: -0.9rem;
-  top: var(--space-md);
+.partHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px solid currentColor;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badgeFlagged {
   color: var(--color-accent);
-  font-family: var(--font-heading);
-  font-style: italic;
-  transform: rotate(-8deg);
+}
+
+.badgeOk {
+  color: var(--color-success);
 }
 
 .reasons {
@@ -51,15 +76,6 @@
   flex-wrap: wrap;
 }
 
-.actions button {
-  font-family: var(--font-body);
-  padding: var(--space-xs) var(--space-sm);
-  border: 1.5px solid var(--color-ink);
-  background: transparent;
-  color: var(--color-ink);
-  cursor: pointer;
-}
-
 .decision {
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -67,8 +83,10 @@
 
 .noteInput {
   font-family: var(--font-body);
-  padding: var(--space-xs);
-  border: 1px solid var(--color-outline-variant);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px solid var(--color-outline-variant);
+  border-radius: var(--radius);
   background: var(--color-surface);
   color: var(--color-ink);
   flex: 1;
@@ -78,17 +96,9 @@
 .signOff {
   margin: var(--space-lg) 0;
   padding: var(--space-md);
-  border: 2px solid var(--color-ink);
-}
-
-.signOff button {
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  padding: var(--space-sm) var(--space-lg);
-  background: var(--color-ink);
-  color: var(--color-bg);
-  border: none;
-  cursor: pointer;
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-surface-low);
 }
 
 .storageNote {
@@ -100,6 +110,7 @@
   margin-top: var(--space-lg);
   padding: var(--space-md);
   border: 2px dashed var(--color-outline-variant);
+  border-radius: var(--radius);
 }
 
 .evaluationPanel h2 {

@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import * as Switch from "@radix-ui/react-switch";
 import { DiagramOverlay } from "@/components/circuit/DiagramOverlay";
+import { Button } from "@/components/ui/Button";
+import { CheckIcon, FlagIcon } from "@/components/ui/icons";
 import { plainName } from "@/lib/plainNames";
 import {
   loadReview,
@@ -66,6 +68,10 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
         </div>
 
         <div>
+          <p className={styles.counts}>
+            {flagged.length} need a check, {circuit.components.length - flagged.length} confirmed by the
+            machine&apos;s own checks
+          </p>
           <h2>Flagged parts ({flagged.length})</h2>
           {flagged.length === 0 && <p>No parts were flagged.</p>}
           <ul className={styles.list}>
@@ -79,14 +85,15 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
                   onFocus={() => setHighlightIds([c.id])}
                   onMouseEnter={() => setHighlightIds([c.id])}
                 >
-                  {isFlagged && (
-                    <span className={styles.marginMark} aria-hidden="true">
-                      ✎
+                  <div className={styles.partHead}>
+                    <strong>
+                      {c.id} — {plainName(c.category)}
+                    </strong>
+                    <span className={`${styles.badge} ${isFlagged ? styles.badgeFlagged : styles.badgeOk}`}>
+                      {isFlagged ? <FlagIcon width={16} height={16} /> : <CheckIcon width={16} height={16} />}
+                      {isFlagged ? "Needs check" : "No concern"}
                     </span>
-                  )}
-                  <strong>
-                    {c.id} — {plainName(c.category)}
-                  </strong>
+                  </div>
                   {c.flags.reasons.length > 0 && (
                     <ul className={styles.reasons}>
                       {c.flags.reasons.map((r, i) => (
@@ -95,9 +102,9 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
                     </ul>
                   )}
                   <div className={styles.actions}>
-                    <button type="button" onClick={() => confirm(c.id)}>
+                    <Button variant="secondary" onClick={() => confirm(c.id)}>
                       Confirm
-                    </button>
+                    </Button>
                     <input
                       className={styles.noteInput}
                       placeholder="Note for 'mark as wrong' (optional)"
@@ -107,9 +114,9 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
                       }
                       aria-label={`Note for ${c.id}`}
                     />
-                    <button type="button" onClick={() => markWrong(c.id)}>
-                      Mark as wrong
-                    </button>
+                    <Button variant="secondary" onClick={() => markWrong(c.id)}>
+                      Mark wrong with note
+                    </Button>
                     {decision && (
                       <span className={styles.decision}>
                         saved: {decision.decision}
@@ -128,14 +135,14 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
                 <p>
                   Signed off {review.signedOffAt ? `on ${new Date(review.signedOffAt).toLocaleString()}` : ""}.
                 </p>
-                <button type="button" onClick={unsign}>
+                <Button variant="secondary" onClick={unsign}>
                   Undo sign-off
-                </button>
+                </Button>
               </>
             ) : (
-              <button type="button" onClick={doSignOff}>
-                Sign off this circuit
-              </button>
+              <Button variant="primary" onClick={doSignOff}>
+                Sign off and publish to students
+              </Button>
             )}
             <p className={styles.storageNote}>
               Decisions and sign-off are saved in this browser only (localStorage). The
