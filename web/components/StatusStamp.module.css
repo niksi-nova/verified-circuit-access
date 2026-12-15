@@ -2,25 +2,23 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
   padding: var(--space-xs) var(--space-sm);
   border: 2px solid currentColor;
   border-radius: var(--radius);
-  background: var(--color-surface);
-  transform: rotate(-1deg);
+  white-space: nowrap;
 }
 
-.unreviewed {
-  color: var(--color-ink-muted);
-}
-
+.unreviewed,
 .needsCheck {
   color: var(--color-accent);
+  background: var(--color-accent-container);
 }
 
 .confirmed {
-  color: var(--color-ink);
+  color: var(--color-on-success);
+  background: var(--color-success);
+  border-color: var(--color-success);
 }

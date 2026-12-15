@@ -20,15 +20,8 @@ import {
   speechSupported,
 } from "@/lib/speech";
 import type { Circuit, ExplanationSentence, ReviewStatus } from "@/lib/types";
-import type { LineSpacing, TextSize } from "./ControlsPanel";
 import styles from "./ReaderMode.module.css";
 
-const FONT_SCALE: Record<TextSize, number> = { normal: 1, large: 1.2, "x-large": 1.45 };
-const LINE_SCALE: Record<LineSpacing, number> = {
-  normal: 1.65,
-  relaxed: 1.9,
-  loose: 2.2,
-};
 const RATE_STEP = 0.25;
 const MIN_RATE = 0.5;
 const MAX_RATE = 2;
@@ -77,15 +70,11 @@ function SentenceRow({
 export function ReaderMode({
   circuit,
   status,
-  textSize,
-  lineSpacing,
   shortcutsDisabled,
   showBanner = true,
 }: {
   circuit: Circuit;
   status: ReviewStatus;
-  textSize: TextSize;
-  lineSpacing: LineSpacing;
   shortcutsDisabled: boolean;
   showBanner?: boolean;
 }) {
@@ -135,24 +124,6 @@ export function ReaderMode({
     [circuit, order, canSpeak, rate],
   );
 
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (shortcutsDisabled || isTypingTarget(e.target)) return;
-      if (e.key === "1") setTab("overview");
-      else if (e.key === "2") setTab("blocks");
-      else if (e.key === "3") setTab("details");
-      else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-        e.preventDefault();
-        goTo((followIndex ?? -1) + 1);
-      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-        e.preventDefault();
-        goTo((followIndex ?? 1) - 1);
-      }
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [shortcutsDisabled, followIndex, goTo]);
-
   function playPause() {
     if (!canSpeak) return;
     if (playing) {
@@ -188,6 +159,35 @@ export function ReaderMode({
     }
   }
 
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (shortcutsDisabled || isTypingTarget(e.target)) return;
+      if (e.key === "1") setTab("overview");
+      else if (e.key === "2") setTab("blocks");
+      else if (e.key === "3") setTab("details");
+      else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        goTo((followIndex ?? -1) + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        goTo((followIndex ?? 1) - 1);
+      } else if (e.key === " ") {
+        e.preventDefault();
+        playPause();
+      } else if (e.key === "r" || e.key === "R") {
+        repeat();
+      } else if (e.key === "w" || e.key === "W") {
+        if (followIndex !== null) goTo(followIndex);
+      } else if (e.key === "[") {
+        changeRate(-RATE_STEP);
+      } else if (e.key === "]") {
+        changeRate(RATE_STEP);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
   useEffect(() => () => cancelSpeech(), []);
 
   const diagram = pictureVisible && (
@@ -195,14 +195,7 @@ export function ReaderMode({
   );
 
   return (
-    <div
-      ref={containerRef}
-      className={styles.layout}
-      style={{
-        fontSize: `calc(var(--size-body) * ${FONT_SCALE[textSize]})`,
-        lineHeight: LINE_SCALE[lineSpacing],
-      }}
-    >
+    <div ref={containerRef} className={styles.layout}>
       {showBanner && status === "unreviewed" && (
         <p className={styles.banner} role="note">
           Machine-read, not yet checked by a teacher.

@@ -52,3 +52,13 @@
 .icon:hover:not(:disabled) {
   background: var(--color-surface);
 }
+
+.success {
+  background: var(--color-success);
+  color: var(--color-on-success);
+  border-color: var(--color-success);
+}
+
+.success:hover:not(:disabled) {
+  filter: brightness(1.08);
+}

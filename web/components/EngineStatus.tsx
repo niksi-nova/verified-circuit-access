@@ -1,7 +1,7 @@
 "use client";
 
 import { useEngineStatus } from "@/lib/engine";
-import styles from "./SiteHeader.module.css";
+import styles from "./EngineStatus.module.css";
 
 export function EngineStatus() {
   const status = useEngineStatus();

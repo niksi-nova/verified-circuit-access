@@ -4,13 +4,21 @@ import * as Switch from "@radix-ui/react-switch";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CircuitClient } from "@/components/circuit/CircuitClient";
-import controlStyles from "@/components/circuit/ControlsPanel.module.css";
-import { Stepper } from "@/components/ui/Stepper";
+import switchStyles from "@/components/ui/Switch.module.css";
+import { EngineStatus } from "@/components/EngineStatus";
+import { ScreenHeader } from "@/components/ScreenHeader";
+import { ScreenShell } from "@/components/ScreenShell";
+import { Button } from "@/components/ui/Button";
+import { UploadIcon } from "@/components/ui/icons";
 import { api, useEngineStatus } from "@/lib/engine";
 import type { Circuit } from "@/lib/types";
 import styles from "./TryFlow.module.css";
 
-const STEPS = [{ label: "Choose picture" }, { label: "Reading it" }, { label: "Result" }];
+const STEPS = [
+  { num: 1, label: "Choose picture" },
+  { num: 2, label: "Reading it" },
+  { num: 3, label: "Result" },
+];
 
 const EXAMPLE_DRAG_TYPE = "application/x-braille-press-example";
 const EXAMPLES = ["002", "003", "014", "015", "019", "085", "095"];
@@ -223,143 +231,167 @@ export function TryFlow() {
   const step = current && run ? 3 : busy || jobId ? 2 : 1;
 
   return (
-    <div className={styles.wrap}>
-      <h1>Try it</h1>
-      <Stepper steps={STEPS} current={step} className={styles.stepper} />
-      <div role="status" aria-live="polite" className={styles.status}>
-        {engine === "offline" ? "The local analysis engine is offline."
-          : engine === "starting" ? "The local analysis engine is starting."
-          : notice}
-      </div>
-      {error && <p className={styles.alert} role="alert">{error}</p>}
+    <ScreenShell
+      header={
+        <ScreenHeader
+          back={{ href: "/", label: "Home" }}
+          title="Add a circuit"
+          extra={<EngineStatus />}
+        />
+      }
+    >
+      <div className={styles.wrap}>
+        <nav aria-label="Upload steps" className={styles.stepNav}>
+          {STEPS.map((s) => (
+            <span key={s.num} className={styles.stepItem} aria-current={s.num === step ? "step" : undefined}>
+              <span className={styles.stepNum}>{s.num}</span>
+              {s.label}
+            </span>
+          ))}
+        </nav>
 
-      {ready && (busy || jobId) ? (
-        <section aria-labelledby="reading-heading">
-          <h2 id="reading-heading">2. Reading the circuit</h2>
-          <p role="status" aria-live="polite">{cancelling ? "Cancelling analysis…" : progressLabel}</p>
-          <p>Elapsed: {progress?.elapsed_seconds ?? 0} seconds.</p>
-          {runs.length > 0 && <p>Usually about {Math.round(typicalDuration(runs))} seconds.</p>}
-          <button type="button" disabled={!jobId || cancelling} onClick={cancel}>Cancel</button>
-        </section>
-      ) : current && run ? (
-        <section aria-labelledby="result-heading">
-          <h2 id="result-heading" ref={heading} tabIndex={-1}>3. Result</h2>
-          <p className={styles.banner}>Machine-read, not yet checked by a teacher</p>
-          {current.from_saved && (
-            <p>
-              Saved result from {new Date(current.saved_timestamp).toLocaleString()}.{" "}
-              <button type="button" onClick={() => submit(() => fetchImage(`/api/runs/${run}/image`), false)}>
-                Run again
-              </button>
-            </p>
-          )}
-          {current.result.warnings?.map((warning) => <p key={warning}>{warning}</p>)}
-          <CircuitClient
-            key={`${run}:${current.saved_timestamp}`}
-            embedded
-            circuit={{ ...current.result, image_url: `/api/runs/${run}/image?v=${encodeURIComponent(current.saved_timestamp)}` }}
-            textDownloads={Object.fromEntries(LAYERS.map((layer) => [layer, `/api/runs/${run}/text/${layer}`]))}
-            verifierNote={`Verifier source: ${current.result.verifier_source ?? "unavailable"}`}
-          />
-          <button type="button" onClick={reset}>Analyse another image</button>
-        </section>
-      ) : ready && run ? (
-        <p role="status">Opening saved analysis…</p>
-      ) : (
-        <section aria-labelledby="add-heading">
-          <h2 id="add-heading">1. Add an image</h2>
-          <div
-            className={styles.drop}
-            data-dragging={dragging}
-            onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
-            onDragLeave={() => setDragging(false)}
-            onDrop={(event) => {
-              event.preventDefault();
-              setDragging(false);
-              const file = event.dataTransfer.files[0];
-              if (file) {
-                selectImage(file.name, async () => file);
-                return;
-              }
-              const example = event.dataTransfer.getData(EXAMPLE_DRAG_TYPE);
-              if (EXAMPLES.includes(example)) selectExample(example);
-            }}
-            onPaste={(event) => {
-              const file = event.clipboardData.files[0];
-              if (file) {
-                event.preventDefault();
-                selectImage(file.name || "Clipboard image", async () => file);
-              }
-            }}
-          >
-            <p>Drop an image or an example thumbnail here. You can also focus the button and paste from the clipboard.</p>
-            <p>PNG or JPEG, up to 10 MB. The image stays on this computer.</p>
-            <input
-              hidden ref={input} type="file" accept="image/png,image/jpeg,.jpg,.jpeg,.png"
-              onChange={(event) => {
-                const file = event.currentTarget.files?.[0];
-                event.currentTarget.value = "";
-                if (file) selectImage(file.name, async () => file);
-              }}
-            />
-            <button type="button" onClick={() => input.current?.click()}>Choose an image</button>
-          </div>
+        <div className={styles.status} role="status" aria-live="polite">
+          {engine === "offline" ? "The local analysis engine is offline."
+            : engine === "starting" ? "The local analysis engine is starting."
+            : notice}
+        </div>
+        {error && <p className={styles.alert} role="alert">{error}</p>}
 
-          {pending && (
-            <div>
-              <p role="status">{pending.name} selected. {ready ? "Ready to send." : "Waiting for the local engine."}</p>
-              <button type="button" disabled={!ready} onClick={() => submit(pending.load, useSaved)}>
-                Analyse selected image
-              </button>
-            </div>
-          )}
-
-          <h3>Examples</h3>
-          <p>These examples come from our evaluation set. How well this works on new textbook figures has not been measured yet.</p>
-          <ul className={styles.examples}>
-            {EXAMPLES.map((id) => (
-              <li key={id}>
-                <button type="button" onClick={() => selectExample(id)}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/api/examples/${id}`} alt="" draggable
-                    onDragStart={(event) => {
-                      event.dataTransfer.effectAllowed = "copy";
-                      event.dataTransfer.setData(EXAMPLE_DRAG_TYPE, id);
-                    }}
-                    width={108} height={76} />
-                  Example {id}
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div className={controlStyles.group}>
-            <Switch.Root id="use-saved" className={controlStyles.switchRoot} checked={useSaved} onCheckedChange={setUseSaved}>
-              <Switch.Thumb className={controlStyles.switchThumb} />
-            </Switch.Root>
-            <label htmlFor="use-saved">Use the saved result if this image was analysed before</label>
-          </div>
-        </section>
-      )}
-
-      {ready && (
-        <section className={styles.recent} aria-labelledby="recent-heading">
-          <h2 id="recent-heading">Recent analyses</h2>
-          {runs.length === 0 ? <p>No saved analyses.</p> : (
-            <ul>
-              {runs.map((entry) => (
-                <li key={entry.sha256}>
-                  <a href={tryUrl(entry.sha256)}>
-                    {new Date(entry.timestamp).toLocaleString()} ({entry.sha256.slice(0, 8)})
-                  </a>{" "}
-                  <button type="button" disabled={Boolean(jobId) || busy} aria-label={`Delete analysis ${entry.sha256.slice(0, 8)}`} onClick={() => deleteRun(entry.sha256)}>
-                    Delete
+        <div className={styles.panelFrame}>
+          {ready && (busy || jobId) ? (
+            <section className={styles.panel} aria-labelledby="reading-heading">
+              <h2 id="reading-heading">2. Reading the circuit</h2>
+              <p role="status" aria-live="polite">{cancelling ? "Cancelling analysis…" : progressLabel}</p>
+              <p>Elapsed: {progress?.elapsed_seconds ?? 0} seconds.</p>
+              {runs.length > 0 && <p>Usually about {Math.round(typicalDuration(runs))} seconds.</p>}
+              <Button variant="secondary" disabled={!jobId || cancelling} onClick={cancel}>Cancel</Button>
+            </section>
+          ) : current && run ? (
+            <section className={styles.panel} aria-labelledby="result-heading">
+              <h2 id="result-heading" ref={heading} tabIndex={-1}>3. Result</h2>
+              <p className={styles.banner}>Machine-read, not yet checked by a teacher</p>
+              {current.from_saved && (
+                <p>
+                  Saved result from {new Date(current.saved_timestamp).toLocaleString()}.{" "}
+                  <button type="button" onClick={() => submit(() => fetchImage(`/api/runs/${run}/image`), false)}>
+                    Run again
                   </button>
-                </li>
-              ))}
-            </ul>
+                </p>
+              )}
+              {current.result.warnings?.map((warning) => <p key={warning}>{warning}</p>)}
+              <CircuitClient
+                key={`${run}:${current.saved_timestamp}`}
+                embedded
+                circuit={{ ...current.result, image_url: `/api/runs/${run}/image?v=${encodeURIComponent(current.saved_timestamp)}` }}
+                textDownloads={Object.fromEntries(LAYERS.map((layer) => [layer, `/api/runs/${run}/text/${layer}`]))}
+                verifierNote={`Verifier source: ${current.result.verifier_source ?? "unavailable"}`}
+              />
+              <Button variant="secondary" onClick={reset}>Analyse another image</Button>
+            </section>
+          ) : ready && run ? (
+            <p role="status">Opening saved analysis…</p>
+          ) : (
+            <section className={styles.panel} aria-labelledby="add-heading">
+              <h2 id="add-heading">1. Add an image</h2>
+              <div
+                className={styles.drop}
+                data-dragging={dragging}
+                onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  setDragging(false);
+                  const file = event.dataTransfer.files[0];
+                  if (file) {
+                    selectImage(file.name, async () => file);
+                    return;
+                  }
+                  const example = event.dataTransfer.getData(EXAMPLE_DRAG_TYPE);
+                  if (EXAMPLES.includes(example)) selectExample(example);
+                }}
+                onPaste={(event) => {
+                  const file = event.clipboardData.files[0];
+                  if (file) {
+                    event.preventDefault();
+                    selectImage(file.name || "Clipboard image", async () => file);
+                  }
+                }}
+              >
+                <div className={styles.dropActions}>
+                  <Button variant="primary" onClick={() => input.current?.click()}>
+                    <UploadIcon width={20} height={20} />
+                    Choose a picture
+                  </Button>
+                  <input
+                    hidden ref={input} type="file" accept="image/png,image/jpeg,.jpg,.jpeg,.png"
+                    onChange={(event) => {
+                      const file = event.currentTarget.files?.[0];
+                      event.currentTarget.value = "";
+                      if (file) selectImage(file.name, async () => file);
+                    }}
+                  />
+                </div>
+                <p>Or drop a textbook photo or scan here (PNG, JPEG), up to 10 MB. You can also focus the button and paste from the clipboard.</p>
+              </div>
+
+              {pending && (
+                <div>
+                  <p role="status">{pending.name} selected. {ready ? "Ready to send." : "Waiting for the local engine."}</p>
+                  <Button variant="secondary" disabled={!ready} onClick={() => submit(pending.load, useSaved)}>
+                    Analyse selected image
+                  </Button>
+                </div>
+              )}
+
+              <div className={styles.scrollArea}>
+                <h3>Or try one of {EXAMPLES.length} example figures:</h3>
+                <ul className={styles.examples}>
+                  {EXAMPLES.map((id) => (
+                    <li key={id}>
+                      <button type="button" className={styles.exampleBtn} onClick={() => selectExample(id)}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={`/api/examples/${id}`} alt="" draggable
+                          onDragStart={(event) => {
+                            event.dataTransfer.effectAllowed = "copy";
+                            event.dataTransfer.setData(EXAMPLE_DRAG_TYPE, id);
+                          }}
+                          width={108} height={76} />
+                        Example {id}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <div className={switchStyles.group}>
+                  <Switch.Root id="use-saved" className={switchStyles.switchRoot} checked={useSaved} onCheckedChange={setUseSaved}>
+                    <Switch.Thumb className={switchStyles.switchThumb} />
+                  </Switch.Root>
+                  <label htmlFor="use-saved">Use the saved result if this image was analysed before</label>
+                </div>
+
+                {ready && (
+                  <section className={styles.recent} aria-labelledby="recent-heading">
+                    <h3 id="recent-heading">Recent analyses</h3>
+                    {runs.length === 0 ? <p>No saved analyses.</p> : (
+                      <ul>
+                        {runs.map((entry) => (
+                          <li key={entry.sha256}>
+                            <a href={tryUrl(entry.sha256)}>
+                              {new Date(entry.timestamp).toLocaleString()} ({entry.sha256.slice(0, 8)})
+                            </a>{" "}
+                            <button type="button" disabled={Boolean(jobId) || busy} aria-label={`Delete analysis ${entry.sha256.slice(0, 8)}`} onClick={() => deleteRun(entry.sha256)}>
+                              Delete
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                )}
+              </div>
+            </section>
           )}
-        </section>
-      )}
-    </div>
+        </div>
+      </div>
+    </ScreenShell>
   );
 }

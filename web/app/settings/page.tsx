@@ -1,15 +1,11 @@
+import { ScreenHeader } from "@/components/ScreenHeader";
+import { ScreenShell } from "@/components/ScreenShell";
 import { SettingsForm } from "./SettingsForm";
-import styles from "./page.module.css";
 
 export default function SettingsPage() {
   return (
-    <div className={styles.wrap}>
-      <h1>Settings</h1>
-      <p>
-        These preferences are saved in this browser only, and apply across every
-        screen.
-      </p>
+    <ScreenShell header={<ScreenHeader back={{ href: "/", label: "Home" }} title="Settings" />}>
       <SettingsForm />
-    </div>
+    </ScreenShell>
   );
 }

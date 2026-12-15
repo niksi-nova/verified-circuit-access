@@ -1,0 +1,104 @@
+.header {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-surface-low) 95%, transparent);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  min-height: 48px;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius);
+}
+
+.brand:hover {
+  background: var(--color-surface);
+}
+
+.separator {
+  color: var(--color-outline);
+}
+
+.breadcrumbLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius);
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  background: var(--color-surface);
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 2px solid var(--color-outline);
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.backButton:hover {
+  background: var(--color-surface-high);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.themeField {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.themeLabel {
+  font-weight: 700;
+  font-size: 0.95rem;
+}

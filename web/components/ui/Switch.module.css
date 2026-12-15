@@ -1,0 +1,33 @@
+.group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.switchRoot {
+  width: 44px;
+  height: 26px;
+  background: var(--color-outline-variant);
+  border-radius: 999px;
+  position: relative;
+  border: none;
+  cursor: pointer;
+}
+
+.switchRoot[data-state="checked"] {
+  background: var(--color-accent);
+}
+
+.switchThumb {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: var(--color-bg);
+  border-radius: 999px;
+  transform: translateX(3px);
+  transition: transform var(--motion-state) ease-out;
+}
+
+.switchThumb[data-state="checked"] {
+  transform: translateX(21px);
+}

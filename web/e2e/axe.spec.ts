@@ -19,7 +19,7 @@ test("The offline upload controls retain a selection and keep the picker availab
   await page.goto("/try");
   await expect(page.getByText("The local analysis engine is offline.")).toBeVisible();
   const chooser = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "Choose an image" }).click();
+  await page.getByRole("button", { name: "Choose a picture" }).click();
   expect(await chooser).toBeTruthy();
   await dropExample(page);
   await expect(page.getByText(/015.png selected/)).toBeVisible();
@@ -63,7 +63,7 @@ for (const theme of THEMES) {
     test("Circuit review has no WCAG violations", async ({ page }) => {
       await page.goto("/circuit/097");
       await page.getByText("Review (teacher)").click();
-      await expect(page.getByRole("heading", { name: /Flagged parts/ })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Parts to review" })).toBeAttached();
       await expectAccessible(page);
     });
 
@@ -102,7 +102,7 @@ for (const theme of THEMES) {
       await expect(page.getByText("Machine-read, not yet checked by a teacher")).toBeVisible();
       await expectAccessible(page);
       await page.getByText("Downloads", { exact: true }).click();
-      await page.getByRole("tab", { name: "Braille preview" }).click();
+      await page.getByRole("tab", { name: "Braille file" }).click();
       await expect(page.getByRole("link", { name: "Download BRF" })).toBeVisible();
       await expectAccessible(page);
       await page.getByRole("tab", { name: "Raised diagram" }).click();

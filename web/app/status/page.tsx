@@ -1,4 +1,5 @@
 import { OutputStatus } from "@/components/OutputStatus";
+import { ScreenHeader } from "@/components/ScreenHeader";
 import { getAllCircuits, getStatus } from "@/lib/data";
 import type { MetricsBlock } from "@/lib/types";
 import styles from "./page.module.css";
@@ -42,8 +43,9 @@ export default function StatusPage() {
   const circuits = getAllCircuits();
 
   return (
-    <div className={styles.wrap}>
-      <h1>Status</h1>
+    <div className={styles.page}>
+      <ScreenHeader back={{ href: "/", label: "Home" }} title="Status" />
+      <div className={styles.wrap}>
       <p>
         Every number below comes from a saved metrics file written by a real run (see{" "}
         <code>status.json</code>). Nothing here is estimated or hard-coded.
@@ -75,6 +77,7 @@ export default function StatusPage() {
           <li key={item}>{item}</li>
         ))}
       </ul>
+      </div>
     </div>
   );
 }

@@ -1,36 +1,98 @@
 .tabs {
-  margin-top: var(--space-lg);
-}
-
-.tabList {
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.cardGrid {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: var(--space-sm);
-  border-bottom: 1px solid var(--color-outline-variant);
 }
 
-.tabTrigger {
-  font-family: var(--font-heading);
-  background: transparent;
-  border: none;
-  padding: var(--space-sm) var(--space-md);
-  cursor: pointer;
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  text-align: left;
+  padding: var(--space-md);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-bg);
   color: var(--color-ink);
-  border-bottom: 3px solid transparent;
+  cursor: pointer;
 }
 
-.tabTrigger[data-state="active"] {
-  border-bottom-color: var(--color-accent);
+.card[data-state="active"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-container);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.cardHead h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  border: 2px solid currentColor;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badgeOk {
+  color: var(--color-secondary);
+  background: var(--color-secondary-container);
+}
+
+.badgeWarn {
+  color: var(--color-accent);
+  background: var(--color-accent-container);
+}
+
+.badgeNone {
+  color: var(--color-ink-muted);
+}
+
+.preview {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-md);
+  border: 2px solid var(--color-outline-variant);
+  border-radius: var(--radius);
+  background: var(--color-surface);
 }
 
 .tabContent {
-  padding: var(--space-md) 0;
+  padding: 0;
 }
 
 .downloadLink {
   display: inline-block;
   margin-right: var(--space-sm);
   font-family: var(--font-mono);
-  border: 1px solid var(--color-outline-variant);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
   padding: 2px 8px;
   text-decoration: none;
   color: var(--color-ink);
@@ -54,7 +116,8 @@
 }
 
 .calculation {
-  border: 1px solid var(--color-outline-variant);
+  border: 2px solid var(--color-outline-variant);
+  border-radius: var(--radius);
   margin-block: var(--space-md);
   padding: var(--space-md);
 }
@@ -88,5 +151,6 @@
   width: min(100%, 38rem);
   height: auto;
   margin-block-start: var(--space-md);
-  border: 1px solid var(--color-outline-variant);
+  border: 2px solid var(--color-outline-variant);
+  border-radius: var(--radius);
 }

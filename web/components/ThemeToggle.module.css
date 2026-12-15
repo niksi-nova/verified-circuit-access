@@ -4,6 +4,7 @@
 
 .select {
   min-height: 48px;
+  max-width: 100%;
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.9rem;
