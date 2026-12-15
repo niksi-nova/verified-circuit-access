@@ -9,6 +9,7 @@ describe("useLessonAudio", () => {
 
   beforeEach(() => {
     utterances = [];
+    window.localStorage.removeItem("braille-press:narration-voice:en");
     vi.stubGlobal("SpeechSynthesisUtterance", class {
       text: string;
       constructor(text: string) { this.text = text; }
@@ -23,6 +24,7 @@ describe("useLessonAudio", () => {
 
   afterEach(() => {
     cleanup();
+    window.localStorage.removeItem("braille-press:narration-voice:en");
     vi.unstubAllGlobals();
   });
 
@@ -109,4 +111,35 @@ describe("useLessonAudio", () => {
     expect(result.current.playing).toBe(true);
     expect(result.current.voiceUnavailable).toBe(false);
   });
+  it("remembers an explicit voice and uses it for the next sentence", () => {
+    synthesis.getVoices.mockReturnValue([
+      { lang: "en-IN", name: "Rishi", voiceURI: "rishi" },
+      { lang: "en-US", name: "Samantha", voiceURI: "samantha" },
+    ]);
+    const { result } = renderHook(() => useLessonAudio());
+    act(() => result.current.play(request));
+    expect(utterances[0].voice?.name).toBe("Samantha");
+    expect(utterances[0].pitch).toBe(1);
+    act(() => result.current.changeVoice("rishi"));
+    expect(utterances.at(-1)!.voice?.name).toBe("Rishi");
+    act(() => result.current.play({ ...request, text: "Next sentence." }));
+    expect(utterances.at(-1)!.voice?.name).toBe("Rishi");
+    expect(window.localStorage.getItem("braille-press:narration-voice:en")).toBe("rishi");
+  });
+
+  it("updates the chooser when the browser finishes loading voices", () => {
+    const listeners = new EventTarget();
+    Object.assign(synthesis, {
+      addEventListener: listeners.addEventListener.bind(listeners),
+      removeEventListener: listeners.removeEventListener.bind(listeners),
+    });
+    synthesis.getVoices.mockReturnValue([]);
+    const { result } = renderHook(() => useLessonAudio());
+    expect(result.current.availableVoices).toHaveLength(0);
+    synthesis.getVoices.mockReturnValue([{ lang: "en-US", name: "Samantha", voiceURI: "samantha" }]);
+    act(() => listeners.dispatchEvent(new Event("voiceschanged")));
+    expect(result.current.selectedVoiceId).toBe("samantha");
+    expect(result.current.availableVoices).toHaveLength(1);
+  });
+
 });

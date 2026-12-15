@@ -121,7 +121,7 @@ def find_differential_pairs(graph: CircuitGraph) -> list[dict]:
             if len(ids) == 2:
                 gate_a = graph.net_of(ids[0], "Gate")
                 gate_b = graph.net_of(ids[1], "Gate")
-                if gate_a is not None and gate_a != gate_b:
+                if gate_a is not None and gate_b is not None and gate_a != gate_b:
                     found.append(
                         {
                             "kind": "differential_pair_candidate",

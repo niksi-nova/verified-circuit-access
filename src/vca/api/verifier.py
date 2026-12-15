@@ -26,6 +26,29 @@ def _manifest_sha_to_circuit(manifest_path: Path) -> dict[str, str]:
     }
 
 
+def _same_evaluated_prediction(
+    prediction: dict, circuit_id: str, verifier_run: Path
+) -> bool:
+    """OOF probabilities belong to exact feature rows, not just C-number IDs."""
+    config_path = verifier_run / "config.json"
+    if not config_path.exists():
+        return False
+    config = json.loads(config_path.read_text())
+    root = Path(__file__).resolve().parents[3]
+    pipeline = Path(config.get("pipeline_run", "").replace("\\", "/"))
+    if not pipeline.is_absolute():
+        pipeline = root / pipeline
+    source = pipeline / "predictions" / f"{circuit_id}.json"
+    if not source.is_file():
+        return False
+    original = json.loads(source.read_text())
+    keys = ("netlist", "components", "rules", "crossings_cut")
+    return all(
+        key in original and key in prediction and original[key] == prediction[key]
+        for key in keys
+    )
+
+
 def resolve_verifier_probs(
     image_sha256: str,
     prediction: dict,
@@ -43,7 +66,11 @@ def resolve_verifier_probs(
             if cid == circuit_id
         }
         wanted = {c["component_id"] for c in prediction["components"]}
-        if wanted and wanted <= set(probs):
+        if (
+            wanted
+            and wanted == set(probs)
+            and _same_evaluated_prediction(prediction, circuit_id, verifier_run)
+        ):
             return probs, "cross-validated (this image is in our evaluation set)"
         # Detection differs from the stored run (component ids won't
         # line up) even though the image is byte-identical — fall

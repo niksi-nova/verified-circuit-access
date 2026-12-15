@@ -1,0 +1,1630 @@
+{
+  "id": "07d4a04a818b",
+  "image": "input.png",
+  "image_width": 639,
+  "image_height": 539,
+  "components": [
+    {
+      "id": "C6",
+      "category": "pmos",
+      "bbox": {
+        "x": 268.84332275390625,
+        "y": 83.39727020263672,
+        "width": 48.3231201171875,
+        "height": 60.220130920410156
+      },
+      "flags": {
+        "component_id": "C6",
+        "level": "no concern",
+        "strong_flags": [],
+        "weak_flags": [
+          "extra_contacts",
+          "floating_terminal"
+        ],
+        "verifier_p_wrong": 0.16151281905612616,
+        "reasons": [
+          "more wires touch this part's box than it has terminals",
+          "a terminal of this part is on a net nothing else is on",
+          "verifier estimates a 16% chance of an error here"
+        ]
+      },
+      "display_name": "upper-centre P-channel transistor (C6)"
+    },
+    {
+      "id": "C1",
+      "category": "voltage",
+      "bbox": {
+        "x": 84.813720703125,
+        "y": 133.61123657226562,
+        "width": 50.09672546386719,
+        "height": 41.802703857421875
+      },
+      "flags": {
+        "component_id": "C1",
+        "level": "no concern",
+        "strong_flags": [],
+        "weak_flags": [
+          "extra_contacts"
+        ],
+        "verifier_p_wrong": 0.15292083587590766,
+        "reasons": [
+          "more wires touch this part's box than it has terminals",
+          "verifier estimates a 15% chance of an error here"
+        ]
+      },
+      "display_name": "upper-left voltage source (C1)"
+    },
+    {
+      "id": "C4",
+      "category": "pmos",
+      "bbox": {
+        "x": 174.95736694335938,
+        "y": 222.55897521972656,
+        "width": 49.16105651855469,
+        "height": 60.02043151855469
+      },
+      "flags": {
+        "component_id": "C4",
+        "level": "no concern",
+        "strong_flags": [],
+        "weak_flags": [
+          "extra_contacts",
+          "floating_terminal"
+        ],
+        "verifier_p_wrong": 0.16151281905612616,
+        "reasons": [
+          "more wires touch this part's box than it has terminals",
+          "a terminal of this part is on a net nothing else is on",
+          "verifier estimates a 16% chance of an error here"
+        ]
+      },
+      "display_name": "middle-left P-channel transistor (C4)"
+    },
+    {
+      "id": "C2",
+      "category": "pmos",
+      "bbox": {
+        "x": 402.5221252441406,
+        "y": 222.7119140625,
+        "width": 47.257293701171875,
+        "height": 59.81561279296875
+      },
+      "flags": {
+        "component_id": "C2",
+        "level": "no concern",
+        "strong_flags": [],
+        "weak_flags": [
+          "extra_contacts",
+          "floating_terminal"
+        ],
+        "verifier_p_wrong": 0.1733559563110281,
+        "reasons": [
+          "more wires touch this part's box than it has terminals",
+          "a terminal of this part is on a net nothing else is on",
+          "verifier estimates a 17% chance of an error here"
+        ]
+      },
+      "display_name": "middle-right P-channel transistor (C2)"
+    },
+    {
+      "id": "C5",
+      "category": "nmos",
+      "bbox": {
+        "x": 214.3038330078125,
+        "y": 377.5292663574219,
+        "width": 48.68487548828125,
+        "height": 61.69537353515625
+      },
+      "flags": {
+        "component_id": "C5",
+        "level": "no concern",
+        "strong_flags": [],
+        "weak_flags": [
+          "extra_contacts"
+        ],
+        "verifier_p_wrong": 0.16151281905612616,
+        "reasons": [
+          "more wires touch this part's box than it has terminals",
+          "verifier estimates a 16% chance of an error here"
+        ]
+      },
+      "display_name": "lower-left N-channel transistor (C5)"
+    },
+    {
+      "id": "C3",
+      "category": "nmos",
+      "bbox": {
+        "x": 362.5085754394531,
+        "y": 376.376220703125,
+        "width": 48.150726318359375,
+        "height": 62.922210693359375
+      },
+      "flags": {
+        "component_id": "C3",
+        "level": "no concern",
+        "strong_flags": [],
+        "weak_flags": [
+          "extra_contacts"
+        ],
+        "verifier_p_wrong": 0.10796951196951196,
+        "reasons": [
+          "more wires touch this part's box than it has terminals",
+          "verifier estimates a 11% chance of an error here"
+        ]
+      },
+      "display_name": "lower-right N-channel transistor (C3)"
+    }
+  ],
+  "netlist": {
+    "schema_version": "1.0.0",
+    "components": [
+      {
+        "id": "C1",
+        "canonical_category": "voltage",
+        "terminals": [
+          {
+            "name": "Positive"
+          },
+          {
+            "name": "Negative"
+          }
+        ],
+        "bbox": {
+          "x": 84.813720703125,
+          "y": 133.61123657226562,
+          "width": 50.09672546386719,
+          "height": 41.802703857421875
+        }
+      },
+      {
+        "id": "C2",
+        "canonical_category": "pmos",
+        "terminals": [
+          {
+            "name": "Gate"
+          },
+          {
+            "name": "Source"
+          },
+          {
+            "name": "Drain"
+          }
+        ],
+        "bbox": {
+          "x": 402.5221252441406,
+          "y": 222.7119140625,
+          "width": 47.257293701171875,
+          "height": 59.81561279296875
+        }
+      },
+      {
+        "id": "C3",
+        "canonical_category": "nmos",
+        "terminals": [
+          {
+            "name": "Gate"
+          },
+          {
+            "name": "Drain"
+          },
+          {
+            "name": "Source"
+          }
+        ],
+        "bbox": {
+          "x": 362.5085754394531,
+          "y": 376.376220703125,
+          "width": 48.150726318359375,
+          "height": 62.922210693359375
+        }
+      },
+      {
+        "id": "C4",
+        "canonical_category": "pmos",
+        "terminals": [
+          {
+            "name": "Gate"
+          },
+          {
+            "name": "Source"
+          },
+          {
+            "name": "Drain"
+          }
+        ],
+        "bbox": {
+          "x": 174.95736694335938,
+          "y": 222.55897521972656,
+          "width": 49.16105651855469,
+          "height": 60.02043151855469
+        }
+      },
+      {
+        "id": "C5",
+        "canonical_category": "nmos",
+        "terminals": [
+          {
+            "name": "Gate"
+          },
+          {
+            "name": "Drain"
+          },
+          {
+            "name": "Source"
+          }
+        ],
+        "bbox": {
+          "x": 214.3038330078125,
+          "y": 377.5292663574219,
+          "width": 48.68487548828125,
+          "height": 61.69537353515625
+        }
+      },
+      {
+        "id": "C6",
+        "canonical_category": "pmos",
+        "terminals": [
+          {
+            "name": "Gate"
+          },
+          {
+            "name": "Source"
+          },
+          {
+            "name": "Drain"
+          }
+        ],
+        "bbox": {
+          "x": 268.84332275390625,
+          "y": 83.39727020263672,
+          "width": 48.3231201171875,
+          "height": 60.220130920410156
+        }
+      }
+    ],
+    "nets": [
+      {
+        "name": "net1",
+        "endpoints": [
+          {
+            "component_id": "C1",
+            "terminal_name": "Positive"
+          },
+          {
+            "component_id": "C6",
+            "terminal_name": "Gate"
+          }
+        ]
+      },
+      {
+        "name": "GND",
+        "endpoints": [
+          {
+            "component_id": "C1",
+            "terminal_name": "Negative"
+          },
+          {
+            "component_id": "C3",
+            "terminal_name": "Source"
+          },
+          {
+            "component_id": "C5",
+            "terminal_name": "Source"
+          }
+        ]
+      },
+      {
+        "name": "net5",
+        "endpoints": [
+          {
+            "component_id": "C2",
+            "terminal_name": "Source"
+          },
+          {
+            "component_id": "C4",
+            "terminal_name": "Source"
+          },
+          {
+            "component_id": "C6",
+            "terminal_name": "Drain"
+          }
+        ]
+      },
+      {
+        "name": "net6",
+        "endpoints": [
+          {
+            "component_id": "C2",
+            "terminal_name": "Gate"
+          }
+        ]
+      },
+      {
+        "name": "net7",
+        "endpoints": [
+          {
+            "component_id": "C2",
+            "terminal_name": "Drain"
+          },
+          {
+            "component_id": "C3",
+            "terminal_name": "Drain"
+          }
+        ]
+      },
+      {
+        "name": "net17",
+        "endpoints": [
+          {
+            "component_id": "C3",
+            "terminal_name": "Gate"
+          },
+          {
+            "component_id": "C4",
+            "terminal_name": "Drain"
+          },
+          {
+            "component_id": "C5",
+            "terminal_name": "Drain"
+          },
+          {
+            "component_id": "C5",
+            "terminal_name": "Gate"
+          }
+        ]
+      },
+      {
+        "name": "net19",
+        "endpoints": [
+          {
+            "component_id": "C4",
+            "terminal_name": "Gate"
+          }
+        ]
+      },
+      {
+        "name": "net29",
+        "endpoints": [
+          {
+            "component_id": "C6",
+            "terminal_name": "Source"
+          }
+        ]
+      }
+    ]
+  },
+  "nets": [
+    {
+      "id": "net1",
+      "label": "net 1",
+      "fanout": 2,
+      "components": [
+        "C1",
+        "C6"
+      ]
+    },
+    {
+      "id": "GND",
+      "label": "ground",
+      "fanout": 3,
+      "components": [
+        "C1",
+        "C3",
+        "C5"
+      ]
+    },
+    {
+      "id": "net5",
+      "label": "net 3",
+      "fanout": 3,
+      "components": [
+        "C2",
+        "C4",
+        "C6"
+      ]
+    },
+    {
+      "id": "net6",
+      "label": "net 6",
+      "fanout": 1,
+      "components": [
+        "C2"
+      ]
+    },
+    {
+      "id": "net7",
+      "label": "net 7",
+      "fanout": 2,
+      "components": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "net17",
+      "label": "net 5",
+      "fanout": 4,
+      "components": [
+        "C3",
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "net19",
+      "label": "net 4",
+      "fanout": 1,
+      "components": [
+        "C4"
+      ]
+    },
+    {
+      "id": "net29",
+      "label": "net 2",
+      "fanout": 1,
+      "components": [
+        "C6"
+      ]
+    }
+  ],
+  "flags": {
+    "circuit": {
+      "no_ground": false,
+      "no_supply": true,
+      "rail_conflict": false
+    },
+    "flagged_count": 0
+  },
+  "explanation": {
+    "layer1_overview": [
+      {
+        "id": "f1",
+        "section": "overview",
+        "text": "The model identified 6 parts: 2 N-channel transistors, 3 P-channel transistors, 1 voltage source.",
+        "components": [
+          "C6",
+          "C1",
+          "C4",
+          "C2",
+          "C5",
+          "C3"
+        ],
+        "nets": [],
+        "kind": "extracted"
+      },
+      {
+        "id": "f3",
+        "section": "overview",
+        "text": "A connection means two terminals share the same wire network. It does not by itself tell us which way current flows.",
+        "components": [],
+        "nets": [],
+        "kind": "extracted"
+      },
+      {
+        "id": "f5",
+        "section": "overview",
+        "text": "The wiring suggests a possible differential pair. A differential pair can respond to the difference between two input voltages. A teacher needs to confirm this interpretation.",
+        "components": [
+          "C4",
+          "C2"
+        ],
+        "nets": [
+          "net5"
+        ],
+        "kind": "interpretation"
+      },
+      {
+        "id": "f2",
+        "section": "overview",
+        "text": "The circuit's overall purpose has not been confirmed. The sections below describe the detected parts and connections.",
+        "components": [],
+        "nets": [],
+        "kind": "uncertainty"
+      },
+      {
+        "id": "f12",
+        "section": "uncertainties",
+        "text": "Check the upper-centre P-channel transistor (C6): more wires touch this part's box than it has terminals; a terminal of this part is on a net nothing else is on.",
+        "components": [
+          "C6"
+        ],
+        "nets": [],
+        "kind": "uncertainty"
+      },
+      {
+        "id": "f16",
+        "section": "uncertainties",
+        "text": "Check the upper-left voltage source (C1): more wires touch this part's box than it has terminals.",
+        "components": [
+          "C1"
+        ],
+        "nets": [],
+        "kind": "uncertainty"
+      },
+      {
+        "id": "f21",
+        "section": "uncertainties",
+        "text": "Check the middle-left P-channel transistor (C4): more wires touch this part's box than it has terminals; a terminal of this part is on a net nothing else is on.",
+        "components": [
+          "C4"
+        ],
+        "nets": [],
+        "kind": "uncertainty"
+      },
+      {
+        "id": "f26",
+        "section": "uncertainties",
+        "text": "Check the middle-right P-channel transistor (C2): more wires touch this part's box than it has terminals; a terminal of this part is on a net nothing else is on.",
+        "components": [
+          "C2"
+        ],
+        "nets": [],
+        "kind": "uncertainty"
+      },
+      {
+        "id": "f31",
+        "section": "uncertainties",
+        "text": "Check the lower-left N-channel transistor (C5): more wires touch this part's box than it has terminals.",
+        "components": [
+          "C5"
+        ],
+        "nets": [],
+        "kind": "uncertainty"
+      },
+      {
+        "id": "f36",
+        "section": "uncertainties",
+        "text": "Check the lower-right N-channel transistor (C3): more wires touch this part's box than it has terminals.",
+        "components": [
+          "C3"
+        ],
+        "nets": [],
+        "kind": "uncertainty"
+      },
+      {
+        "id": "f37",
+        "section": "uncertainties",
+        "text": "A supply connection was not identified. It may still be present in the drawing; ask a teacher to check.",
+        "components": [],
+        "nets": [],
+        "kind": "uncertainty"
+      },
+      {
+        "id": "f38",
+        "section": "uncertainties",
+        "text": "Some printed component labels have not been confirmed. Position descriptions and C numbers are temporary identifiers, not labels read from the drawing.",
+        "components": [],
+        "nets": [],
+        "kind": "uncertainty"
+      },
+      {
+        "id": "f39",
+        "section": "uncertainties",
+        "text": "This is a machine-read explanation, not a teacher-approved circuit. An unflagged part can still contain an error.",
+        "components": [],
+        "nets": [],
+        "kind": "uncertainty"
+      }
+    ],
+    "layer2_blocks": [
+      {
+        "id": "f7",
+        "section": "blocks",
+        "text": "lower-left N-channel transistor (C5) is possibly diode-connected (its gate and drain are on the same net, net 5).",
+        "components": [
+          "C5"
+        ],
+        "nets": [
+          "net17"
+        ],
+        "kind": "interpretation"
+      },
+      {
+        "id": "f4",
+        "section": "blocks",
+        "text": "lower-right N-channel transistor (C3) and lower-left N-channel transistor (C5) share a gate net and a source net, with one diode-connected: a possible current mirror.",
+        "components": [
+          "C3",
+          "C5"
+        ],
+        "nets": [
+          "net17",
+          "GND"
+        ],
+        "kind": "interpretation"
+      },
+      {
+        "id": "f6",
+        "section": "blocks",
+        "text": "middle-left P-channel transistor (C4) and middle-right P-channel transistor (C2) share a source net (net 3) but have different gate nets: a possible differential pair.",
+        "components": [
+          "C4",
+          "C2"
+        ],
+        "nets": [
+          "net5"
+        ],
+        "kind": "interpretation"
+      },
+      {
+        "id": "f8",
+        "section": "walkthrough",
+        "text": "Find the upper-centre P-channel transistor (C6). It has 3 terminals.",
+        "components": [
+          "C6"
+        ],
+        "nets": [],
+        "kind": "extracted"
+      },
+      {
+        "id": "f13",
+        "section": "walkthrough",
+        "text": "Find the upper-left voltage source (C1). It has 2 terminals.",
+        "components": [
+          "C1"
+        ],
+        "nets": [],
+        "kind": "extracted"
+      },
+      {
+        "id": "f17",
+        "section": "walkthrough",
+        "text": "Find the middle-left P-channel transistor (C4). It has 3 terminals.",
+        "components": [
+          "C4"
+        ],
+        "nets": [],
+        "kind": "extracted"
+      },
+      {
+        "id": "f22",
+        "section": "walkthrough",
+        "text": "Find the middle-right P-channel transistor (C2). It has 3 terminals.",
+        "components": [
+          "C2"
+        ],
+        "nets": [],
+        "kind": "extracted"
+      },
+      {
+        "id": "f27",
+        "section": "walkthrough",
+        "text": "Find the lower-left N-channel transistor (C5). It has 3 terminals.",
+        "components": [
+          "C5"
+        ],
+        "nets": [],
+        "kind": "extracted"
+      },
+      {
+        "id": "f32",
+        "section": "walkthrough",
+        "text": "Find the lower-right N-channel transistor (C3). It has 3 terminals.",
+        "components": [
+          "C3"
+        ],
+        "nets": [],
+        "kind": "extracted"
+      }
+    ],
+    "layer3_details": [
+      {
+        "id": "f9",
+        "section": "details",
+        "text": "The Gate terminal of the upper-centre P-channel transistor (C6) connects to net 1, shared with the Positive terminal of the upper-left voltage source (C1).",
+        "components": [
+          "C6",
+          "C1"
+        ],
+        "nets": [
+          "net1"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f10",
+        "section": "details",
+        "text": "The Source terminal of the upper-centre P-channel transistor (C6) reaches net 2. No other component terminal was identified on this connection.",
+        "components": [
+          "C6"
+        ],
+        "nets": [
+          "net29"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f11",
+        "section": "details",
+        "text": "The Drain terminal of the upper-centre P-channel transistor (C6) connects to net 3, shared with the Source terminal of the middle-right P-channel transistor (C2); the Source terminal of the middle-left P-channel transistor (C4).",
+        "components": [
+          "C6",
+          "C2",
+          "C4"
+        ],
+        "nets": [
+          "net5"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f14",
+        "section": "details",
+        "text": "The Positive terminal of the upper-left voltage source (C1) connects to net 1, shared with the Gate terminal of the upper-centre P-channel transistor (C6).",
+        "components": [
+          "C1",
+          "C6"
+        ],
+        "nets": [
+          "net1"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f15",
+        "section": "details",
+        "text": "The Negative terminal of the upper-left voltage source (C1) connects to ground, shared with the Source terminal of the lower-right N-channel transistor (C3); the Source terminal of the lower-left N-channel transistor (C5).",
+        "components": [
+          "C1",
+          "C3",
+          "C5"
+        ],
+        "nets": [
+          "GND"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f18",
+        "section": "details",
+        "text": "The Gate terminal of the middle-left P-channel transistor (C4) reaches net 4. No other component terminal was identified on this connection.",
+        "components": [
+          "C4"
+        ],
+        "nets": [
+          "net19"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f19",
+        "section": "details",
+        "text": "The Source terminal of the middle-left P-channel transistor (C4) connects to net 3, shared with the Source terminal of the middle-right P-channel transistor (C2); the Drain terminal of the upper-centre P-channel transistor (C6).",
+        "components": [
+          "C4",
+          "C2",
+          "C6"
+        ],
+        "nets": [
+          "net5"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f20",
+        "section": "details",
+        "text": "The Drain terminal of the middle-left P-channel transistor (C4) connects to net 5, shared with the Gate terminal of the lower-right N-channel transistor (C3); the Drain terminal of the lower-left N-channel transistor (C5); the Gate terminal of the lower-left N-channel transistor (C5).",
+        "components": [
+          "C4",
+          "C3",
+          "C5",
+          "C5"
+        ],
+        "nets": [
+          "net17"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f23",
+        "section": "details",
+        "text": "The Gate terminal of the middle-right P-channel transistor (C2) reaches net 6. No other component terminal was identified on this connection.",
+        "components": [
+          "C2"
+        ],
+        "nets": [
+          "net6"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f24",
+        "section": "details",
+        "text": "The Source terminal of the middle-right P-channel transistor (C2) connects to net 3, shared with the Source terminal of the middle-left P-channel transistor (C4); the Drain terminal of the upper-centre P-channel transistor (C6).",
+        "components": [
+          "C2",
+          "C4",
+          "C6"
+        ],
+        "nets": [
+          "net5"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f25",
+        "section": "details",
+        "text": "The Drain terminal of the middle-right P-channel transistor (C2) connects to net 7, shared with the Drain terminal of the lower-right N-channel transistor (C3).",
+        "components": [
+          "C2",
+          "C3"
+        ],
+        "nets": [
+          "net7"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f28",
+        "section": "details",
+        "text": "The Gate terminal of the lower-left N-channel transistor (C5) connects to net 5, shared with the Gate terminal of the lower-right N-channel transistor (C3); the Drain terminal of the middle-left P-channel transistor (C4); the Drain terminal of the lower-left N-channel transistor (C5).",
+        "components": [
+          "C5",
+          "C3",
+          "C4",
+          "C5"
+        ],
+        "nets": [
+          "net17"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f29",
+        "section": "details",
+        "text": "The Drain terminal of the lower-left N-channel transistor (C5) connects to net 5, shared with the Gate terminal of the lower-right N-channel transistor (C3); the Drain terminal of the middle-left P-channel transistor (C4); the Gate terminal of the lower-left N-channel transistor (C5).",
+        "components": [
+          "C5",
+          "C3",
+          "C4",
+          "C5"
+        ],
+        "nets": [
+          "net17"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f30",
+        "section": "details",
+        "text": "The Source terminal of the lower-left N-channel transistor (C5) connects to ground, shared with the Negative terminal of the upper-left voltage source (C1); the Source terminal of the lower-right N-channel transistor (C3).",
+        "components": [
+          "C5",
+          "C1",
+          "C3"
+        ],
+        "nets": [
+          "GND"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f33",
+        "section": "details",
+        "text": "The Gate terminal of the lower-right N-channel transistor (C3) connects to net 5, shared with the Drain terminal of the middle-left P-channel transistor (C4); the Drain terminal of the lower-left N-channel transistor (C5); the Gate terminal of the lower-left N-channel transistor (C5).",
+        "components": [
+          "C3",
+          "C4",
+          "C5",
+          "C5"
+        ],
+        "nets": [
+          "net17"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f34",
+        "section": "details",
+        "text": "The Drain terminal of the lower-right N-channel transistor (C3) connects to net 7, shared with the Drain terminal of the middle-right P-channel transistor (C2).",
+        "components": [
+          "C3",
+          "C2"
+        ],
+        "nets": [
+          "net7"
+        ],
+        "kind": "extracted"
+      },
+      {
+        "id": "f35",
+        "section": "details",
+        "text": "The Source terminal of the lower-right N-channel transistor (C3) connects to ground, shared with the Negative terminal of the upper-left voltage source (C1); the Source terminal of the lower-left N-channel transistor (C5).",
+        "components": [
+          "C3",
+          "C1",
+          "C5"
+        ],
+        "nets": [
+          "GND"
+        ],
+        "kind": "extracted"
+      }
+    ]
+  },
+  "flagged_count": 0,
+  "verification_note": "The error checker is an early version: it catches about 1 in 6 errors at its default setting (AUROC 0.66, from the recorded verifier run).",
+  "extraction_evidence": [
+    {
+      "component_id": "C1",
+      "detector_class": "voltage-lines",
+      "category": "voltage",
+      "detector_score": 0.9463034272193909,
+      "box_area": 2094.1785787926055,
+      "box_aspect": 1.1984087353472173,
+      "orientation": "u",
+      "orientation_source": "predicted",
+      "orientation_p": 1.0,
+      "mirror_source": "n/a",
+      "mirrored_p": null,
+      "terminals": 2,
+      "unconnected_terminals": 0,
+      "extra_contacts": 4,
+      "max_terminal_distance": 0.2306,
+      "mean_terminal_distance": 0.2124,
+      "min_net_fanout": 2,
+      "rules": [
+        "extra_contacts"
+      ]
+    },
+    {
+      "component_id": "C2",
+      "detector_class": "pmos",
+      "category": "pmos",
+      "detector_score": 0.9347404837608337,
+      "box_area": 2826.723981672898,
+      "box_aspect": 0.7900494786325571,
+      "orientation": "r",
+      "orientation_source": "predicted",
+      "orientation_p": 1.0,
+      "mirror_source": "convention",
+      "mirrored_p": null,
+      "terminals": 3,
+      "unconnected_terminals": 0,
+      "extra_contacts": 11,
+      "max_terminal_distance": 0.1783,
+      "mean_terminal_distance": 0.17073333333333332,
+      "min_net_fanout": 1,
+      "rules": [
+        "floating_terminal",
+        "extra_contacts"
+      ]
+    },
+    {
+      "component_id": "C3",
+      "detector_class": "nmos",
+      "category": "nmos",
+      "detector_score": 0.928578794002533,
+      "box_area": 3029.750146442093,
+      "box_aspect": 0.7652421265523187,
+      "orientation": "l",
+      "orientation_source": "predicted",
+      "orientation_p": 0.9999716281890869,
+      "mirror_source": "convention",
+      "mirrored_p": null,
+      "terminals": 3,
+      "unconnected_terminals": 0,
+      "extra_contacts": 2,
+      "max_terminal_distance": 0.1979,
+      "mean_terminal_distance": 0.18146666666666667,
+      "min_net_fanout": 2,
+      "rules": [
+        "extra_contacts"
+      ]
+    },
+    {
+      "component_id": "C4",
+      "detector_class": "pmos",
+      "category": "pmos",
+      "detector_score": 0.9262984395027161,
+      "box_area": 2950.667826151708,
+      "box_aspect": 0.8190720272205484,
+      "orientation": "l",
+      "orientation_source": "predicted",
+      "orientation_p": 0.9999997615814209,
+      "mirror_source": "convention",
+      "mirrored_p": null,
+      "terminals": 3,
+      "unconnected_terminals": 0,
+      "extra_contacts": 5,
+      "max_terminal_distance": 0.2028,
+      "mean_terminal_distance": 0.1932666666666667,
+      "min_net_fanout": 1,
+      "rules": [
+        "floating_terminal",
+        "extra_contacts"
+      ]
+    },
+    {
+      "component_id": "C5",
+      "detector_class": "nmos",
+      "category": "nmos",
+      "detector_score": 0.9207673072814941,
+      "box_area": 3003.6315787620842,
+      "box_aspect": 0.7891171201117512,
+      "orientation": "r",
+      "orientation_source": "predicted",
+      "orientation_p": 0.9999997615814209,
+      "mirror_source": "convention",
+      "mirrored_p": null,
+      "terminals": 3,
+      "unconnected_terminals": 0,
+      "extra_contacts": 4,
+      "max_terminal_distance": 0.1769,
+      "mean_terminal_distance": 0.16976666666666665,
+      "min_net_fanout": 3,
+      "rules": [
+        "extra_contacts"
+      ]
+    },
+    {
+      "component_id": "C6",
+      "detector_class": "pmos",
+      "category": "pmos",
+      "detector_score": 0.9155527353286743,
+      "box_area": 2910.024619939737,
+      "box_aspect": 0.8024412995888979,
+      "orientation": "l",
+      "orientation_source": "predicted",
+      "orientation_p": 1.0,
+      "mirror_source": "convention",
+      "mirrored_p": null,
+      "terminals": 3,
+      "unconnected_terminals": 0,
+      "extra_contacts": 2,
+      "max_terminal_distance": 0.2039,
+      "mean_terminal_distance": 0.1856,
+      "min_net_fanout": 1,
+      "rules": [
+        "floating_terminal",
+        "extra_contacts"
+      ]
+    }
+  ],
+  "label_candidates": [
+    {
+      "component_id": "C6",
+      "label": "M5",
+      "confidence": 0.771,
+      "source": "tesseract",
+      "confirmed": false
+    },
+    {
+      "component_id": "C3",
+      "label": "M4",
+      "confidence": 0.938,
+      "source": "tesseract",
+      "confirmed": false
+    }
+  ],
+  "student_explanation": {
+    "version": 1,
+    "language": "en",
+    "source": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "status": "accepted",
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Big picture",
+        "sentences": [
+          {
+            "id": "f1",
+            "section": "overview",
+            "text": "The model identified 6 parts: 2 N-channel transistors, 3 P-channel transistors, 1 voltage source.",
+            "components": [
+              "C6",
+              "C1",
+              "C4",
+              "C2",
+              "C5",
+              "C3"
+            ],
+            "nets": [],
+            "kind": "extracted"
+          },
+          {
+            "id": "f3",
+            "section": "overview",
+            "text": "A connection means two terminals share the same wire network. It does not by itself tell us which way current flows.",
+            "components": [],
+            "nets": [],
+            "kind": "extracted"
+          },
+          {
+            "id": "f5",
+            "section": "overview",
+            "text": "The wiring suggests a possible differential pair. A differential pair can respond to the difference between two input voltages. A teacher needs to confirm this interpretation.",
+            "components": [
+              "C4",
+              "C2"
+            ],
+            "nets": [
+              "net5"
+            ],
+            "kind": "interpretation"
+          },
+          {
+            "id": "f2",
+            "section": "overview",
+            "text": "The circuit's overall purpose has not been confirmed. The sections below describe the detected parts and connections.",
+            "components": [],
+            "nets": [],
+            "kind": "uncertainty"
+          }
+        ]
+      },
+      {
+        "id": "blocks",
+        "title": "Main sections",
+        "sentences": [
+          {
+            "id": "f7",
+            "section": "blocks",
+            "text": "lower-left N-channel transistor (C5) is possibly diode-connected (its gate and drain are on the same net, net 5).",
+            "components": [
+              "C5"
+            ],
+            "nets": [
+              "net17"
+            ],
+            "kind": "interpretation"
+          },
+          {
+            "id": "f4",
+            "section": "blocks",
+            "text": "lower-right N-channel transistor (C3) and lower-left N-channel transistor (C5) share a gate net and a source net, with one diode-connected: a possible current mirror.",
+            "components": [
+              "C3",
+              "C5"
+            ],
+            "nets": [
+              "net17",
+              "GND"
+            ],
+            "kind": "interpretation"
+          },
+          {
+            "id": "f6",
+            "section": "blocks",
+            "text": "middle-left P-channel transistor (C4) and middle-right P-channel transistor (C2) share a source net (net 3) but have different gate nets: a possible differential pair.",
+            "components": [
+              "C4",
+              "C2"
+            ],
+            "nets": [
+              "net5"
+            ],
+            "kind": "interpretation"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "title": "Guided walkthrough",
+        "sentences": [
+          {
+            "id": "f8",
+            "section": "walkthrough",
+            "text": "Find the upper-centre P-channel transistor (C6). It has 3 terminals.",
+            "components": [
+              "C6"
+            ],
+            "nets": [],
+            "kind": "extracted"
+          },
+          {
+            "id": "f13",
+            "section": "walkthrough",
+            "text": "Find the upper-left voltage source (C1). It has 2 terminals.",
+            "components": [
+              "C1"
+            ],
+            "nets": [],
+            "kind": "extracted"
+          },
+          {
+            "id": "f17",
+            "section": "walkthrough",
+            "text": "Find the middle-left P-channel transistor (C4). It has 3 terminals.",
+            "components": [
+              "C4"
+            ],
+            "nets": [],
+            "kind": "extracted"
+          },
+          {
+            "id": "f22",
+            "section": "walkthrough",
+            "text": "Find the middle-right P-channel transistor (C2). It has 3 terminals.",
+            "components": [
+              "C2"
+            ],
+            "nets": [],
+            "kind": "extracted"
+          },
+          {
+            "id": "f27",
+            "section": "walkthrough",
+            "text": "Find the lower-left N-channel transistor (C5). It has 3 terminals.",
+            "components": [
+              "C5"
+            ],
+            "nets": [],
+            "kind": "extracted"
+          },
+          {
+            "id": "f32",
+            "section": "walkthrough",
+            "text": "Find the lower-right N-channel transistor (C3). It has 3 terminals.",
+            "components": [
+              "C3"
+            ],
+            "nets": [],
+            "kind": "extracted"
+          }
+        ]
+      },
+      {
+        "id": "details",
+        "title": "Terminal connections",
+        "sentences": [
+          {
+            "id": "f9",
+            "section": "details",
+            "text": "The Gate terminal of the upper-centre P-channel transistor (C6) connects to net 1, shared with the Positive terminal of the upper-left voltage source (C1).",
+            "components": [
+              "C6",
+              "C1"
+            ],
+            "nets": [
+              "net1"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f10",
+            "section": "details",
+            "text": "The Source terminal of the upper-centre P-channel transistor (C6) reaches net 2. No other component terminal was identified on this connection.",
+            "components": [
+              "C6"
+            ],
+            "nets": [
+              "net29"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f11",
+            "section": "details",
+            "text": "The Drain terminal of the upper-centre P-channel transistor (C6) connects to net 3, shared with the Source terminal of the middle-right P-channel transistor (C2); the Source terminal of the middle-left P-channel transistor (C4).",
+            "components": [
+              "C6",
+              "C2",
+              "C4"
+            ],
+            "nets": [
+              "net5"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f14",
+            "section": "details",
+            "text": "The Positive terminal of the upper-left voltage source (C1) connects to net 1, shared with the Gate terminal of the upper-centre P-channel transistor (C6).",
+            "components": [
+              "C1",
+              "C6"
+            ],
+            "nets": [
+              "net1"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f15",
+            "section": "details",
+            "text": "The Negative terminal of the upper-left voltage source (C1) connects to ground, shared with the Source terminal of the lower-right N-channel transistor (C3); the Source terminal of the lower-left N-channel transistor (C5).",
+            "components": [
+              "C1",
+              "C3",
+              "C5"
+            ],
+            "nets": [
+              "GND"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f18",
+            "section": "details",
+            "text": "The Gate terminal of the middle-left P-channel transistor (C4) reaches net 4. No other component terminal was identified on this connection.",
+            "components": [
+              "C4"
+            ],
+            "nets": [
+              "net19"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f19",
+            "section": "details",
+            "text": "The Source terminal of the middle-left P-channel transistor (C4) connects to net 3, shared with the Source terminal of the middle-right P-channel transistor (C2); the Drain terminal of the upper-centre P-channel transistor (C6).",
+            "components": [
+              "C4",
+              "C2",
+              "C6"
+            ],
+            "nets": [
+              "net5"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f20",
+            "section": "details",
+            "text": "The Drain terminal of the middle-left P-channel transistor (C4) connects to net 5, shared with the Gate terminal of the lower-right N-channel transistor (C3); the Drain terminal of the lower-left N-channel transistor (C5); the Gate terminal of the lower-left N-channel transistor (C5).",
+            "components": [
+              "C4",
+              "C3",
+              "C5",
+              "C5"
+            ],
+            "nets": [
+              "net17"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f23",
+            "section": "details",
+            "text": "The Gate terminal of the middle-right P-channel transistor (C2) reaches net 6. No other component terminal was identified on this connection.",
+            "components": [
+              "C2"
+            ],
+            "nets": [
+              "net6"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f24",
+            "section": "details",
+            "text": "The Source terminal of the middle-right P-channel transistor (C2) connects to net 3, shared with the Source terminal of the middle-left P-channel transistor (C4); the Drain terminal of the upper-centre P-channel transistor (C6).",
+            "components": [
+              "C2",
+              "C4",
+              "C6"
+            ],
+            "nets": [
+              "net5"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f25",
+            "section": "details",
+            "text": "The Drain terminal of the middle-right P-channel transistor (C2) connects to net 7, shared with the Drain terminal of the lower-right N-channel transistor (C3).",
+            "components": [
+              "C2",
+              "C3"
+            ],
+            "nets": [
+              "net7"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f28",
+            "section": "details",
+            "text": "The Gate terminal of the lower-left N-channel transistor (C5) connects to net 5, shared with the Gate terminal of the lower-right N-channel transistor (C3); the Drain terminal of the middle-left P-channel transistor (C4); the Drain terminal of the lower-left N-channel transistor (C5).",
+            "components": [
+              "C5",
+              "C3",
+              "C4",
+              "C5"
+            ],
+            "nets": [
+              "net17"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f29",
+            "section": "details",
+            "text": "The Drain terminal of the lower-left N-channel transistor (C5) connects to net 5, shared with the Gate terminal of the lower-right N-channel transistor (C3); the Drain terminal of the middle-left P-channel transistor (C4); the Gate terminal of the lower-left N-channel transistor (C5).",
+            "components": [
+              "C5",
+              "C3",
+              "C4",
+              "C5"
+            ],
+            "nets": [
+              "net17"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f30",
+            "section": "details",
+            "text": "The Source terminal of the lower-left N-channel transistor (C5) connects to ground, shared with the Negative terminal of the upper-left voltage source (C1); the Source terminal of the lower-right N-channel transistor (C3).",
+            "components": [
+              "C5",
+              "C1",
+              "C3"
+            ],
+            "nets": [
+              "GND"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f33",
+            "section": "details",
+            "text": "The Gate terminal of the lower-right N-channel transistor (C3) connects to net 5, shared with the Drain terminal of the middle-left P-channel transistor (C4); the Drain terminal of the lower-left N-channel transistor (C5); the Gate terminal of the lower-left N-channel transistor (C5).",
+            "components": [
+              "C3",
+              "C4",
+              "C5",
+              "C5"
+            ],
+            "nets": [
+              "net17"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f34",
+            "section": "details",
+            "text": "The Drain terminal of the lower-right N-channel transistor (C3) connects to net 7, shared with the Drain terminal of the middle-right P-channel transistor (C2).",
+            "components": [
+              "C3",
+              "C2"
+            ],
+            "nets": [
+              "net7"
+            ],
+            "kind": "extracted"
+          },
+          {
+            "id": "f35",
+            "section": "details",
+            "text": "The Source terminal of the lower-right N-channel transistor (C3) connects to ground, shared with the Negative terminal of the upper-left voltage source (C1); the Source terminal of the lower-left N-channel transistor (C5).",
+            "components": [
+              "C3",
+              "C1",
+              "C5"
+            ],
+            "nets": [
+              "GND"
+            ],
+            "kind": "extracted"
+          }
+        ]
+      },
+      {
+        "id": "uncertainties",
+        "title": "What needs checking",
+        "sentences": [
+          {
+            "id": "f12",
+            "section": "uncertainties",
+            "text": "Check the upper-centre P-channel transistor (C6): more wires touch this part's box than it has terminals; a terminal of this part is on a net nothing else is on.",
+            "components": [
+              "C6"
+            ],
+            "nets": [],
+            "kind": "uncertainty"
+          },
+          {
+            "id": "f16",
+            "section": "uncertainties",
+            "text": "Check the upper-left voltage source (C1): more wires touch this part's box than it has terminals.",
+            "components": [
+              "C1"
+            ],
+            "nets": [],
+            "kind": "uncertainty"
+          },
+          {
+            "id": "f21",
+            "section": "uncertainties",
+            "text": "Check the middle-left P-channel transistor (C4): more wires touch this part's box than it has terminals; a terminal of this part is on a net nothing else is on.",
+            "components": [
+              "C4"
+            ],
+            "nets": [],
+            "kind": "uncertainty"
+          },
+          {
+            "id": "f26",
+            "section": "uncertainties",
+            "text": "Check the middle-right P-channel transistor (C2): more wires touch this part's box than it has terminals; a terminal of this part is on a net nothing else is on.",
+            "components": [
+              "C2"
+            ],
+            "nets": [],
+            "kind": "uncertainty"
+          },
+          {
+            "id": "f31",
+            "section": "uncertainties",
+            "text": "Check the lower-left N-channel transistor (C5): more wires touch this part's box than it has terminals.",
+            "components": [
+              "C5"
+            ],
+            "nets": [],
+            "kind": "uncertainty"
+          },
+          {
+            "id": "f36",
+            "section": "uncertainties",
+            "text": "Check the lower-right N-channel transistor (C3): more wires touch this part's box than it has terminals.",
+            "components": [
+              "C3"
+            ],
+            "nets": [],
+            "kind": "uncertainty"
+          },
+          {
+            "id": "f37",
+            "section": "uncertainties",
+            "text": "A supply connection was not identified. It may still be present in the drawing; ask a teacher to check.",
+            "components": [],
+            "nets": [],
+            "kind": "uncertainty"
+          },
+          {
+            "id": "f38",
+            "section": "uncertainties",
+            "text": "Some printed component labels have not been confirmed. Position descriptions and C numbers are temporary identifiers, not labels read from the drawing.",
+            "components": [],
+            "nets": [],
+            "kind": "uncertainty"
+          },
+          {
+            "id": "f39",
+            "section": "uncertainties",
+            "text": "This is a machine-read explanation, not a teacher-approved circuit. An unflagged part can still contain an error.",
+            "components": [],
+            "nets": [],
+            "kind": "uncertainty"
+          }
+        ]
+      }
+    ],
+    "text": "Big picture\nThe model identified 6 parts: 2 N-channel transistors, 3 P-channel transistors, 1 voltage source.\nA connection means two terminals share the same wire network. It does not by itself tell us which way current flows.\nThe wiring suggests a possible differential pair. A differential pair can respond to the difference between two input voltages. A teacher needs to confirm this interpretation.\nThe circuit's overall purpose has not been confirmed. The sections below describe the detected parts and connections.\n\nMain sections\nlower-left N-channel transistor (C5) is possibly diode-connected (its gate and drain are on the same net, net 5).\nlower-right N-channel transistor (C3) and lower-left N-channel transistor (C5) share a gate net and a source net, with one diode-connected: a possible current mirror.\nmiddle-left P-channel transistor (C4) and middle-right P-channel transistor (C2) share a source net (net 3) but have different gate nets: a possible differential pair.\n\nGuided walkthrough\nFind the upper-centre P-channel transistor (C6). It has 3 terminals.\nFind the upper-left voltage source (C1). It has 2 terminals.\nFind the middle-left P-channel transistor (C4). It has 3 terminals.\nFind the middle-right P-channel transistor (C2). It has 3 terminals.\nFind the lower-left N-channel transistor (C5). It has 3 terminals.\nFind the lower-right N-channel transistor (C3). It has 3 terminals.\n\nTerminal connections\nThe Gate terminal of the upper-centre P-channel transistor (C6) connects to net 1, shared with the Positive terminal of the upper-left voltage source (C1).\nThe Source terminal of the upper-centre P-channel transistor (C6) reaches net 2. No other component terminal was identified on this connection.\nThe Drain terminal of the upper-centre P-channel transistor (C6) connects to net 3, shared with the Source terminal of the middle-right P-channel transistor (C2); the Source terminal of the middle-left P-channel transistor (C4).\nThe Positive terminal of the upper-left voltage source (C1) connects to net 1, shared with the Gate terminal of the upper-centre P-channel transistor (C6).\nThe Negative terminal of the upper-left voltage source (C1) connects to ground, shared with the Source terminal of the lower-right N-channel transistor (C3); the Source terminal of the lower-left N-channel transistor (C5).\nThe Gate terminal of the middle-left P-channel transistor (C4) reaches net 4. No other component terminal was identified on this connection.\nThe Source terminal of the middle-left P-channel transistor (C4) connects to net 3, shared with the Source terminal of the middle-right P-channel transistor (C2); the Drain terminal of the upper-centre P-channel transistor (C6).\nThe Drain terminal of the middle-left P-channel transistor (C4) connects to net 5, shared with the Gate terminal of the lower-right N-channel transistor (C3); the Drain terminal of the lower-left N-channel transistor (C5); the Gate terminal of the lower-left N-channel transistor (C5).\nThe Gate terminal of the middle-right P-channel transistor (C2) reaches net 6. No other component terminal was identified on this connection.\nThe Source terminal of the middle-right P-channel transistor (C2) connects to net 3, shared with the Source terminal of the middle-left P-channel transistor (C4); the Drain terminal of the upper-centre P-channel transistor (C6).\nThe Drain terminal of the middle-right P-channel transistor (C2) connects to net 7, shared with the Drain terminal of the lower-right N-channel transistor (C3).\nThe Gate terminal of the lower-left N-channel transistor (C5) connects to net 5, shared with the Gate terminal of the lower-right N-channel transistor (C3); the Drain terminal of the middle-left P-channel transistor (C4); the Drain terminal of the lower-left N-channel transistor (C5).\nThe Drain terminal of the lower-left N-channel transistor (C5) connects to net 5, shared with the Gate terminal of the lower-right N-channel transistor (C3); the Drain terminal of the middle-left P-channel transistor (C4); the Gate terminal of the lower-left N-channel transistor (C5).\nThe Source terminal of the lower-left N-channel transistor (C5) connects to ground, shared with the Negative terminal of the upper-left voltage source (C1); the Source terminal of the lower-right N-channel transistor (C3).\nThe Gate terminal of the lower-right N-channel transistor (C3) connects to net 5, shared with the Drain terminal of the middle-left P-channel transistor (C4); the Drain terminal of the lower-left N-channel transistor (C5); the Gate terminal of the lower-left N-channel transistor (C5).\nThe Drain terminal of the lower-right N-channel transistor (C3) connects to net 7, shared with the Drain terminal of the middle-right P-channel transistor (C2).\nThe Source terminal of the lower-right N-channel transistor (C3) connects to ground, shared with the Negative terminal of the upper-left voltage source (C1); the Source terminal of the lower-left N-channel transistor (C5).\n\nWhat needs checking\nCheck the upper-centre P-channel transistor (C6): more wires touch this part's box than it has terminals; a terminal of this part is on a net nothing else is on.\nCheck the upper-left voltage source (C1): more wires touch this part's box than it has terminals.\nCheck the middle-left P-channel transistor (C4): more wires touch this part's box than it has terminals; a terminal of this part is on a net nothing else is on.\nCheck the middle-right P-channel transistor (C2): more wires touch this part's box than it has terminals; a terminal of this part is on a net nothing else is on.\nCheck the lower-left N-channel transistor (C5): more wires touch this part's box than it has terminals.\nCheck the lower-right N-channel transistor (C3): more wires touch this part's box than it has terminals.\nA supply connection was not identified. It may still be present in the drawing; ask a teacher to check.\nSome printed component labels have not been confirmed. Position descriptions and C numbers are temporary identifiers, not labels read from the drawing.\nThis is a machine-read explanation, not a teacher-approved circuit. An unflagged part can still contain an error.",
+    "text_sha256": "04a0e3f56f8a5e2e2dfd0faaa8e84c2c44c49ac5f6467f93c4e80bc33f55dc7b",
+    "validation": "closed-fact-plan; not independent verification of the extracted graph"
+  },
+  "braille": {
+    "table": "en-ueb-g1.ctb",
+    "brf": ",BRAILLE ,PRESS\r\n,BIG PICTURE\r\n,THE MODEL IDENTIFIED #F PARTS3 #B\r\n,N-CHANNEL TRANSISTORS1 #C ,P-CHANNEL\r\nTRANSISTORS1 #A VOLTAGE SOURCE4\r\n,A CONNECTION MEANS TWO TERMINALS SHARE\r\nTHE SAME WIRE NETWORK4 ,IT DOES NOT BY\r\nITSELF TELL US WHICH WAY CURRENT FLOWS4\r\n,THE WIRING SUGGESTS A POSSIBLE\r\nDIFFERENTIAL PAIR4 ,A DIFFERENTIAL PAIR\r\nCAN RESPOND TO THE DIFFERENCE BETWEEN\r\nTWO INPUT VOLTAGES4 ,A TEACHER NEEDS TO\r\nCONFIRM THIS INTERPRETATION4\r\n,THE CIRCUIT'S OVERALL PURPOSE HAS NOT\r\nBEEN CONFIRMED4 ,THE SECTIONS BELOW\r\nDESCRIBE THE DETECTED PARTS AND\r\nCONNECTIONS4\r\n\r\n,MAIN SECTIONS\r\nLOWER-LEFT ,N-CHANNEL TRANSISTOR\r\n\"<,C#E\"> IS POSSIBLY DIODE-CONNECTED\r\n\"<ITS GATE AND DRAIN ARE ON THE SAME\r\nNET1 NET #E\">4\r\nLOWER-RIGHT ,N-CHANNEL TRANSISTOR\r\n\"<,C#C\"> AND LOWER-LEFT ,N-CHANNEL\r\n\f,BRAILLE ,PRESS\r\nTRANSISTOR \"<,C#E\"> SHARE A GATE NET AND\r\nA SOURCE NET1 WITH ONE DIODE-CONNECTED3\r\nA POSSIBLE CURRENT MIRROR4\r\nMIDDLE-LEFT ,P-CHANNEL TRANSISTOR\r\n\"<,C#D\"> AND MIDDLE-RIGHT ,P-CHANNEL\r\nTRANSISTOR \"<,C#B\"> SHARE A SOURCE NET\r\n\"<NET #C\"> BUT HAVE DIFFERENT GATE NETS3\r\nA POSSIBLE DIFFERENTIAL PAIR4\r\n\r\n,GUIDED WALKTHROUGH\r\n,FIND THE UPPER-CENTRE ,P-CHANNEL\r\nTRANSISTOR \"<,C#F\">4 ,IT HAS #C\r\nTERMINALS4\r\n,FIND THE UPPER-LEFT VOLTAGE SOURCE\r\n\"<,C#A\">4 ,IT HAS #B TERMINALS4\r\n,FIND THE MIDDLE-LEFT ,P-CHANNEL\r\nTRANSISTOR \"<,C#D\">4 ,IT HAS #C\r\nTERMINALS4\r\n,FIND THE MIDDLE-RIGHT ,P-CHANNEL\r\nTRANSISTOR \"<,C#B\">4 ,IT HAS #C\r\nTERMINALS4\r\n,FIND THE LOWER-LEFT ,N-CHANNEL\r\nTRANSISTOR \"<,C#E\">4 ,IT HAS #C\r\nTERMINALS4\r\n\f,BRAILLE ,PRESS\r\n,FIND THE LOWER-RIGHT ,N-CHANNEL\r\nTRANSISTOR \"<,C#C\">4 ,IT HAS #C\r\nTERMINALS4\r\n\r\n,TERMINAL CONNECTIONS\r\n,THE ,GATE TERMINAL OF THE UPPER-CENTRE\r\n,P-CHANNEL TRANSISTOR \"<,C#F\"> CONNECTS\r\nTO NET #A1 SHARED WITH THE ,POSITIVE\r\nTERMINAL OF THE UPPER-LEFT VOLTAGE\r\nSOURCE \"<,C#A\">4\r\n,THE ,SOURCE TERMINAL OF THE\r\nUPPER-CENTRE ,P-CHANNEL TRANSISTOR\r\n\"<,C#F\"> REACHES NET #B4 ,NO OTHER\r\nCOMPONENT TERMINAL WAS IDENTIFIED ON\r\nTHIS CONNECTION4\r\n,THE ,DRAIN TERMINAL OF THE UPPER-CENTRE\r\n,P-CHANNEL TRANSISTOR \"<,C#F\"> CONNECTS\r\nTO NET #C1 SHARED WITH THE ,SOURCE\r\nTERMINAL OF THE MIDDLE-RIGHT ,P-CHANNEL\r\nTRANSISTOR \"<,C#B\">2 THE ,SOURCE\r\nTERMINAL OF THE MIDDLE-LEFT ,P-CHANNEL\r\nTRANSISTOR \"<,C#D\">4\r\n,THE ,POSITIVE TERMINAL OF THE\r\nUPPER-LEFT VOLTAGE SOURCE \"<,C#A\">\r\n\f,BRAILLE ,PRESS\r\nCONNECTS TO NET #A1 SHARED WITH THE\r\n,GATE TERMINAL OF THE UPPER-CENTRE\r\n,P-CHANNEL TRANSISTOR \"<,C#F\">4\r\n,THE ,NEGATIVE TERMINAL OF THE\r\nUPPER-LEFT VOLTAGE SOURCE \"<,C#A\">\r\nCONNECTS TO GROUND1 SHARED WITH THE\r\n,SOURCE TERMINAL OF THE LOWER-RIGHT\r\n,N-CHANNEL TRANSISTOR \"<,C#C\">2 THE\r\n,SOURCE TERMINAL OF THE LOWER-LEFT\r\n,N-CHANNEL TRANSISTOR \"<,C#E\">4\r\n,THE ,GATE TERMINAL OF THE MIDDLE-LEFT\r\n,P-CHANNEL TRANSISTOR \"<,C#D\"> REACHES\r\nNET #D4 ,NO OTHER COMPONENT TERMINAL WAS\r\nIDENTIFIED ON THIS CONNECTION4\r\n,THE ,SOURCE TERMINAL OF THE MIDDLE-LEFT\r\n,P-CHANNEL TRANSISTOR \"<,C#D\"> CONNECTS\r\nTO NET #C1 SHARED WITH THE ,SOURCE\r\nTERMINAL OF THE MIDDLE-RIGHT ,P-CHANNEL\r\nTRANSISTOR \"<,C#B\">2 THE ,DRAIN TERMINAL\r\nOF THE UPPER-CENTRE ,P-CHANNEL\r\nTRANSISTOR \"<,C#F\">4\r\n,THE ,DRAIN TERMINAL OF THE MIDDLE-LEFT\r\n,P-CHANNEL TRANSISTOR \"<,C#D\"> CONNECTS\r\nTO NET #E1 SHARED WITH THE ,GATE\r\n\f,BRAILLE ,PRESS\r\nTERMINAL OF THE LOWER-RIGHT ,N-CHANNEL\r\nTRANSISTOR \"<,C#C\">2 THE ,DRAIN TERMINAL\r\nOF THE LOWER-LEFT ,N-CHANNEL TRANSISTOR\r\n\"<,C#E\">2 THE ,GATE TERMINAL OF THE\r\nLOWER-LEFT ,N-CHANNEL TRANSISTOR\r\n\"<,C#E\">4\r\n,THE ,GATE TERMINAL OF THE MIDDLE-RIGHT\r\n,P-CHANNEL TRANSISTOR \"<,C#B\"> REACHES\r\nNET #F4 ,NO OTHER COMPONENT TERMINAL WAS\r\nIDENTIFIED ON THIS CONNECTION4\r\n,THE ,SOURCE TERMINAL OF THE\r\nMIDDLE-RIGHT ,P-CHANNEL TRANSISTOR\r\n\"<,C#B\"> CONNECTS TO NET #C1 SHARED WITH\r\nTHE ,SOURCE TERMINAL OF THE MIDDLE-LEFT\r\n,P-CHANNEL TRANSISTOR \"<,C#D\">2 THE\r\n,DRAIN TERMINAL OF THE UPPER-CENTRE\r\n,P-CHANNEL TRANSISTOR \"<,C#F\">4\r\n,THE ,DRAIN TERMINAL OF THE MIDDLE-RIGHT\r\n,P-CHANNEL TRANSISTOR \"<,C#B\"> CONNECTS\r\nTO NET #G1 SHARED WITH THE ,DRAIN\r\nTERMINAL OF THE LOWER-RIGHT ,N-CHANNEL\r\nTRANSISTOR \"<,C#C\">4\r\n,THE ,GATE TERMINAL OF THE LOWER-LEFT\r\n,N-CHANNEL TRANSISTOR \"<,C#E\"> CONNECTS\r\n\f,BRAILLE ,PRESS\r\nTO NET #E1 SHARED WITH THE ,GATE\r\nTERMINAL OF THE LOWER-RIGHT ,N-CHANNEL\r\nTRANSISTOR \"<,C#C\">2 THE ,DRAIN TERMINAL\r\nOF THE MIDDLE-LEFT ,P-CHANNEL TRANSISTOR\r\n\"<,C#D\">2 THE ,DRAIN TERMINAL OF THE\r\nLOWER-LEFT ,N-CHANNEL TRANSISTOR\r\n\"<,C#E\">4\r\n,THE ,DRAIN TERMINAL OF THE LOWER-LEFT\r\n,N-CHANNEL TRANSISTOR \"<,C#E\"> CONNECTS\r\nTO NET #E1 SHARED WITH THE ,GATE\r\nTERMINAL OF THE LOWER-RIGHT ,N-CHANNEL\r\nTRANSISTOR \"<,C#C\">2 THE ,DRAIN TERMINAL\r\nOF THE MIDDLE-LEFT ,P-CHANNEL TRANSISTOR\r\n\"<,C#D\">2 THE ,GATE TERMINAL OF THE\r\nLOWER-LEFT ,N-CHANNEL TRANSISTOR\r\n\"<,C#E\">4\r\n,THE ,SOURCE TERMINAL OF THE LOWER-LEFT\r\n,N-CHANNEL TRANSISTOR \"<,C#E\"> CONNECTS\r\nTO GROUND1 SHARED WITH THE ,NEGATIVE\r\nTERMINAL OF THE UPPER-LEFT VOLTAGE\r\nSOURCE \"<,C#A\">2 THE ,SOURCE TERMINAL OF\r\nTHE LOWER-RIGHT ,N-CHANNEL TRANSISTOR\r\n\"<,C#C\">4\r\n,THE ,GATE TERMINAL OF THE LOWER-RIGHT\r\n\f,BRAILLE ,PRESS\r\n,N-CHANNEL TRANSISTOR \"<,C#C\"> CONNECTS\r\nTO NET #E1 SHARED WITH THE ,DRAIN\r\nTERMINAL OF THE MIDDLE-LEFT ,P-CHANNEL\r\nTRANSISTOR \"<,C#D\">2 THE ,DRAIN TERMINAL\r\nOF THE LOWER-LEFT ,N-CHANNEL TRANSISTOR\r\n\"<,C#E\">2 THE ,GATE TERMINAL OF THE\r\nLOWER-LEFT ,N-CHANNEL TRANSISTOR\r\n\"<,C#E\">4\r\n,THE ,DRAIN TERMINAL OF THE LOWER-RIGHT\r\n,N-CHANNEL TRANSISTOR \"<,C#C\"> CONNECTS\r\nTO NET #G1 SHARED WITH THE ,DRAIN\r\nTERMINAL OF THE MIDDLE-RIGHT ,P-CHANNEL\r\nTRANSISTOR \"<,C#B\">4\r\n,THE ,SOURCE TERMINAL OF THE LOWER-RIGHT\r\n,N-CHANNEL TRANSISTOR \"<,C#C\"> CONNECTS\r\nTO GROUND1 SHARED WITH THE ,NEGATIVE\r\nTERMINAL OF THE UPPER-LEFT VOLTAGE\r\nSOURCE \"<,C#A\">2 THE ,SOURCE TERMINAL OF\r\nTHE LOWER-LEFT ,N-CHANNEL TRANSISTOR\r\n\"<,C#E\">4\r\n\r\n,WHAT NEEDS CHECKING\r\n,CHECK THE UPPER-CENTRE ,P-CHANNEL\r\nTRANSISTOR \"<,C#F\">3 MORE WIRES TOUCH\r\n\f,BRAILLE ,PRESS\r\nTHIS PART'S BOX THAN IT HAS TERMINALS2 A\r\nTERMINAL OF THIS PART IS ON A NET\r\nNOTHING ELSE IS ON4\r\n,CHECK THE UPPER-LEFT VOLTAGE SOURCE\r\n\"<,C#A\">3 MORE WIRES TOUCH THIS PART'S\r\nBOX THAN IT HAS TERMINALS4\r\n,CHECK THE MIDDLE-LEFT ,P-CHANNEL\r\nTRANSISTOR \"<,C#D\">3 MORE WIRES TOUCH\r\nTHIS PART'S BOX THAN IT HAS TERMINALS2 A\r\nTERMINAL OF THIS PART IS ON A NET\r\nNOTHING ELSE IS ON4\r\n,CHECK THE MIDDLE-RIGHT ,P-CHANNEL\r\nTRANSISTOR \"<,C#B\">3 MORE WIRES TOUCH\r\nTHIS PART'S BOX THAN IT HAS TERMINALS2 A\r\nTERMINAL OF THIS PART IS ON A NET\r\nNOTHING ELSE IS ON4\r\n,CHECK THE LOWER-LEFT ,N-CHANNEL\r\nTRANSISTOR \"<,C#E\">3 MORE WIRES TOUCH\r\nTHIS PART'S BOX THAN IT HAS TERMINALS4\r\n,CHECK THE LOWER-RIGHT ,N-CHANNEL\r\nTRANSISTOR \"<,C#C\">3 MORE WIRES TOUCH\r\nTHIS PART'S BOX THAN IT HAS TERMINALS4\r\n,A SUPPLY CONNECTION WAS NOT IDENTIFIED4\r\n,IT MAY STILL BE PRESENT IN THE DRAWING2\r\n\f,BRAILLE ,PRESS\r\nASK A TEACHER TO CHECK4\r\n,SOME PRINTED COMPONENT LABELS HAVE NOT\r\nBEEN CONFIRMED4 ,POSITION DESCRIPTIONS\r\nAND ,C NUMBERS ARE TEMPORARY\r\nIDENTIFIERS1 NOT LABELS READ FROM THE\r\nDRAWING4\r\n,THIS IS A MACHINE-READ EXPLANATION1 NOT\r\nA TEACHER-APPROVED CIRCUIT4 ,AN\r\nUNFLAGGED PART CAN STILL CONTAIN AN\r\nERROR4\r\n",
+    "pages": [
+      "\u2820\u2803\u2817\u2801\u280a\u2807\u2807\u2811\u2800\u2820\u280f\u2817\u2811\u280e\u280e\n\u2820\u2803\u280a\u281b\u2800\u280f\u280a\u2809\u281e\u2825\u2817\u2811\n\u2820\u281e\u2813\u2811\u2800\u280d\u2815\u2819\u2811\u2807\u2800\u280a\u2819\u2811\u281d\u281e\u280a\u280b\u280a\u2811\u2819\u2800\u283c\u280b\u2800\u280f\u2801\u2817\u281e\u280e\u2812\u2800\u283c\u2803\n\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u280e\u2802\u2800\u283c\u2809\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u280e\u2802\u2800\u283c\u2801\u2800\u2827\u2815\u2807\u281e\u2801\u281b\u2811\u2800\u280e\u2815\u2825\u2817\u2809\u2811\u2832\n\u2820\u2801\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280a\u2815\u281d\u2800\u280d\u2811\u2801\u281d\u280e\u2800\u281e\u283a\u2815\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2800\u280e\u2813\u2801\u2817\u2811\n\u281e\u2813\u2811\u2800\u280e\u2801\u280d\u2811\u2800\u283a\u280a\u2817\u2811\u2800\u281d\u2811\u281e\u283a\u2815\u2817\u2805\u2832\u2800\u2820\u280a\u281e\u2800\u2819\u2815\u2811\u280e\u2800\u281d\u2815\u281e\u2800\u2803\u283d\n\u280a\u281e\u280e\u2811\u2807\u280b\u2800\u281e\u2811\u2807\u2807\u2800\u2825\u280e\u2800\u283a\u2813\u280a\u2809\u2813\u2800\u283a\u2801\u283d\u2800\u2809\u2825\u2817\u2817\u2811\u281d\u281e\u2800\u280b\u2807\u2815\u283a\u280e\u2832\n\u2820\u281e\u2813\u2811\u2800\u283a\u280a\u2817\u280a\u281d\u281b\u2800\u280e\u2825\u281b\u281b\u2811\u280e\u281e\u280e\u2800\u2801\u2800\u280f\u2815\u280e\u280e\u280a\u2803\u2807\u2811\n\u2819\u280a\u280b\u280b\u2811\u2817\u2811\u281d\u281e\u280a\u2801\u2807\u2800\u280f\u2801\u280a\u2817\u2832\u2800\u2820\u2801\u2800\u2819\u280a\u280b\u280b\u2811\u2817\u2811\u281d\u281e\u280a\u2801\u2807\u2800\u280f\u2801\u280a\u2817\n\u2809\u2801\u281d\u2800\u2817\u2811\u280e\u280f\u2815\u281d\u2819\u2800\u281e\u2815\u2800\u281e\u2813\u2811\u2800\u2819\u280a\u280b\u280b\u2811\u2817\u2811\u281d\u2809\u2811\u2800\u2803\u2811\u281e\u283a\u2811\u2811\u281d\n\u281e\u283a\u2815\u2800\u280a\u281d\u280f\u2825\u281e\u2800\u2827\u2815\u2807\u281e\u2801\u281b\u2811\u280e\u2832\u2800\u2820\u2801\u2800\u281e\u2811\u2801\u2809\u2813\u2811\u2817\u2800\u281d\u2811\u2811\u2819\u280e\u2800\u281e\u2815\n\u2809\u2815\u281d\u280b\u280a\u2817\u280d\u2800\u281e\u2813\u280a\u280e\u2800\u280a\u281d\u281e\u2811\u2817\u280f\u2817\u2811\u281e\u2801\u281e\u280a\u2815\u281d\u2832\n\u2820\u281e\u2813\u2811\u2800\u2809\u280a\u2817\u2809\u2825\u280a\u281e\u2804\u280e\u2800\u2815\u2827\u2811\u2817\u2801\u2807\u2807\u2800\u280f\u2825\u2817\u280f\u2815\u280e\u2811\u2800\u2813\u2801\u280e\u2800\u281d\u2815\u281e\n\u2803\u2811\u2811\u281d\u2800\u2809\u2815\u281d\u280b\u280a\u2817\u280d\u2811\u2819\u2832\u2800\u2820\u281e\u2813\u2811\u2800\u280e\u2811\u2809\u281e\u280a\u2815\u281d\u280e\u2800\u2803\u2811\u2807\u2815\u283a\n\u2819\u2811\u280e\u2809\u2817\u280a\u2803\u2811\u2800\u281e\u2813\u2811\u2800\u2819\u2811\u281e\u2811\u2809\u281e\u2811\u2819\u2800\u280f\u2801\u2817\u281e\u280e\u2800\u2801\u281d\u2819\n\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280a\u2815\u281d\u280e\u2832\n\n\u2820\u280d\u2801\u280a\u281d\u2800\u280e\u2811\u2809\u281e\u280a\u2815\u281d\u280e\n\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2800\u280a\u280e\u2800\u280f\u2815\u280e\u280e\u280a\u2803\u2807\u283d\u2800\u2819\u280a\u2815\u2819\u2811\u2824\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u2811\u2819\n\u2810\u2823\u280a\u281e\u280e\u2800\u281b\u2801\u281e\u2811\u2800\u2801\u281d\u2819\u2800\u2819\u2817\u2801\u280a\u281d\u2800\u2801\u2817\u2811\u2800\u2815\u281d\u2800\u281e\u2813\u2811\u2800\u280e\u2801\u280d\u2811\n\u281d\u2811\u281e\u2802\u2800\u281d\u2811\u281e\u2800\u283c\u2811\u2810\u281c\u2832\n\u2807\u2815\u283a\u2811\u2817\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2809\u2810\u281c\u2800\u2801\u281d\u2819\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807",
+      "\u2820\u2803\u2817\u2801\u280a\u2807\u2807\u2811\u2800\u2820\u280f\u2817\u2811\u280e\u280e\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2800\u280e\u2813\u2801\u2817\u2811\u2800\u2801\u2800\u281b\u2801\u281e\u2811\u2800\u281d\u2811\u281e\u2800\u2801\u281d\u2819\n\u2801\u2800\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u281d\u2811\u281e\u2802\u2800\u283a\u280a\u281e\u2813\u2800\u2815\u281d\u2811\u2800\u2819\u280a\u2815\u2819\u2811\u2824\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u2811\u2819\u2812\n\u2801\u2800\u280f\u2815\u280e\u280e\u280a\u2803\u2807\u2811\u2800\u2809\u2825\u2817\u2817\u2811\u281d\u281e\u2800\u280d\u280a\u2817\u2817\u2815\u2817\u2832\n\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2819\u2810\u281c\u2800\u2801\u281d\u2819\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2803\u2810\u281c\u2800\u280e\u2813\u2801\u2817\u2811\u2800\u2801\u2800\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u281d\u2811\u281e\n\u2810\u2823\u281d\u2811\u281e\u2800\u283c\u2809\u2810\u281c\u2800\u2803\u2825\u281e\u2800\u2813\u2801\u2827\u2811\u2800\u2819\u280a\u280b\u280b\u2811\u2817\u2811\u281d\u281e\u2800\u281b\u2801\u281e\u2811\u2800\u281d\u2811\u281e\u280e\u2812\n\u2801\u2800\u280f\u2815\u280e\u280e\u280a\u2803\u2807\u2811\u2800\u2819\u280a\u280b\u280b\u2811\u2817\u2811\u281d\u281e\u280a\u2801\u2807\u2800\u280f\u2801\u280a\u2817\u2832\n\n\u2820\u281b\u2825\u280a\u2819\u2811\u2819\u2800\u283a\u2801\u2807\u2805\u281e\u2813\u2817\u2815\u2825\u281b\u2813\n\u2820\u280b\u280a\u281d\u2819\u2800\u281e\u2813\u2811\u2800\u2825\u280f\u280f\u2811\u2817\u2824\u2809\u2811\u281d\u281e\u2817\u2811\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u280b\u2810\u281c\u2832\u2800\u2820\u280a\u281e\u2800\u2813\u2801\u280e\u2800\u283c\u2809\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2832\n\u2820\u280b\u280a\u281d\u2819\u2800\u281e\u2813\u2811\u2800\u2825\u280f\u280f\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2827\u2815\u2807\u281e\u2801\u281b\u2811\u2800\u280e\u2815\u2825\u2817\u2809\u2811\n\u2810\u2823\u2820\u2809\u283c\u2801\u2810\u281c\u2832\u2800\u2820\u280a\u281e\u2800\u2813\u2801\u280e\u2800\u283c\u2803\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2832\n\u2820\u280b\u280a\u281d\u2819\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2819\u2810\u281c\u2832\u2800\u2820\u280a\u281e\u2800\u2813\u2801\u280e\u2800\u283c\u2809\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2832\n\u2820\u280b\u280a\u281d\u2819\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2803\u2810\u281c\u2832\u2800\u2820\u280a\u281e\u2800\u2813\u2801\u280e\u2800\u283c\u2809\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2832\n\u2820\u280b\u280a\u281d\u2819\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2832\u2800\u2820\u280a\u281e\u2800\u2813\u2801\u280e\u2800\u283c\u2809\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2832",
+      "\u2820\u2803\u2817\u2801\u280a\u2807\u2807\u2811\u2800\u2820\u280f\u2817\u2811\u280e\u280e\n\u2820\u280b\u280a\u281d\u2819\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2809\u2810\u281c\u2832\u2800\u2820\u280a\u281e\u2800\u2813\u2801\u280e\u2800\u283c\u2809\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2832\n\n\u2820\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280a\u2815\u281d\u280e\n\u2820\u281e\u2813\u2811\u2800\u2820\u281b\u2801\u281e\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2825\u280f\u280f\u2811\u2817\u2824\u2809\u2811\u281d\u281e\u2817\u2811\n\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u280b\u2810\u281c\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\n\u281e\u2815\u2800\u281d\u2811\u281e\u2800\u283c\u2801\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\u2800\u2820\u280f\u2815\u280e\u280a\u281e\u280a\u2827\u2811\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2825\u280f\u280f\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2827\u2815\u2807\u281e\u2801\u281b\u2811\n\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u2810\u2823\u2820\u2809\u283c\u2801\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\n\u2825\u280f\u280f\u2811\u2817\u2824\u2809\u2811\u281d\u281e\u2817\u2811\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u280b\u2810\u281c\u2800\u2817\u2811\u2801\u2809\u2813\u2811\u280e\u2800\u281d\u2811\u281e\u2800\u283c\u2803\u2832\u2800\u2820\u281d\u2815\u2800\u2815\u281e\u2813\u2811\u2817\n\u2809\u2815\u280d\u280f\u2815\u281d\u2811\u281d\u281e\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u283a\u2801\u280e\u2800\u280a\u2819\u2811\u281d\u281e\u280a\u280b\u280a\u2811\u2819\u2800\u2815\u281d\n\u281e\u2813\u280a\u280e\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280a\u2815\u281d\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2825\u280f\u280f\u2811\u2817\u2824\u2809\u2811\u281d\u281e\u2817\u2811\n\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u280b\u2810\u281c\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\n\u281e\u2815\u2800\u281d\u2811\u281e\u2800\u283c\u2809\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\u2800\u2820\u280e\u2815\u2825\u2817\u2809\u2811\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2803\u2810\u281c\u2806\u2800\u281e\u2813\u2811\u2800\u2820\u280e\u2815\u2825\u2817\u2809\u2811\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2819\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u280f\u2815\u280e\u280a\u281e\u280a\u2827\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\n\u2825\u280f\u280f\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2827\u2815\u2807\u281e\u2801\u281b\u2811\u2800\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u2810\u2823\u2820\u2809\u283c\u2801\u2810\u281c",
+      "\u2820\u2803\u2817\u2801\u280a\u2807\u2807\u2811\u2800\u2820\u280f\u2817\u2811\u280e\u280e\n\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\u2800\u281e\u2815\u2800\u281d\u2811\u281e\u2800\u283c\u2801\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\n\u2820\u281b\u2801\u281e\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2825\u280f\u280f\u2811\u2817\u2824\u2809\u2811\u281d\u281e\u2817\u2811\n\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u280b\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u281d\u2811\u281b\u2801\u281e\u280a\u2827\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\n\u2825\u280f\u280f\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2827\u2815\u2807\u281e\u2801\u281b\u2811\u2800\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u2810\u2823\u2820\u2809\u283c\u2801\u2810\u281c\n\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\u2800\u281e\u2815\u2800\u281b\u2817\u2815\u2825\u281d\u2819\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\n\u2820\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2817\u280a\u281b\u2813\u281e\n\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2809\u2810\u281c\u2806\u2800\u281e\u2813\u2811\n\u2820\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\n\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u281b\u2801\u281e\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2807\u2811\u280b\u281e\n\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2819\u2810\u281c\u2800\u2817\u2811\u2801\u2809\u2813\u2811\u280e\n\u281d\u2811\u281e\u2800\u283c\u2819\u2832\u2800\u2820\u281d\u2815\u2800\u2815\u281e\u2813\u2811\u2817\u2800\u2809\u2815\u280d\u280f\u2815\u281d\u2811\u281d\u281e\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u283a\u2801\u280e\n\u280a\u2819\u2811\u281d\u281e\u280a\u280b\u280a\u2811\u2819\u2800\u2815\u281d\u2800\u281e\u2813\u280a\u280e\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280a\u2815\u281d\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2807\u2811\u280b\u281e\n\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2819\u2810\u281c\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\n\u281e\u2815\u2800\u281d\u2811\u281e\u2800\u283c\u2809\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\u2800\u2820\u280e\u2815\u2825\u2817\u2809\u2811\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2803\u2810\u281c\u2806\u2800\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\n\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2825\u280f\u280f\u2811\u2817\u2824\u2809\u2811\u281d\u281e\u2817\u2811\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u280b\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2807\u2811\u280b\u281e\n\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2819\u2810\u281c\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\n\u281e\u2815\u2800\u281d\u2811\u281e\u2800\u283c\u2811\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\u2800\u2820\u281b\u2801\u281e\u2811",
+      "\u2820\u2803\u2817\u2801\u280a\u2807\u2807\u2811\u2800\u2820\u280f\u2817\u2811\u280e\u280e\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2809\u2810\u281c\u2806\u2800\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\n\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2806\u2800\u281e\u2813\u2811\u2800\u2820\u281b\u2801\u281e\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\n\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u281b\u2801\u281e\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2817\u280a\u281b\u2813\u281e\n\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2803\u2810\u281c\u2800\u2817\u2811\u2801\u2809\u2813\u2811\u280e\n\u281d\u2811\u281e\u2800\u283c\u280b\u2832\u2800\u2820\u281d\u2815\u2800\u2815\u281e\u2813\u2811\u2817\u2800\u2809\u2815\u280d\u280f\u2815\u281d\u2811\u281d\u281e\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u283a\u2801\u280e\n\u280a\u2819\u2811\u281d\u281e\u280a\u280b\u280a\u2811\u2819\u2800\u2815\u281d\u2800\u281e\u2813\u280a\u280e\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280a\u2815\u281d\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\n\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2803\u2810\u281c\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\u2800\u281e\u2815\u2800\u281d\u2811\u281e\u2800\u283c\u2809\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\n\u281e\u2813\u2811\u2800\u2820\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2807\u2811\u280b\u281e\n\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2819\u2810\u281c\u2806\u2800\u281e\u2813\u2811\n\u2820\u2819\u2817\u2801\u280a\u281d\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2825\u280f\u280f\u2811\u2817\u2824\u2809\u2811\u281d\u281e\u2817\u2811\n\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u280b\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2817\u280a\u281b\u2813\u281e\n\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2803\u2810\u281c\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\n\u281e\u2815\u2800\u281d\u2811\u281e\u2800\u283c\u281b\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2809\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u281b\u2801\u281e\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\n\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e",
+      "\u2820\u2803\u2817\u2801\u280a\u2807\u2807\u2811\u2800\u2820\u280f\u2817\u2811\u280e\u280e\n\u281e\u2815\u2800\u281d\u2811\u281e\u2800\u283c\u2811\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\u2800\u2820\u281b\u2801\u281e\u2811\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2809\u2810\u281c\u2806\u2800\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\n\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2819\u2810\u281c\u2806\u2800\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\n\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\n\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\n\u281e\u2815\u2800\u281d\u2811\u281e\u2800\u283c\u2811\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\u2800\u2820\u281b\u2801\u281e\u2811\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2809\u2810\u281c\u2806\u2800\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\n\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2819\u2810\u281c\u2806\u2800\u281e\u2813\u2811\u2800\u2820\u281b\u2801\u281e\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\n\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\n\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\n\u281e\u2815\u2800\u281b\u2817\u2815\u2825\u281d\u2819\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\u2800\u2820\u281d\u2811\u281b\u2801\u281e\u280a\u2827\u2811\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2825\u280f\u280f\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2827\u2815\u2807\u281e\u2801\u281b\u2811\n\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u2810\u2823\u2820\u2809\u283c\u2801\u2810\u281c\u2806\u2800\u281e\u2813\u2811\u2800\u2820\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\n\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2809\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u281b\u2801\u281e\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2817\u280a\u281b\u2813\u281e",
+      "\u2820\u2803\u2817\u2801\u280a\u2807\u2807\u2811\u2800\u2820\u280f\u2817\u2811\u280e\u280e\n\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2809\u2810\u281c\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\n\u281e\u2815\u2800\u281d\u2811\u281e\u2800\u283c\u2811\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2819\u2810\u281c\u2806\u2800\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\n\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2806\u2800\u281e\u2813\u2811\u2800\u2820\u281b\u2801\u281e\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\n\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2817\u280a\u281b\u2813\u281e\n\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2809\u2810\u281c\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\n\u281e\u2815\u2800\u281d\u2811\u281e\u2800\u283c\u281b\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\u2800\u2820\u2819\u2817\u2801\u280a\u281d\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2803\u2810\u281c\u2832\n\u2820\u281e\u2813\u2811\u2800\u2820\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2817\u280a\u281b\u2813\u281e\n\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2809\u2810\u281c\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280e\n\u281e\u2815\u2800\u281b\u2817\u2815\u2825\u281d\u2819\u2802\u2800\u280e\u2813\u2801\u2817\u2811\u2819\u2800\u283a\u280a\u281e\u2813\u2800\u281e\u2813\u2811\u2800\u2820\u281d\u2811\u281b\u2801\u281e\u280a\u2827\u2811\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u2811\u2800\u2825\u280f\u280f\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2827\u2815\u2807\u281e\u2801\u281b\u2811\n\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u2810\u2823\u2820\u2809\u283c\u2801\u2810\u281c\u2806\u2800\u281e\u2813\u2811\u2800\u2820\u280e\u2815\u2825\u2817\u2809\u2811\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\n\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\u2800\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\n\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2832\n\n\u2820\u283a\u2813\u2801\u281e\u2800\u281d\u2811\u2811\u2819\u280e\u2800\u2809\u2813\u2811\u2809\u2805\u280a\u281d\u281b\n\u2820\u2809\u2813\u2811\u2809\u2805\u2800\u281e\u2813\u2811\u2800\u2825\u280f\u280f\u2811\u2817\u2824\u2809\u2811\u281d\u281e\u2817\u2811\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u280b\u2810\u281c\u2812\u2800\u280d\u2815\u2817\u2811\u2800\u283a\u280a\u2817\u2811\u280e\u2800\u281e\u2815\u2825\u2809\u2813",
+      "\u2820\u2803\u2817\u2801\u280a\u2807\u2807\u2811\u2800\u2820\u280f\u2817\u2811\u280e\u280e\n\u281e\u2813\u280a\u280e\u2800\u280f\u2801\u2817\u281e\u2804\u280e\u2800\u2803\u2815\u282d\u2800\u281e\u2813\u2801\u281d\u2800\u280a\u281e\u2800\u2813\u2801\u280e\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2806\u2800\u2801\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u280a\u280e\u2800\u280f\u2801\u2817\u281e\u2800\u280a\u280e\u2800\u2815\u281d\u2800\u2801\u2800\u281d\u2811\u281e\n\u281d\u2815\u281e\u2813\u280a\u281d\u281b\u2800\u2811\u2807\u280e\u2811\u2800\u280a\u280e\u2800\u2815\u281d\u2832\n\u2820\u2809\u2813\u2811\u2809\u2805\u2800\u281e\u2813\u2811\u2800\u2825\u280f\u280f\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2827\u2815\u2807\u281e\u2801\u281b\u2811\u2800\u280e\u2815\u2825\u2817\u2809\u2811\n\u2810\u2823\u2820\u2809\u283c\u2801\u2810\u281c\u2812\u2800\u280d\u2815\u2817\u2811\u2800\u283a\u280a\u2817\u2811\u280e\u2800\u281e\u2815\u2825\u2809\u2813\u2800\u281e\u2813\u280a\u280e\u2800\u280f\u2801\u2817\u281e\u2804\u280e\n\u2803\u2815\u282d\u2800\u281e\u2813\u2801\u281d\u2800\u280a\u281e\u2800\u2813\u2801\u280e\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2832\n\u2820\u2809\u2813\u2811\u2809\u2805\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2819\u2810\u281c\u2812\u2800\u280d\u2815\u2817\u2811\u2800\u283a\u280a\u2817\u2811\u280e\u2800\u281e\u2815\u2825\u2809\u2813\n\u281e\u2813\u280a\u280e\u2800\u280f\u2801\u2817\u281e\u2804\u280e\u2800\u2803\u2815\u282d\u2800\u281e\u2813\u2801\u281d\u2800\u280a\u281e\u2800\u2813\u2801\u280e\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2806\u2800\u2801\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u280a\u280e\u2800\u280f\u2801\u2817\u281e\u2800\u280a\u280e\u2800\u2815\u281d\u2800\u2801\u2800\u281d\u2811\u281e\n\u281d\u2815\u281e\u2813\u280a\u281d\u281b\u2800\u2811\u2807\u280e\u2811\u2800\u280a\u280e\u2800\u2815\u281d\u2832\n\u2820\u2809\u2813\u2811\u2809\u2805\u2800\u281e\u2813\u2811\u2800\u280d\u280a\u2819\u2819\u2807\u2811\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u280f\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2803\u2810\u281c\u2812\u2800\u280d\u2815\u2817\u2811\u2800\u283a\u280a\u2817\u2811\u280e\u2800\u281e\u2815\u2825\u2809\u2813\n\u281e\u2813\u280a\u280e\u2800\u280f\u2801\u2817\u281e\u2804\u280e\u2800\u2803\u2815\u282d\u2800\u281e\u2813\u2801\u281d\u2800\u280a\u281e\u2800\u2813\u2801\u280e\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2806\u2800\u2801\n\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u2800\u2815\u280b\u2800\u281e\u2813\u280a\u280e\u2800\u280f\u2801\u2817\u281e\u2800\u280a\u280e\u2800\u2815\u281d\u2800\u2801\u2800\u281d\u2811\u281e\n\u281d\u2815\u281e\u2813\u280a\u281d\u281b\u2800\u2811\u2807\u280e\u2811\u2800\u280a\u280e\u2800\u2815\u281d\u2832\n\u2820\u2809\u2813\u2811\u2809\u2805\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2807\u2811\u280b\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2811\u2810\u281c\u2812\u2800\u280d\u2815\u2817\u2811\u2800\u283a\u280a\u2817\u2811\u280e\u2800\u281e\u2815\u2825\u2809\u2813\n\u281e\u2813\u280a\u280e\u2800\u280f\u2801\u2817\u281e\u2804\u280e\u2800\u2803\u2815\u282d\u2800\u281e\u2813\u2801\u281d\u2800\u280a\u281e\u2800\u2813\u2801\u280e\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2832\n\u2820\u2809\u2813\u2811\u2809\u2805\u2800\u281e\u2813\u2811\u2800\u2807\u2815\u283a\u2811\u2817\u2824\u2817\u280a\u281b\u2813\u281e\u2800\u2820\u281d\u2824\u2809\u2813\u2801\u281d\u281d\u2811\u2807\n\u281e\u2817\u2801\u281d\u280e\u280a\u280e\u281e\u2815\u2817\u2800\u2810\u2823\u2820\u2809\u283c\u2809\u2810\u281c\u2812\u2800\u280d\u2815\u2817\u2811\u2800\u283a\u280a\u2817\u2811\u280e\u2800\u281e\u2815\u2825\u2809\u2813\n\u281e\u2813\u280a\u280e\u2800\u280f\u2801\u2817\u281e\u2804\u280e\u2800\u2803\u2815\u282d\u2800\u281e\u2813\u2801\u281d\u2800\u280a\u281e\u2800\u2813\u2801\u280e\u2800\u281e\u2811\u2817\u280d\u280a\u281d\u2801\u2807\u280e\u2832\n\u2820\u2801\u2800\u280e\u2825\u280f\u280f\u2807\u283d\u2800\u2809\u2815\u281d\u281d\u2811\u2809\u281e\u280a\u2815\u281d\u2800\u283a\u2801\u280e\u2800\u281d\u2815\u281e\u2800\u280a\u2819\u2811\u281d\u281e\u280a\u280b\u280a\u2811\u2819\u2832\n\u2820\u280a\u281e\u2800\u280d\u2801\u283d\u2800\u280e\u281e\u280a\u2807\u2807\u2800\u2803\u2811\u2800\u280f\u2817\u2811\u280e\u2811\u281d\u281e\u2800\u280a\u281d\u2800\u281e\u2813\u2811\u2800\u2819\u2817\u2801\u283a\u280a\u281d\u281b\u2806",
+      "\u2820\u2803\u2817\u2801\u280a\u2807\u2807\u2811\u2800\u2820\u280f\u2817\u2811\u280e\u280e\n\u2801\u280e\u2805\u2800\u2801\u2800\u281e\u2811\u2801\u2809\u2813\u2811\u2817\u2800\u281e\u2815\u2800\u2809\u2813\u2811\u2809\u2805\u2832\n\u2820\u280e\u2815\u280d\u2811\u2800\u280f\u2817\u280a\u281d\u281e\u2811\u2819\u2800\u2809\u2815\u280d\u280f\u2815\u281d\u2811\u281d\u281e\u2800\u2807\u2801\u2803\u2811\u2807\u280e\u2800\u2813\u2801\u2827\u2811\u2800\u281d\u2815\u281e\n\u2803\u2811\u2811\u281d\u2800\u2809\u2815\u281d\u280b\u280a\u2817\u280d\u2811\u2819\u2832\u2800\u2820\u280f\u2815\u280e\u280a\u281e\u280a\u2815\u281d\u2800\u2819\u2811\u280e\u2809\u2817\u280a\u280f\u281e\u280a\u2815\u281d\u280e\n\u2801\u281d\u2819\u2800\u2820\u2809\u2800\u281d\u2825\u280d\u2803\u2811\u2817\u280e\u2800\u2801\u2817\u2811\u2800\u281e\u2811\u280d\u280f\u2815\u2817\u2801\u2817\u283d\n\u280a\u2819\u2811\u281d\u281e\u280a\u280b\u280a\u2811\u2817\u280e\u2802\u2800\u281d\u2815\u281e\u2800\u2807\u2801\u2803\u2811\u2807\u280e\u2800\u2817\u2811\u2801\u2819\u2800\u280b\u2817\u2815\u280d\u2800\u281e\u2813\u2811\n\u2819\u2817\u2801\u283a\u280a\u281d\u281b\u2832\n\u2820\u281e\u2813\u280a\u280e\u2800\u280a\u280e\u2800\u2801\u2800\u280d\u2801\u2809\u2813\u280a\u281d\u2811\u2824\u2817\u2811\u2801\u2819\u2800\u2811\u282d\u280f\u2807\u2801\u281d\u2801\u281e\u280a\u2815\u281d\u2802\u2800\u281d\u2815\u281e\n\u2801\u2800\u281e\u2811\u2801\u2809\u2813\u2811\u2817\u2824\u2801\u280f\u280f\u2817\u2815\u2827\u2811\u2819\u2800\u2809\u280a\u2817\u2809\u2825\u280a\u281e\u2832\u2800\u2820\u2801\u281d\n\u2825\u281d\u280b\u2807\u2801\u281b\u281b\u2811\u2819\u2800\u280f\u2801\u2817\u281e\u2800\u2809\u2801\u281d\u2800\u280e\u281e\u280a\u2807\u2807\u2800\u2809\u2815\u281d\u281e\u2801\u280a\u281d\u2800\u2801\u281d\n\u2811\u2817\u2817\u2815\u2817\u2832"
+    ]
+  },
+  "tactile": {
+    "A4": {
+      "kind": "connections",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"210mm\" height=\"297mm\" viewBox=\"0 0 210 297\" role=\"img\" aria-label=\"Parts and connections\"><title>Parts and connections</title><desc>Not validated by a tactile-graphics expert</desc><rect width=\"100%\" height=\"100%\" fill=\"white\"/><style>text{font-family:monospace;stroke:none;fill:black}</style><g fill=\"none\" stroke=\"black\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"12.00\" y=\"15.00\" font-size=\"6\">Parts and connections</text><text x=\"12.00\" y=\"22.00\" font-size=\"4\">Wire layout omitted because a clear route could not be drawn.</text><text x=\"12.00\" y=\"35.00\" font-size=\"4\">Parts key</text><text x=\"12.00\" y=\"40.40\" font-size=\"4\">C1: voltage   /   C2: pmos   /   C3: nmos   /   C4: pmos   /   C5: nmos   /</text><text x=\"12.00\" y=\"45.80\" font-size=\"4\">C6: pmos</text><text x=\"12.00\" y=\"51.20\" font-size=\"4\"></text><text x=\"12.00\" y=\"56.60\" font-size=\"4\">Nets (component.terminal)</text><text x=\"12.00\" y=\"62.00\" font-size=\"4\">net1: C1.Positive, C6.Gate</text><text x=\"12.00\" y=\"67.40\" font-size=\"4\">GND: C1.Negative, C3.Source, C5.Source</text><text x=\"12.00\" y=\"72.80\" font-size=\"4\">net5: C2.Source, C4.Source, C6.Drain</text><text x=\"12.00\" y=\"78.20\" font-size=\"4\">net6: C2.Gate</text><text x=\"12.00\" y=\"83.60\" font-size=\"4\">net7: C2.Drain, C3.Drain</text><text x=\"12.00\" y=\"89.00\" font-size=\"4\">net17: C3.Gate, C4.Drain, C5.Drain, C5.Gate</text><text x=\"12.00\" y=\"94.40\" font-size=\"4\">net19: C4.Gate</text><text x=\"12.00\" y=\"99.80\" font-size=\"4\">net29: C6.Source</text><text x=\"12.00\" y=\"289.00\" font-size=\"3.5\">Not validated by a tactile-graphics expert</text></g></svg>"
+    },
+    "Letter": {
+      "kind": "connections",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"215.9mm\" height=\"279.4mm\" viewBox=\"0 0 215.9 279.4\" role=\"img\" aria-label=\"Parts and connections\"><title>Parts and connections</title><desc>Not validated by a tactile-graphics expert</desc><rect width=\"100%\" height=\"100%\" fill=\"white\"/><style>text{font-family:monospace;stroke:none;fill:black}</style><g fill=\"none\" stroke=\"black\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"12.00\" y=\"15.00\" font-size=\"6\">Parts and connections</text><text x=\"12.00\" y=\"22.00\" font-size=\"4\">Wire layout omitted because a clear route could not be drawn.</text><text x=\"12.00\" y=\"35.00\" font-size=\"4\">Parts key</text><text x=\"12.00\" y=\"40.40\" font-size=\"4\">C1: voltage   /   C2: pmos   /   C3: nmos   /   C4: pmos   /   C5: nmos   /</text><text x=\"12.00\" y=\"45.80\" font-size=\"4\">C6: pmos</text><text x=\"12.00\" y=\"51.20\" font-size=\"4\"></text><text x=\"12.00\" y=\"56.60\" font-size=\"4\">Nets (component.terminal)</text><text x=\"12.00\" y=\"62.00\" font-size=\"4\">net1: C1.Positive, C6.Gate</text><text x=\"12.00\" y=\"67.40\" font-size=\"4\">GND: C1.Negative, C3.Source, C5.Source</text><text x=\"12.00\" y=\"72.80\" font-size=\"4\">net5: C2.Source, C4.Source, C6.Drain</text><text x=\"12.00\" y=\"78.20\" font-size=\"4\">net6: C2.Gate</text><text x=\"12.00\" y=\"83.60\" font-size=\"4\">net7: C2.Drain, C3.Drain</text><text x=\"12.00\" y=\"89.00\" font-size=\"4\">net17: C3.Gate, C4.Drain, C5.Drain, C5.Gate</text><text x=\"12.00\" y=\"94.40\" font-size=\"4\">net19: C4.Gate</text><text x=\"12.00\" y=\"99.80\" font-size=\"4\">net29: C6.Source</text><text x=\"12.00\" y=\"271.40\" font-size=\"3.5\">Not validated by a tactile-graphics expert</text></g></svg>"
+    }
+  },
+  "image_url": "/api/runs/07d4a04a818ba9ab542a8f37b9caac43645bb7c6cbdbd4d532ee6c4b6ab069ec/image",
+  "verifier_source": "model",
+  "code_commit": "37161442d95723139a0af6ca62fbfae06dfd6560\n-dirty",
+  "warnings": []
+}

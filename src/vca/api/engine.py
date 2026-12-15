@@ -15,6 +15,8 @@ from pathlib import Path
 from PIL import Image
 
 from vca.explain.build import build_circuit_record, text_layers
+from vca.explain.labels import label_candidates
+from vca.explain.student import explain_record
 from vca.netting.orient import YoloClassifiers
 from vca.outputs.braille import braille_output
 from vca.outputs.tactile import tactile_output
@@ -170,6 +172,10 @@ class Engine:
             circuit_id=sha256[:12],
             score=None,
         )
+        record["verification_note"] = note
+        record["extraction_evidence"] = prediction["components"]
+        record["label_candidates"] = label_candidates(image, record["components"])
+        record = explain_record(record)
         try:
             record["braille"] = braille_output(text_layers(record)["all"])
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):

@@ -19,6 +19,7 @@ export interface BBox {
 export interface CircuitComponent {
   id: string;
   category: string;
+  display_name?: string;
   bbox: BBox | null;
   flags: ComponentFlags;
 }
@@ -85,6 +86,19 @@ export interface Circuit {
     nets: { name: string; endpoints?: { component_id: string; terminal_name: string }[] }[];
   };
   image_url?: string;
+  student_explanation?: {
+    version: number;
+    language: "en";
+    source: string;
+    model: string | null;
+    status: "offline" | "accepted" | "fallback";
+    text: string;
+    text_sha256: string;
+    sections: { id: string; title: string; sentences: ExplanationSentence[] }[];
+  };
+  label_candidates?: { component_id: string; label: string; confidence: number; confirmed: boolean }[];
+  confirmed_labels?: Record<string, string>;
+  verification_note?: string;
   verifier_source?: string;
   warnings?: string[];
 }

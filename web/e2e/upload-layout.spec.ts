@@ -37,6 +37,15 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 800, height: 600 
     await setupUpload(page);
     await page.goto("/try?run=layout");
     await expect(page.getByRole("heading", { name: "3. Result" })).toBeVisible();
+    const braille = page.getByRole("link", { name: "Download braille (.brf)", exact: true });
+    await expect(braille).toBeVisible();
+    const diagram = page.getByRole("group", { name: "Diagram", exact: true });
+    const nowSpeaking = page.getByRole("region", { name: "Now speaking" });
+    if (viewport.width > 760) {
+      const diagramBox = await diagram.boundingBox();
+      const textBox = await nowSpeaking.boundingBox();
+      expect(diagramBox!.x).toBeGreaterThanOrEqual(textBox!.x + textBox!.width);
+    }
     await page.screenshot({ path: testInfo.outputPath("result-top.png") });
     const audio = page.getByRole("group", { name: "Audio controls" });
     await expect(audio).toBeAttached();

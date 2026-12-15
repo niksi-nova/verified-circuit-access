@@ -67,4 +67,13 @@ def test_engine_matches_saved_prediction_for_a_known_validation_image():
     assert live_nets == saved_nets
 
     assert "evaluation" not in record
-    assert "cross-validated" in record["verifier_source"]
+    # Equal topology alone does not make old OOF feature rows reusable.
+    if record["extraction_evidence"] != saved["components"]:
+        assert record["verifier_source"] == "model"
+    else:
+        assert record["verifier_source"] in {
+            "model",
+            "cross-validated (this image is in our evaluation set)",
+        }
+    assert record["student_explanation"]["sections"]
+    assert record["student_explanation"]["source"] == "templates"

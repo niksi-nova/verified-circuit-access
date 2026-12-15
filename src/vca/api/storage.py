@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import shutil
+import threading
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -102,6 +103,7 @@ class RunStore:
     """One directory per sha256 under ``uploads_dir``."""
 
     def __init__(self, uploads_dir: Path):
+        self.transaction_lock = threading.RLock()
         self.root = Path(uploads_dir)
         self.root.mkdir(parents=True, exist_ok=True)
 
@@ -131,6 +133,10 @@ class RunStore:
         text_layers: dict[str, str],
         meta: dict,
     ) -> None:
+        with self.transaction_lock:
+            self._save_result(sha256, record, text_layers, meta)
+
+    def _save_result(self, sha256, record, text_layers, meta):
         run_dir = self.dir_for(sha256)
         run_dir.mkdir(parents=True, exist_ok=True)
 
@@ -140,6 +146,8 @@ class RunStore:
             (text_dir / f"{name}.txt").write_text(text + "\n", encoding="utf-8")
         if braille := record.get("braille"):
             (run_dir / "explanation.brf").write_bytes(braille["brf"].encode("ascii"))
+        else:
+            (run_dir / "explanation.brf").unlink(missing_ok=True)
         for name, value in (("result", record), ("meta", meta)):
             temp = run_dir / f"{name}.tmp"
             temp.write_text(json.dumps(value, indent=1), encoding="utf-8")
@@ -176,7 +184,8 @@ class RunStore:
         run_dir = self.dir_for(sha256)
         if not run_dir.exists():
             return False
-        shutil.rmtree(run_dir)
+        with self.transaction_lock:
+            shutil.rmtree(run_dir)
         return True
 
 

@@ -2,7 +2,7 @@
 
 import * as Switch from "@radix-ui/react-switch";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CircuitClient } from "@/components/circuit/CircuitClient";
 import switchStyles from "@/components/ui/Switch.module.css";
 import { EngineStatus } from "@/components/EngineStatus";
@@ -146,6 +146,10 @@ export function TryFlow() {
   }, [ready, run, jobId, result]);
 
   const current = ready && !busy && !jobId && result?.run === run ? result : undefined;
+  const currentCircuit = useMemo(() => current ? {
+    ...current.result,
+    image_url: `/api/runs/${run}/image?v=${encodeURIComponent(current.saved_timestamp)}`,
+  } : undefined, [current, run]);
   useEffect(() => {
     if (current) heading.current?.focus();
   }, [current]);
@@ -285,7 +289,7 @@ export function TryFlow() {
               <CircuitClient
                 key={`${run}:${current.saved_timestamp}`}
                 embedded
-                circuit={{ ...current.result, image_url: `/api/runs/${run}/image?v=${encodeURIComponent(current.saved_timestamp)}` }}
+                circuit={currentCircuit!}
                 textDownloads={Object.fromEntries(LAYERS.map((layer) => [layer, `/api/runs/${run}/text/${layer}`]))}
                 verifierNote={`Verifier source: ${current.result.verifier_source ?? "unavailable"}`}
               />

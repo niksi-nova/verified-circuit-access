@@ -196,7 +196,7 @@
   flex-wrap: wrap;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   .flowLayout .columns {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -204,4 +204,49 @@
 
 .flowLayout .hiddenDiagram {
   display: none;
+}
+
+.readingTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.readingTools a {
+  text-decoration: none;
+}
+
+.voiceField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  max-width: 100%;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.voiceField select {
+  width: 100%;
+  max-width: 22rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 761px) {
+  .flowLayout .rightCol {
+    position: sticky;
+    top: var(--space-md);
+  }
+
+  .flowLayout .diagramPane {
+    max-height: calc(100dvh - 9rem);
+  }
 }

@@ -159,6 +159,25 @@ def validate_record(record: dict) -> list[str]:
 
 
 def text_layers(record: dict) -> dict[str, str]:
+    student = record.get("student_explanation")
+    if student:
+        sections = {section["id"]: section for section in student["sections"]}
+
+        def section_text(ids):
+            return "\n\n".join(
+                sections[key]["title"]
+                + "\n"
+                + "\n".join(row["text"] for row in sections[key]["sentences"])
+                for key in ids
+            )
+
+        return {
+            "layer1": section_text(["overview", "uncertainties"]),
+            "layer2": section_text(["blocks", "walkthrough"]),
+            "layer3": section_text(["details"]),
+            "all": student["text"],
+        }
+
     def render(sentences: list[dict]) -> str:
         return "\n".join(s["text"] for s in sentences)
 

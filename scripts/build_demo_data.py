@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from vca.explain.blocks import find_blocks  # noqa: E402
 from vca.explain.build import (  # noqa: E402
     build_circuit_record,
     image_dimensions,
@@ -29,7 +30,9 @@ from vca.explain.build import (  # noqa: E402
     validate_record,
     verifier_note,
 )
+from vca.explain.graph import CircuitGraph  # noqa: E402
 from vca.explain.status import build_status  # noqa: E402
+from vca.explain.student import explain_record  # noqa: E402
 from vca.explain.verifier_source import verifier_probs  # noqa: E402
 from vca.outputs.braille import braille_output  # noqa: E402
 from vca.outputs.tactile import tactile_output  # noqa: E402
@@ -98,6 +101,7 @@ def main(argv: list[str] | None = None) -> int:
         record = build_circuit_record(
             prediction, probs_by_circuit.get(circuit_id, {}), note, image_size
         )
+        record = explain_record(record, use_config=False)
         braille = braille_output(text_layers(record)["all"])
         if braille:
             record["braille"] = braille
@@ -118,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     zero_blocks = sum(
         1
         for r in records
-        if not any(s["components"] for s in r["explanation"]["layer2_blocks"])
+        if not find_blocks(CircuitGraph.build(r["netlist"]))
     )
     zero_flags = sum(1 for r in records if r["flagged_count"] == 0)
     flagged_dist = Counter(r["flagged_count"] for r in records)

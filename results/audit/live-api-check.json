@@ -1,0 +1,9 @@
+{
+  "run": "07d4a04a818ba9ab542a8f37b9caac43645bb7c6cbdbd4d532ee6c4b6ab069ec",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "status": "accepted",
+  "text_download_matches": true,
+  "braille_available": true,
+  "text_sha256": "04a0e3f56f8a5e2e2dfd0faaa8e84c2c44c49ac5f6467f93c4e80bc33f55dc7b"
+}

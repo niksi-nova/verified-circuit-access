@@ -32,7 +32,7 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
 
   const flagged = circuit.components.filter((c) => c.flags.level === "needs check");
   const rest = circuit.components.filter((c) => c.flags.level !== "needs check");
-  const confirmedCount = circuit.components.length - flagged.length;
+  const unflaggedCount = circuit.components.length - flagged.length;
 
   function confirm(id: string) {
     setReview(setComponentDecision(circuit.id, id, "confirmed", undefined, window.localStorage));
@@ -76,7 +76,7 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
         </div>
         <div className={styles.legend}>
           <span>Dashed: Needs check</span>
-          <span>Solid: Confirmed</span>
+          <span>Solid: Not flagged</span>
         </div>
       </section>
 
@@ -86,14 +86,14 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
         </h2>
         <div className={styles.countsBar}>
           <p aria-live="polite" className={styles.counts}>
-            {flagged.length} need a check, {confirmedCount} confirmed
+            {flagged.length} need a check, {unflaggedCount} not flagged
           </p>
           <span className={styles.hint}>Flagged parts shown first · Tab or Up/Down</span>
         </div>
 
         <ul className={styles.list}>
           {flagged.length === 0 && (
-            <li className={styles.emptyNote}>No parts were flagged.</li>
+            <li className={styles.emptyNote}>No parts were flagged. This does not confirm that the circuit is correct.</li>
           )}
           {flagged.map((c) => {
             const decision = review.components[c.id];
@@ -175,7 +175,7 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
               </div>
               <span className={`${styles.badge} ${styles.badgeOk}`}>
                 <CheckIcon width={16} height={16} />
-                No concern
+                Not flagged
               </span>
             </li>
           ))}

@@ -32,6 +32,14 @@ def test_matching_sha256_uses_cross_validated_oof_probabilities(tmp_path):
     )
     prediction = {"components": [{"component_id": "C1"}, {"component_id": "C2"}]}
 
+    pipeline = tmp_path / "pipeline"
+    (pipeline / "predictions").mkdir(parents=True)
+    prediction.update({"netlist": {"nets": []}, "rules": {}, "crossings_cut": 0})
+    (pipeline / "predictions/015.json").write_text(json.dumps(prediction))
+    (verifier_run / "config.json").write_text(
+        json.dumps({"pipeline_run": str(pipeline)})
+    )
+
     probs, source = resolve_verifier_probs(
         "deadbeef", prediction, verifier_run, manifest
     )
@@ -95,3 +103,24 @@ def test_missing_manifest_file_falls_back_to_model(tmp_path, monkeypatch):
 
     assert source == "model"
     assert probs == {"C1": 0.3}
+
+
+def test_same_component_ids_with_changed_evidence_never_reuses_oof(
+    tmp_path, monkeypatch
+):
+    from vca.api.verifier import _same_evaluated_prediction
+
+    run = _make_verifier_run(tmp_path, [])
+    pipeline = tmp_path / "pipeline"
+    (pipeline / "predictions").mkdir(parents=True)
+    original = {
+        "components": [{"component_id": "C1", "category": "pmos"}],
+        "netlist": {"nets": []},
+        "rules": {},
+        "crossings_cut": 0,
+    }
+    (pipeline / "predictions/015.json").write_text(json.dumps(original))
+    (run / "config.json").write_text(json.dumps({"pipeline_run": str(pipeline)}))
+    changed = dict(original, components=[{"component_id": "C1", "category": "nmos"}])
+    assert _same_evaluated_prediction(original, "015", run)
+    assert not _same_evaluated_prediction(changed, "015", run)

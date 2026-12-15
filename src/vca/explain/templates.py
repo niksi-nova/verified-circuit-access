@@ -42,9 +42,9 @@ def build_layer1(graph: CircuitGraph, circuit_level_flags: dict) -> list[dict]:
     sentences.append(
         _sentence(
             f"It has {len(net_ids)} electrical nets. "
-            f"A ground net was {'found' if ground_found else 'not found'}, "
+            f"A ground net was {'identified' if ground_found else 'not identified'}, "
             f"and a supply net was "
-            f"{'found' if supply_found else 'not found'}.",
+            f"{'identified' if supply_found else 'not identified'}.",
             [],
             net_ids,
         )
@@ -67,9 +67,27 @@ def build_layer1(graph: CircuitGraph, circuit_level_flags: dict) -> list[dict]:
         )
 
     if circuit_level_flags.get("no_ground"):
-        sentences.append(_sentence("No ground net was found in this circuit.", [], []))
+        sentences.append(
+            _sentence(
+                (
+                    "A ground connection was not identified; "
+                    "it may still be present in the drawing."
+                ),
+                [],
+                [],
+            )
+        )
     if circuit_level_flags.get("no_supply"):
-        sentences.append(_sentence("No supply net was found in this circuit.", [], []))
+        sentences.append(
+            _sentence(
+                (
+                    "A supply connection was not identified; "
+                    "it may still be present in the drawing."
+                ),
+                [],
+                [],
+            )
+        )
     if circuit_level_flags.get("rail_conflict"):
         sentences.append(
             _sentence("A wire appears to touch both a ground and a supply net.", [], [])
@@ -164,7 +182,11 @@ def build_layer3(
                 connections.append(f"{terminal['name']} connects to {label} alone")
 
         flags = flags_by_component[comp_id]
-        status = flags["level"]
+        status = (
+            "needs checking"
+            if flags["level"] == "needs check"
+            else "not flagged; not independently verified"
+        )
         reason_text = (
             "; ".join(flags["reasons"]) if flags["reasons"] else "no issues flagged"
         )

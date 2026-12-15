@@ -1,22 +1,29 @@
 """FastAPI app for the local analysis engine. 127.0.0.1 only, no external
-network calls. See scripts/serve_api.py for how this is run.
+network calls unless the optional explanation provider is configured.
 """
 
 from __future__ import annotations
 
+import json
 import re
+import subprocess
 import threading
 import traceback
 from contextlib import asynccontextmanager
+from functools import lru_cache
 from importlib.metadata import version
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from pydantic import BaseModel, Field, field_validator
 
 from vca.api.engine import Engine, EngineStartupError
 from vca.api.jobs import JobManager
 from vca.api.storage import MAX_UPLOAD_BYTES, RunStore, UploadError, validate_upload
+from vca.explain.build import text_layers
+from vca.explain.student import VERSION, explain_record
+from vca.outputs.braille import braille_output
 from vca.outputs.spice import SpiceRequest, available, simulate
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -195,8 +202,25 @@ def example_image(example_id: str):
     return FileResponse(path, media_type="image/png")
 
 
+@lru_cache(maxsize=32)
+def _upgrade_explanation(serialized: str) -> dict:
+    record = explain_record(json.loads(serialized), use_config=False)
+    # Never keep an old BRF after changing its source text.
+    record.pop("braille", None)
+    try:
+        record["braille"] = braille_output(text_layers(record)["all"])
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        record["braille"] = None
+    return record
+
+
 def _public_result(record: dict, run_id: str) -> dict:
     # Older saved runs may have a null evaluation and an obsolete image URL.
+    if (
+        record.get("netlist")
+        and record.get("student_explanation", {}).get("version") != VERSION
+    ):
+        record = _upgrade_explanation(json.dumps(record, sort_keys=True))
     result = dict(record, image_url=f"/api/runs/{run_id}/image")
     result.pop("evaluation", None)
     return result
@@ -228,11 +252,65 @@ def run_text(run_id: str, layer: str):
     store, _ = _saved_run(run_id)
     if layer not in LAYERS:
         raise HTTPException(status_code=404, detail="Unknown text layer.")
-    return FileResponse(
-        store.dir_for(run_id) / "text" / f"{layer}.txt",
-        media_type="text/plain",
-        filename=f"{run_id[:12]}.{layer}.txt",
+    record = store.load_result(run_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail="Saved analysis not found.")
+    return PlainTextResponse(
+        text_layers(_public_result(record, run_id))[layer] + "\n",
+        headers={
+            "Content-Disposition": f'attachment; filename="{run_id[:12]}.{layer}.txt"'
+        },
     )
+
+
+class ExplanationRequest(BaseModel):
+    labels: dict[str, str] | None = Field(default=None, max_length=200)
+
+    @field_validator("labels")
+    @classmethod
+    def valid_labels(cls, labels):
+        if labels is None:
+            return None
+        if any(
+            not re.fullmatch(r"[A-Za-z][A-Za-z0-9_+-]{0,23}", label)
+            for label in labels.values()
+        ):
+            raise ValueError("Use short component labels, for example M1 or R2.")
+        if len(set(labels.values())) != len(labels):
+            raise ValueError("Each component needs a unique label.")
+        return labels
+
+
+@app.post("/api/runs/{run_id}/explanation")
+def refresh_explanation(run_id: str, request: ExplanationRequest):
+    store, meta = _saved_run(run_id)
+    with store.transaction_lock:
+        record = store.load_result(run_id)
+        if not record or not record.get("netlist"):
+            raise HTTPException(
+                status_code=422,
+                detail="This analysis has no extracted graph. Run the analysis again.",
+            )
+        if request.labels is not None:
+            ids = {c["id"] for c in record["components"]}
+            if set(request.labels) - ids:
+                raise HTTPException(
+                    status_code=422, detail="A label refers to an unknown component."
+                )
+            record["confirmed_labels"] = request.labels
+        record = explain_record(record, use_config=request.labels is None)
+        record.pop("braille", None)
+        try:
+            record["braille"] = braille_output(text_layers(record)["all"])
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+            record["braille"] = None
+        store.save_result(
+            run_id,
+            record,
+            text_layers(record),
+            meta | {"braille": bool(record.get("braille"))},
+        )
+    return _public_result(record, run_id)
 
 
 @app.post("/api/calculate")

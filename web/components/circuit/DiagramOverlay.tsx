@@ -61,7 +61,7 @@ export function DiagramOverlay({
                   className={`${styles.label} ${isCurrent ? styles.labelCurrent : ""}`}
                   fontSize={fontSize}
                 >
-                  {c.id}
+                  {circuit.confirmed_labels?.[c.id] ?? c.id}
                 </text>
               </g>
             );

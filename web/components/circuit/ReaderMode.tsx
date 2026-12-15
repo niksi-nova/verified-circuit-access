@@ -1,30 +1,24 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AudioBar } from "@/components/ui/AudioBar";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { Tabs } from "@/components/ui/Tabs";
+import { BrailleDownload } from "@/components/circuit/BrailleDownload";
+import { voiceId } from "@/lib/narrationVoices";
 import { DiagramOverlay } from "@/components/circuit/DiagramOverlay";
 import { summarizeCircuit } from "@/lib/circuitSummary";
 import { followTheWireOrder } from "@/lib/followTheWire";
 import { useT } from "@/lib/i18n";
+import { useLessonAudio } from "@/lib/lessons/useLessonAudio";
 import { plainName } from "@/lib/plainNames";
 import { isTypingTarget } from "@/lib/shortcuts";
-import {
-  cancelSpeech,
-  isSpeaking,
-  pauseSpeech,
-  resumeSpeech,
-  speak,
-  speechSupported,
-} from "@/lib/speech";
+import { speechSupported } from "@/lib/speech";
 import type { Circuit, ExplanationSentence, ReviewStatus } from "@/lib/types";
 import styles from "./ReaderMode.module.css";
 
 const RATE_STEP = 0.25;
-const MIN_RATE = 0.5;
-const MAX_RATE = 2;
 
 function describeStep(circuit: Circuit, id: string): string {
   const comp = circuit.components.find((c) => c.id === id);
@@ -38,7 +32,7 @@ function describeStep(circuit: Circuit, id: string): string {
         : `${n.label} alone`;
     })
     .join("; ");
-  const status = comp.flags.level === "needs check" ? "needs a check" : "no concern";
+  const status = comp.flags.level === "needs check" ? "needs a check" : "not flagged, not independently verified";
   return `${id}, a ${plainName(comp.category)}. Connects to ${connections || "nothing"}. Status: ${status}.`;
 }
 
@@ -73,12 +67,14 @@ export function ReaderMode({
   shortcutsDisabled,
   showBanner = true,
   flowLayout = false,
+  explanationControls,
 }: {
   circuit: Circuit;
   status: ReviewStatus;
   shortcutsDisabled: boolean;
   showBanner?: boolean;
   flowLayout?: boolean;
+  explanationControls?: ReactNode;
 }) {
   const t = useT();
   const [tab, setTab] = useState("overview");
@@ -87,14 +83,17 @@ export function ReaderMode({
   const [announcement, setAnnouncement] = useState("");
   const [pictureVisible, setPictureVisible] = useState(true);
   const [largerOpen, setLargerOpen] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [rate, setRate] = useState(1);
+  const audio = useLessonAudio();
+  const { play, stop } = audio;
+  const [waiting, setWaiting] = useState(false);
+  const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingIndex = useRef<number | null>(null);
+  const pausedSpeech = useRef(false);
   const [canSpeak, setCanSpeak] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // speechSynthesis is browser-only; avoid an SSR/client markup mismatch.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCanSpeak(speechSupported());
   }, []);
 
@@ -102,7 +101,6 @@ export function ReaderMode({
     // Collapse the picture by default on narrow screens so "Now speaking"
     // and "Follow the wire" are visible without scrolling.
     if (window.matchMedia("(max-width: 760px)").matches) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPictureVisible(false);
     }
   }, []);
@@ -110,56 +108,77 @@ export function ReaderMode({
   const { contents, purpose } = summarizeCircuit(circuit);
   const order = useMemo(() => followTheWireOrder(circuit), [circuit]);
 
-  const goTo = useCallback(
-    (index: number, { andSpeak = false }: { andSpeak?: boolean } = {}) => {
-      const clamped = Math.max(0, Math.min(order.length - 1, index));
-      setFollowIndex(clamped);
-      const id = order[clamped];
-      setHighlightIds([id]);
-      const text = `Step ${clamped + 1} of ${order.length}. ${describeStep(circuit, id)}`;
-      setAnnouncement(text);
-      if (andSpeak && canSpeak) {
-        speak(text, { rate, onEnd: () => setPlaying(false) });
-        setPlaying(true);
-      }
-    },
-    [circuit, order, canSpeak, rate],
-  );
+  const narration = useMemo(() => {
+    if (circuit.student_explanation) {
+      return circuit.student_explanation.sections.flatMap((section) => [
+        { text: section.title, components: [], nets: [] }, ...section.sentences,
+      ]);
+    }
+    return order.map((id) => ({ text: describeStep(circuit, id), components: [id], nets: [] }));
+  }, [circuit, order]);
+
+  const clearAdvance = useCallback(() => {
+    if (advanceTimer.current !== null) clearTimeout(advanceTimer.current);
+    advanceTimer.current = null;
+    setWaiting(false);
+  }, []);
+
+  const goTo = useCallback(function navigate(index: number, { andSpeak = false }: { andSpeak?: boolean } = {}) {
+    clearAdvance();
+    pendingIndex.current = null;
+    pausedSpeech.current = false;
+    stop();
+    if (!narration.length) return;
+    const clamped = Math.max(0, Math.min(narration.length - 1, index));
+    const item = narration[clamped];
+    setFollowIndex(clamped);
+    setHighlightIds(item.components);
+    setAnnouncement(item.text);
+    if (andSpeak) {
+      play({ text: item.text, lang: "en" }, () => {
+        if (clamped >= narration.length - 1) return;
+        pendingIndex.current = clamped + 1;
+        setWaiting(true);
+        advanceTimer.current = setTimeout(() => navigate(clamped + 1, { andSpeak: true }), 2500);
+      });
+    }
+  }, [narration, play, stop, clearAdvance]);
 
   function playPause() {
-    if (!canSpeak) return;
-    if (playing) {
-      pauseSpeech();
-      setPlaying(false);
-      return;
-    }
-    if (isSpeaking()) {
-      resumeSpeech();
-      setPlaying(true);
-      return;
-    }
-    const text = announcement || (followIndex === null ? describeStep(circuit, order[0]) : "");
-    if (followIndex === null) goTo(0, { andSpeak: true });
-    else {
-      speak(text, { rate, onEnd: () => setPlaying(false) });
-      setPlaying(true);
+    if (audio.playing || waiting) {
+      pausedSpeech.current = audio.playing;
+      clearAdvance();
+      audio.pause();
+    } else if (pendingIndex.current !== null) {
+      goTo(pendingIndex.current, { andSpeak: true });
+    } else if (pausedSpeech.current) {
+      pausedSpeech.current = false;
+      audio.resume();
+    } else {
+      goTo(followIndex ?? 0, { andSpeak: true });
     }
   }
 
   function repeat() {
-    if (!canSpeak || !announcement) return;
-    speak(announcement, { rate, onEnd: () => setPlaying(false) });
-    setPlaying(true);
+    goTo(followIndex ?? 0, { andSpeak: true });
   }
 
   function changeRate(delta: number) {
-    const next = Math.min(MAX_RATE, Math.max(MIN_RATE, rate + delta));
-    setRate(next);
-    if (canSpeak && announcement) {
-      speak(announcement, { rate: next, onEnd: () => setPlaying(false) });
-      setPlaying(true);
-    }
+    audio.changeRate(delta);
   }
+
+  useEffect(() => {
+    setFollowIndex(null);
+    setAnnouncement("");
+    setHighlightIds([]);
+    setWaiting(false);
+    pendingIndex.current = null;
+    pausedSpeech.current = false;
+    return () => {
+      if (advanceTimer.current !== null) clearTimeout(advanceTimer.current);
+      stop();
+    };
+  }, [stop, circuit.id, circuit.image_url, circuit.student_explanation?.text_sha256]);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -190,10 +209,23 @@ export function ReaderMode({
     return () => window.removeEventListener("keydown", onKeyDown);
   });
 
-  useEffect(() => () => cancelSpeech(), []);
 
   const diagram = pictureVisible && (
     <DiagramOverlay circuit={circuit} highlightIds={highlightIds} />
+  );
+
+  const nowSpeaking = (
+    <section className={styles.nowSpeaking} aria-label={t("listener.nowSpeaking")}>
+      <h2>{t("listener.nowSpeaking")}</h2>
+      {audio.voiceUnavailable && (
+        <p role="alert">
+          Read aloud could not start. Select Resume to retry, or check that an English voice is installed.
+        </p>
+      )}
+      <p className={styles.announcement} aria-live="polite" role="status">
+        {announcement || t("listener.nowSpeaking.empty")}
+      </p>
+    </section>
   );
 
   return (
@@ -206,6 +238,23 @@ export function ReaderMode({
 
       <div className={styles.columns}>
         <div className={styles.leftCol}>
+          <div className={styles.readingTools}>
+            {circuit.student_explanation && (
+              <Button variant="primary" onClick={() => goTo(0, { andSpeak: true })}>Start reading</Button>
+            )}
+            <BrailleDownload circuit={circuit} />
+            <label className={styles.voiceField}>
+              Reading voice
+              <select value={audio.selectedVoiceId} onChange={(event) => audio.changeVoice(event.target.value)}
+                disabled={audio.availableVoices.length === 0}>
+                {audio.availableVoices.length === 0 && <option value="">Browser default</option>}
+                {audio.availableVoices.map((voice) => (
+                  <option key={voiceId(voice)} value={voiceId(voice)}>{voice.name} ({voice.lang})</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          {explanationControls}
           <Tabs
             className={styles.tabs}
             label={t("listener.tabs.label")}
@@ -219,12 +268,12 @@ export function ReaderMode({
                 shortcutKey: "1",
                 content: (
                   <div className={styles.scrollPane}>
-                    <p>
+                    {!circuit.student_explanation && <><p>
                       <strong>What it contains.</strong> {contents}
                     </p>
                     <p>
                       <strong>What it may do.</strong> {purpose}
-                    </p>
+                    </p></>}
                     {circuit.explanation.layer1_overview.map((s, i) => (
                       <SentenceRow key={i} sentence={s} onShowSource={(s2) => setHighlightIds(s2.components)} />
                     ))}
@@ -258,24 +307,19 @@ export function ReaderMode({
             ]}
           />
 
-          <section className={styles.nowSpeaking} aria-label={t("listener.nowSpeaking")}>
-            <h2>{t("listener.nowSpeaking")}</h2>
-            <p className={styles.announcement} aria-live="polite" role="status">
-              {announcement || t("listener.nowSpeaking.empty")}
-            </p>
-          </section>
+          {nowSpeaking}
 
           <section className={styles.follow} aria-label={t("listener.follow.title")}>
             <h2>{t("listener.follow.title")}</h2>
             <div className={styles.followButtons}>
               <Button
                 variant="secondary"
-                onClick={() => goTo((followIndex ?? 0) - 1)}
+                onClick={() => goTo((followIndex ?? 0) - 1, { andSpeak: audio.playing || waiting })}
                 disabled={followIndex === null || followIndex === 0}
               >
                 {t("listener.follow.previous")}
               </Button>
-              <Button variant="primary" onClick={() => goTo((followIndex ?? -1) + 1)}>
+              <Button variant="primary" disabled={followIndex !== null && followIndex >= narration.length - 1} onClick={() => goTo((followIndex ?? -1) + 1, { andSpeak: audio.playing || waiting || followIndex === null })}>
                 {followIndex === null ? t("listener.follow.start") : t("listener.follow.next")}
               </Button>
               <Button
@@ -319,7 +363,7 @@ export function ReaderMode({
       {canSpeak && (
         <AudioBar
           className={flowLayout ? styles.inlineAudio : undefined}
-          playing={playing}
+          playing={audio.playing || waiting}
           caption={announcement || t("audio.idle")}
           onPlayPause={playPause}
           onRepeat={repeat}

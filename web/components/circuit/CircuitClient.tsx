@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ExplanationPanel } from "@/components/circuit/ExplanationPanel";
 import { Calculation, type SpiceResult } from "@/components/circuit/Calculation";
 import { Downloads } from "@/components/circuit/Downloads";
 import { ModeToggle, type Mode } from "@/components/circuit/ModeToggle";
@@ -18,7 +19,7 @@ import type { Circuit } from "@/lib/types";
 import styles from "./CircuitClient.module.css";
 
 export function CircuitClient({
-  circuit,
+  circuit: initialCircuit,
   textDownloads,
   embedded = false,
   verifierNote,
@@ -28,6 +29,14 @@ export function CircuitClient({
   embedded?: boolean;
   verifierNote: string;
 }) {
+  const [circuit, setCircuit] = useState(initialCircuit);
+  const initialRevision = `${initialCircuit.id}:${initialCircuit.image_url ?? ""}:${initialCircuit.student_explanation?.text_sha256 ?? ""}`;
+  const previousRevision = useRef(initialRevision);
+  useEffect(() => {
+    if (previousRevision.current === initialRevision) return;
+    previousRevision.current = initialRevision;
+    setCircuit(initialCircuit);
+  }, [initialCircuit, initialRevision]);
   const [calculation, setCalculation] = useState<SpiceResult>();
   const [mode, setMode] = useState<Mode>("reader");
   const [shortcutsOff, setShortcutsOff] = useState(false);
@@ -57,6 +66,9 @@ export function CircuitClient({
 
   const content = (
     <>
+      {mode !== "reader" && (
+        <ExplanationPanel circuit={circuit} review={mode === "review"} onUpdate={setCircuit} />
+      )}
       <ShortcutsDialog open={shortcutsDialogOpen} onOpenChange={setShortcutsDialogOpen} />
       {mode === "reader" ? (
         <ReaderMode
@@ -65,6 +77,7 @@ export function CircuitClient({
           shortcutsDisabled={shortcutsOff}
           showBanner={!embedded}
           flowLayout={embedded}
+          explanationControls={<ExplanationPanel circuit={circuit} review={false} onUpdate={setCircuit} />}
         />
       ) : mode === "review" ? (
         <div className={styles.scrollBody}>

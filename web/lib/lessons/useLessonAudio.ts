@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { chooseNarrationVoice, readVoicePreference, voiceId, voicesForLanguage, voiceStorageKey } from "@/lib/narrationVoices";
 import { speechLangFor } from "./audio";
 
 export interface PlayRequest {
@@ -8,10 +9,13 @@ export interface PlayRequest {
 
 /** Lessons narrate the displayed text directly. Keeping the utterance alive
  * also lets pause/resume distinguish unfinished speech from a finished line. */
-export function useLessonAudio() {
+export function useLessonAudio(lang: "en" | "kn" = "en") {
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1);
   const [voiceUnavailable, setVoiceUnavailable] = useState(false);
+  const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [selectedVoiceId, setSelectedVoiceId] = useState("");
+  const voicePreferences = useRef<Record<string, string>>({});
   const rateRef = useRef(1);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const lastRequest = useRef<PlayRequest | null>(null);
@@ -42,8 +46,7 @@ export function useLessonAudio() {
     const synthesis = window.speechSynthesis;
     const lang = speechLangFor(request.lang);
     const voices = synthesis.getVoices();
-    const voice = voices.find((candidate) => candidate.lang.toLowerCase() === lang.toLowerCase())
-      ?? voices.find((candidate) => candidate.lang.toLowerCase().split(/[-_]/)[0] === request.lang);
+    const voice = chooseNarrationVoice(voices, lang, voicePreferences.current[request.lang] ?? readVoicePreference(request.lang));
     // Choose an installed English voice even when en-IN is not installed.
     // Do not read Kannada text with an unrelated voice.
     if (voices.length > 0 && !voice) {
@@ -55,6 +58,7 @@ export function useLessonAudio() {
     utterance.lang = voice?.lang ?? lang;
     if (voice) utterance.voice = voice;
     utterance.rate = rateOverride ?? rateRef.current;
+    utterance.pitch = 1;
     utterance.onstart = () => {
       if (utteranceRef.current === utterance) setPlaying(true);
     };
@@ -110,11 +114,37 @@ export function useLessonAudio() {
     if (lastRequest.current && playing) play(lastRequest.current, onEndRef.current ?? undefined, next);
   }, [play, playing]);
 
-  useEffect(() => {
-    // Ask for voices on mount so browsers can load their voice list before Start.
-    window.speechSynthesis?.getVoices();
-    return stop;
-  }, [stop]);
+  const changeVoice = useCallback((id: string) => {
+    const voice = voicesForLanguage(window.speechSynthesis?.getVoices() ?? [], lang)
+      .find((candidate) => voiceId(candidate) === id);
+    if (!voice) return;
+    voicePreferences.current[lang] = id;
+    try { window.localStorage.setItem(voiceStorageKey(lang), id); } catch { /* Storage is optional. */ }
+    setSelectedVoiceId(id);
+    if (playing && lastRequest.current) {
+      play(lastRequest.current, onEndRef.current ?? undefined);
+    } else {
+      // Resume should use the new voice even if the previous line was paused.
+      stop();
+    }
+  }, [lang, play, playing, stop]);
 
-  return { playing, rate, voiceUnavailable, play, pause, resume, repeat, changeRate, stop };
+  useEffect(() => {
+    const synthesis = window.speechSynthesis;
+    if (!synthesis) return;
+    const updateVoices = () => {
+      const voices = synthesis.getVoices();
+      setAvailableVoices(voicesForLanguage(voices, lang));
+      const chosen = chooseNarrationVoice(voices, speechLangFor(lang), voicePreferences.current[lang] ?? readVoicePreference(lang));
+      setSelectedVoiceId(chosen ? voiceId(chosen) : "");
+    };
+    updateVoices();
+    synthesis.addEventListener?.("voiceschanged", updateVoices);
+    return () => synthesis.removeEventListener?.("voiceschanged", updateVoices);
+  }, [lang]);
+
+  useEffect(() => stop, [stop]);
+
+  return { playing, rate, voiceUnavailable, play, pause, resume, repeat, changeRate, stop,
+    availableVoices, selectedVoiceId, changeVoice };
 }

@@ -616,3 +616,12 @@ For implementation details, refer to the corresponding modules under `src/vca/`.
 **Project:** VERIFIED-CIRCUIT-ACCESS
 **Current milestone:** M2 local demo and output integration
 **Repository:** https://github.com/niksi-nova/verified-circuit-access
+
+## Grounded student explanations and accuracy audit
+
+Upload results now share one source for the student reader, read-aloud, text
+downloads and Liblouis braille. Optional Gemini configuration belongs in the
+repository-root `.env`; it is loaded by `scripts/serve_api.py`. Existing saved
+analyses can use **Simplify explanation** without rerunning inference.
+See [the accuracy audit and configuration guide](docs/accuracy-audit.md) for
+measured limitations, provider settings, label confirmation and reproduction.

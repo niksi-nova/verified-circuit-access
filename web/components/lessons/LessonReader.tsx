@@ -31,7 +31,7 @@ export function LessonReader({
   const [announcementFallback, setAnnouncementFallback] = useState(false);
   const [checkRevealed, setCheckRevealed] = useState(false);
   const [answerRevealed, setAnswerRevealed] = useState(false);
-  const audio = useLessonAudio();
+  const audio = useLessonAudio(locale);
   const { play, stop } = audio;
   const [waiting, setWaiting] = useState(false);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);

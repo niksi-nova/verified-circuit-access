@@ -1,0 +1,3229 @@
+{
+  "scope": "Saved evaluation results; not a new independent test set.",
+  "pipeline_run": "/Users/anika/Documents/PROJECTS/el5/results/m2/pipeline/20261111T171400Z",
+  "verifier_run": "/Users/anika/Documents/PROJECTS/el5/results/m2/verifier/20261111T171904Z",
+  "summary": {
+    "circuits": 122,
+    "component_count_match": 0.97541,
+    "graph_isomorphism_accuracy": 0.31967,
+    "macro_connection_precision": 0.7418,
+    "macro_connection_recall": 0.77411
+  },
+  "verifier": {
+    "components": 1572,
+    "error_rate": 0.27099236641221375,
+    "auroc": 0.6576999811551097,
+    "ece": 0.020666122764695854,
+    "brier": 0.18398851775883593,
+    "flag@0.5": {
+      "flagged": 122,
+      "precision": 0.5491803278688525,
+      "recall": 0.1572769953051643
+    },
+    "precision_at_recall": {
+      "0.5": 0.42178217821782177,
+      "0.8": 0.3198874296435272
+    }
+  },
+  "circuits_with_lost_rail_names": 21,
+  "unflagged_error_components": 330,
+  "per_circuit": [
+    {
+      "id": "001",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.8,
+      "connection_recall": 0.8,
+      "error_types": {
+        "wrong_polarity": 1
+      },
+      "error_components": [
+        "C2"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C2"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "002",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "003",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "004",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "006",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6666666666666666,
+      "connection_recall": 0.75,
+      "error_types": {
+        "wrong_connection": 3
+      },
+      "error_components": [
+        "C10",
+        "C3",
+        "C5"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C10",
+        "C3",
+        "C5"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "007",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.75,
+      "connection_recall": 0.75,
+      "error_types": {
+        "wrong_connection": 4,
+        "wrong_component_type": 1
+      },
+      "error_components": [
+        "C12",
+        "C19",
+        "C20",
+        "C24",
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C12",
+        "C19",
+        "C20",
+        "C24",
+        "C9"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net1",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "008",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [
+        "C11"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "009",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6875,
+      "connection_recall": 0.7333333333333333,
+      "error_types": {
+        "wrong_connection": 4
+      },
+      "error_components": [
+        "C11",
+        "C14",
+        "C16",
+        "C5"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C11",
+        "C14",
+        "C16",
+        "C5"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "010",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [
+        "C17",
+        "C18"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "011",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.9,
+      "connection_recall": 0.9,
+      "error_types": {
+        "wrong_connection": 2
+      },
+      "error_components": [
+        "C10",
+        "C11"
+      ],
+      "flagged_components": [
+        "C11"
+      ],
+      "unflagged_error_components": [
+        "C10"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "012",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "014",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net3",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "015",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net29",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "016",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7777777777777778,
+      "connection_recall": 0.875,
+      "error_types": {
+        "wrong_connection": 1
+      },
+      "error_components": [
+        "C1"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C1"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "017",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "018",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.0,
+      "connection_recall": 0.0,
+      "error_types": {
+        "wrong_connection": 16
+      },
+      "error_components": [
+        "C1",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7",
+        "C9"
+      ],
+      "flagged_components": [
+        "C15"
+      ],
+      "unflagged_error_components": [
+        "C1",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C16",
+        "C17",
+        "C18",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7",
+        "C9"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net1",
+          "reference_net": "GND"
+        }
+      ]
+    },
+    {
+      "id": "019",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "020",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6071428571428571,
+      "connection_recall": 0.6538461538461539,
+      "error_types": {
+        "wrong_connection": 5,
+        "wrong_component_type": 2
+      },
+      "error_components": [
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C7"
+      ],
+      "flagged_components": [
+        "C1",
+        "C10",
+        "C12",
+        "C15",
+        "C18",
+        "C19",
+        "C3",
+        "C4",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "unflagged_error_components": [
+        "C14",
+        "C16",
+        "C17"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "021",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.35714285714285715,
+      "connection_recall": 0.5,
+      "error_types": {
+        "wrong_connection": 6
+      },
+      "error_components": [
+        "C1",
+        "C11",
+        "C4",
+        "C5",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [
+        "C1",
+        "C8"
+      ],
+      "unflagged_error_components": [
+        "C11",
+        "C4",
+        "C5",
+        "C9"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net16",
+          "reference_net": "GND"
+        }
+      ]
+    },
+    {
+      "id": "022",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5714285714285714,
+      "connection_recall": 0.6153846153846154,
+      "error_types": {
+        "wrong_connection": 7
+      },
+      "error_components": [
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C3",
+        "C6",
+        "C7"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C3",
+        "C6",
+        "C7"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "023",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.625,
+      "connection_recall": 0.8333333333333334,
+      "error_types": {
+        "wrong_connection": 4
+      },
+      "error_components": [
+        "C14",
+        "C2",
+        "C4",
+        "C8"
+      ],
+      "flagged_components": [
+        "C2",
+        "C4"
+      ],
+      "unflagged_error_components": [
+        "C14",
+        "C8"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "024",
+      "component_count_match": false,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5714285714285714,
+      "connection_recall": 0.6666666666666666,
+      "error_types": {
+        "wrong_connection": 8,
+        "extra_component": 1
+      },
+      "error_components": [
+        "C17",
+        "C19",
+        "C27",
+        "C33",
+        "C37",
+        "C39",
+        "C4",
+        "C6",
+        "C8"
+      ],
+      "flagged_components": [
+        "C39"
+      ],
+      "unflagged_error_components": [
+        "C17",
+        "C19",
+        "C27",
+        "C33",
+        "C37",
+        "C4",
+        "C6",
+        "C8"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "025",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.9090909090909091,
+      "connection_recall": 0.9090909090909091,
+      "error_types": {
+        "wrong_connection": 1
+      },
+      "error_components": [
+        "C2"
+      ],
+      "flagged_components": [
+        "C2"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "027",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "028",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "029",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7083333333333334,
+      "connection_recall": 0.7727272727272727,
+      "error_types": {
+        "wrong_connection": 5
+      },
+      "error_components": [
+        "C11",
+        "C2",
+        "C23",
+        "C26",
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C11",
+        "C2",
+        "C23",
+        "C26",
+        "C9"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "030",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.625,
+      "connection_recall": 0.5555555555555556,
+      "error_types": {
+        "wrong_connection": 7
+      },
+      "error_components": [
+        "C10",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [
+        "C11",
+        "C9"
+      ],
+      "unflagged_error_components": [
+        "C10",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net22",
+          "reference_net": "GND"
+        }
+      ]
+    },
+    {
+      "id": "031",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5,
+      "connection_recall": 0.7,
+      "error_types": {
+        "wrong_connection": 4
+      },
+      "error_components": [
+        "C2",
+        "C3",
+        "C6",
+        "C9"
+      ],
+      "flagged_components": [
+        "C3",
+        "C4",
+        "C9"
+      ],
+      "unflagged_error_components": [
+        "C2",
+        "C6"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "032",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6363636363636364,
+      "connection_recall": 0.7,
+      "error_types": {
+        "wrong_connection": 3
+      },
+      "error_components": [
+        "C2",
+        "C3",
+        "C7"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C2",
+        "C3",
+        "C7"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net10",
+          "reference_net": "GND"
+        }
+      ]
+    },
+    {
+      "id": "033",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "034",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "035",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5,
+      "connection_recall": 0.4,
+      "error_types": {
+        "wrong_connection": 8
+      },
+      "error_components": [
+        "C1",
+        "C11",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C1",
+        "C11",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C9"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "036",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "037",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "038",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5882352941176471,
+      "connection_recall": 0.7142857142857143,
+      "error_types": {
+        "wrong_connection": 3,
+        "wrong_polarity": 1
+      },
+      "error_components": [
+        "C10",
+        "C12",
+        "C2",
+        "C5"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C10",
+        "C12",
+        "C2",
+        "C5"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "039",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [
+        "C5"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "040",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5652173913043478,
+      "connection_recall": 0.6190476190476191,
+      "error_types": {
+        "wrong_connection": 8
+      },
+      "error_components": [
+        "C11",
+        "C14",
+        "C15",
+        "C18",
+        "C19",
+        "C4",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C11",
+        "C14",
+        "C15",
+        "C18",
+        "C19",
+        "C4",
+        "C8",
+        "C9"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "041",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.4444444444444444,
+      "connection_recall": 0.6666666666666666,
+      "error_types": {
+        "wrong_connection": 3
+      },
+      "error_components": [
+        "C3",
+        "C7",
+        "C8"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C3",
+        "C7",
+        "C8"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "042",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.19230769230769232,
+      "connection_recall": 0.38461538461538464,
+      "error_types": {
+        "wrong_connection": 16
+      },
+      "error_components": [
+        "C1",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C15",
+        "C16",
+        "C17",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [
+        "C10",
+        "C13",
+        "C17",
+        "C8"
+      ],
+      "unflagged_error_components": [
+        "C1",
+        "C11",
+        "C12",
+        "C15",
+        "C16",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C9"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net7",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "043",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "044",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.8,
+      "connection_recall": 0.8,
+      "error_types": {
+        "wrong_connection": 1
+      },
+      "error_components": [
+        "C6"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C6"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "045",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7142857142857143,
+      "connection_recall": 0.7692307692307693,
+      "error_types": {
+        "wrong_connection": 2
+      },
+      "error_components": [
+        "C6",
+        "C8"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C6",
+        "C8"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "046",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.8333333333333334,
+      "connection_recall": 0.8333333333333334,
+      "error_types": {
+        "wrong_polarity": 1
+      },
+      "error_components": [
+        "C7"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C7"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "047",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5,
+      "connection_recall": 0.5714285714285714,
+      "error_types": {
+        "wrong_component_type": 1
+      },
+      "error_components": [
+        "C7"
+      ],
+      "flagged_components": [
+        "C7"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "048",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6875,
+      "connection_recall": 0.7333333333333333,
+      "error_types": {
+        "wrong_connection": 7
+      },
+      "error_components": [
+        "C11",
+        "C13",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C11",
+        "C13",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C9"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "049",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5384615384615384,
+      "connection_recall": 0.5833333333333334,
+      "error_types": {
+        "wrong_connection": 6
+      },
+      "error_components": [
+        "C1",
+        "C10",
+        "C11",
+        "C3",
+        "C7",
+        "C8"
+      ],
+      "flagged_components": [
+        "C10",
+        "C12",
+        "C5",
+        "C6",
+        "C8",
+        "C9"
+      ],
+      "unflagged_error_components": [
+        "C1",
+        "C11",
+        "C3",
+        "C7"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "050",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.0,
+      "connection_recall": 0.0,
+      "error_types": {
+        "wrong_connection": 4
+      },
+      "error_components": [
+        "C1",
+        "C3",
+        "C5",
+        "C6"
+      ],
+      "flagged_components": [
+        "C1",
+        "C3",
+        "C5"
+      ],
+      "unflagged_error_components": [
+        "C6"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net8",
+          "reference_net": "GND"
+        }
+      ]
+    },
+    {
+      "id": "051",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6333333333333333,
+      "connection_recall": 0.6785714285714286,
+      "error_types": {
+        "wrong_connection": 13
+      },
+      "error_components": [
+        "C1",
+        "C13",
+        "C14",
+        "C17",
+        "C18",
+        "C19",
+        "C25",
+        "C26",
+        "C27",
+        "C3",
+        "C30",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [
+        "C1",
+        "C12",
+        "C13",
+        "C19",
+        "C21",
+        "C26",
+        "C3",
+        "C4",
+        "C8"
+      ],
+      "unflagged_error_components": [
+        "C14",
+        "C17",
+        "C18",
+        "C25",
+        "C27",
+        "C30",
+        "C9"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net26",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "052",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.45,
+      "connection_recall": 0.5,
+      "error_types": {
+        "wrong_connection": 12,
+        "wrong_component_type": 1
+      },
+      "error_components": [
+        "C1",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C2",
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "flagged_components": [
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15"
+      ],
+      "unflagged_error_components": [
+        "C1",
+        "C16",
+        "C17",
+        "C2",
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "053",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5555555555555556,
+      "connection_recall": 0.5,
+      "error_types": {
+        "wrong_connection": 5
+      },
+      "error_components": [
+        "C10",
+        "C11",
+        "C6",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C10",
+        "C11",
+        "C6",
+        "C8",
+        "C9"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "054",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net1",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "055",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.9,
+      "connection_recall": 0.8181818181818182,
+      "error_types": {
+        "wrong_connection": 3
+      },
+      "error_components": [
+        "C10",
+        "C12",
+        "C6"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C10",
+        "C12",
+        "C6"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net4",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "056",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5625,
+      "connection_recall": 0.6428571428571429,
+      "error_types": {
+        "wrong_connection": 5
+      },
+      "error_components": [
+        "C11",
+        "C14",
+        "C15",
+        "C3",
+        "C5"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C11",
+        "C14",
+        "C15",
+        "C3",
+        "C5"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "057",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7142857142857143,
+      "connection_recall": 0.7142857142857143,
+      "error_types": {
+        "wrong_polarity": 1
+      },
+      "error_components": [
+        "C1"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C1"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "058",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "059",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.8181818181818182,
+      "connection_recall": 0.9,
+      "error_types": {
+        "wrong_connection": 1
+      },
+      "error_components": [
+        "C7"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C7"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "060",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6923076923076923,
+      "connection_recall": 0.8181818181818182,
+      "error_types": {
+        "wrong_connection": 2
+      },
+      "error_components": [
+        "C1",
+        "C5"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C1",
+        "C5"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "061",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7142857142857143,
+      "connection_recall": 0.7142857142857143,
+      "error_types": {
+        "wrong_polarity": 1
+      },
+      "error_components": [
+        "C1"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C1"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net4",
+          "reference_net": "GND"
+        },
+        {
+          "predicted_net": "net9",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "062",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.35294117647058826,
+      "connection_recall": 0.4444444444444444,
+      "error_types": {
+        "wrong_connection": 13,
+        "wrong_component_type": 1
+      },
+      "error_components": [
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C17",
+        "C18",
+        "C19",
+        "C21",
+        "C22",
+        "C23",
+        "C26",
+        "C28",
+        "C4",
+        "C9"
+      ],
+      "flagged_components": [
+        "C11",
+        "C13",
+        "C14",
+        "C19",
+        "C21",
+        "C22",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C4",
+        "C7",
+        "C9"
+      ],
+      "unflagged_error_components": [
+        "C10",
+        "C12",
+        "C17",
+        "C18",
+        "C23"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "063",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6363636363636364,
+      "connection_recall": 0.6666666666666666,
+      "error_types": {
+        "wrong_connection": 7
+      },
+      "error_components": [
+        "C1",
+        "C13",
+        "C14",
+        "C19",
+        "C2",
+        "C3",
+        "C5"
+      ],
+      "flagged_components": [
+        "C3"
+      ],
+      "unflagged_error_components": [
+        "C1",
+        "C13",
+        "C14",
+        "C19",
+        "C2",
+        "C5"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "064",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.22580645161290322,
+      "connection_recall": 0.4117647058823529,
+      "error_types": {
+        "wrong_connection": 14
+      },
+      "error_components": [
+        "C1",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C15",
+        "C16",
+        "C18",
+        "C19",
+        "C2",
+        "C3",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C1",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C15",
+        "C16",
+        "C18",
+        "C19",
+        "C2",
+        "C3",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "065",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.9444444444444444,
+      "connection_recall": 0.9444444444444444,
+      "error_types": {
+        "wrong_connection": 1
+      },
+      "error_components": [
+        "C14"
+      ],
+      "flagged_components": [
+        "C14"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "066",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "067",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "068",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "069",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {
+        "wrong_component_type": 2
+      },
+      "error_components": [
+        "C6",
+        "C7"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C6",
+        "C7"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "070",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [
+        "C14"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "071",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net31",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "072",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6666666666666666,
+      "connection_recall": 0.7272727272727273,
+      "error_types": {
+        "wrong_connection": 3
+      },
+      "error_components": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "073",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.8888888888888888,
+      "connection_recall": 0.7272727272727273,
+      "error_types": {
+        "wrong_connection": 14
+      },
+      "error_components": [
+        "C12",
+        "C14",
+        "C17",
+        "C18",
+        "C19",
+        "C2",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C3",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "flagged_components": [
+        "C14",
+        "C19"
+      ],
+      "unflagged_error_components": [
+        "C12",
+        "C17",
+        "C18",
+        "C2",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C3",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "074",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6,
+      "connection_recall": 0.6,
+      "error_types": {
+        "wrong_connection": 7
+      },
+      "error_components": [
+        "C1",
+        "C13",
+        "C14",
+        "C2",
+        "C4",
+        "C5",
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C1",
+        "C13",
+        "C14",
+        "C2",
+        "C4",
+        "C5",
+        "C9"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "075",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6842105263157895,
+      "connection_recall": 0.7647058823529411,
+      "error_types": {
+        "wrong_connection": 4
+      },
+      "error_components": [
+        "C15",
+        "C21",
+        "C5",
+        "C7"
+      ],
+      "flagged_components": [
+        "C15",
+        "C3",
+        "C7"
+      ],
+      "unflagged_error_components": [
+        "C21",
+        "C5"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "076",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6363636363636364,
+      "connection_recall": 0.7,
+      "error_types": {
+        "wrong_connection": 5
+      },
+      "error_components": [
+        "C3",
+        "C4",
+        "C5",
+        "C7",
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C3",
+        "C4",
+        "C5",
+        "C7",
+        "C9"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "077",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7307692307692307,
+      "connection_recall": 0.7916666666666666,
+      "error_types": {
+        "wrong_connection": 4
+      },
+      "error_components": [
+        "C15",
+        "C16",
+        "C18",
+        "C26"
+      ],
+      "flagged_components": [
+        "C14",
+        "C26"
+      ],
+      "unflagged_error_components": [
+        "C15",
+        "C16",
+        "C18"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "078",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6666666666666666,
+      "connection_recall": 0.7692307692307693,
+      "error_types": {
+        "wrong_connection": 4
+      },
+      "error_components": [
+        "C11",
+        "C2",
+        "C3",
+        "C9"
+      ],
+      "flagged_components": [
+        "C11"
+      ],
+      "unflagged_error_components": [
+        "C2",
+        "C3",
+        "C9"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "079",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7142857142857143,
+      "connection_recall": 0.8333333333333334,
+      "error_types": {
+        "wrong_connection": 2
+      },
+      "error_components": [
+        "C3",
+        "C5"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C3",
+        "C5"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "080",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5263157894736842,
+      "connection_recall": 0.7692307692307693,
+      "error_types": {
+        "wrong_connection": 6
+      },
+      "error_components": [
+        "C10",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [
+        "C10",
+        "C12",
+        "C13",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "082",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "083",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6,
+      "connection_recall": 0.47368421052631576,
+      "error_types": {
+        "wrong_connection": 9
+      },
+      "error_components": [
+        "C1",
+        "C10",
+        "C12",
+        "C13",
+        "C14",
+        "C16",
+        "C3",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [
+        "C8",
+        "C9"
+      ],
+      "unflagged_error_components": [
+        "C1",
+        "C10",
+        "C12",
+        "C13",
+        "C14",
+        "C16",
+        "C3"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "084",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5555555555555556,
+      "connection_recall": 0.5555555555555556,
+      "error_types": {
+        "wrong_connection": 3,
+        "wrong_component_type": 1,
+        "wrong_polarity": 1
+      },
+      "error_components": [
+        "C11",
+        "C14",
+        "C4",
+        "C6",
+        "C8"
+      ],
+      "flagged_components": [
+        "C10",
+        "C13",
+        "C14"
+      ],
+      "unflagged_error_components": [
+        "C11",
+        "C4",
+        "C6",
+        "C8"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "085",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net8",
+          "reference_net": "VDD"
+        },
+        {
+          "predicted_net": "net6",
+          "reference_net": "GND"
+        }
+      ]
+    },
+    {
+      "id": "086",
+      "component_count_match": false,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7777777777777778,
+      "connection_recall": 0.7777777777777778,
+      "error_types": {
+        "wrong_connection": 1,
+        "extra_component": 1
+      },
+      "error_components": [
+        "C11",
+        "C7"
+      ],
+      "flagged_components": [
+        "C10",
+        "C11",
+        "C7"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net1",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "087",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5161290322580645,
+      "connection_recall": 0.5714285714285714,
+      "error_types": {
+        "wrong_connection": 14
+      },
+      "error_components": [
+        "C1",
+        "C10",
+        "C12",
+        "C13",
+        "C16",
+        "C17",
+        "C2",
+        "C23",
+        "C24",
+        "C25",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C1",
+        "C10",
+        "C12",
+        "C13",
+        "C16",
+        "C17",
+        "C2",
+        "C23",
+        "C24",
+        "C25",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "088",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5,
+      "connection_recall": 0.6,
+      "error_types": {
+        "wrong_connection": 2
+      },
+      "error_components": [
+        "C1",
+        "C3"
+      ],
+      "flagged_components": [
+        "C3"
+      ],
+      "unflagged_error_components": [
+        "C1"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "089",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [
+        "C1",
+        "C11",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "090",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "091",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7647058823529411,
+      "connection_recall": 0.8125,
+      "error_types": {
+        "wrong_connection": 3
+      },
+      "error_components": [
+        "C10",
+        "C2",
+        "C5"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C10",
+        "C2",
+        "C5"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net3",
+          "reference_net": "GND"
+        }
+      ]
+    },
+    {
+      "id": "092",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.47368421052631576,
+      "connection_recall": 0.5294117647058824,
+      "error_types": {
+        "wrong_component_type": 2
+      },
+      "error_components": [
+        "C1",
+        "C2"
+      ],
+      "flagged_components": [
+        "C2"
+      ],
+      "unflagged_error_components": [
+        "C1"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "093",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [
+        "C2",
+        "C4",
+        "C5"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "094",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7058823529411765,
+      "connection_recall": 0.8571428571428571,
+      "error_types": {
+        "wrong_connection": 3
+      },
+      "error_components": [
+        "C1",
+        "C10",
+        "C13"
+      ],
+      "flagged_components": [
+        "C10",
+        "C13",
+        "C15",
+        "C3"
+      ],
+      "unflagged_error_components": [
+        "C1"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "095",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5833333333333334,
+      "connection_recall": 0.6363636363636364,
+      "error_types": {
+        "wrong_connection": 8
+      },
+      "error_components": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "unflagged_error_components": [
+        "C1"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net7",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "096",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "097",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.34615384615384615,
+      "connection_recall": 0.47368421052631576,
+      "error_types": {
+        "wrong_connection": 6,
+        "wrong_component_type": 2
+      },
+      "error_components": [
+        "C10",
+        "C14",
+        "C18",
+        "C19",
+        "C2",
+        "C20",
+        "C22",
+        "C7"
+      ],
+      "flagged_components": [
+        "C10",
+        "C11",
+        "C14",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C2",
+        "C20",
+        "C21",
+        "C22",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "099",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.9090909090909091,
+      "connection_recall": 0.8333333333333334,
+      "error_types": {
+        "wrong_connection": 5
+      },
+      "error_components": [
+        "C11",
+        "C2",
+        "C4",
+        "C6",
+        "C7"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C11",
+        "C2",
+        "C4",
+        "C6",
+        "C7"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "100",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.6666666666666666,
+      "connection_recall": 0.8571428571428571,
+      "error_types": {
+        "wrong_connection": 2
+      },
+      "error_components": [
+        "C3",
+        "C7"
+      ],
+      "flagged_components": [
+        "C7"
+      ],
+      "unflagged_error_components": [
+        "C3"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "101",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "102",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [
+        "C2"
+      ],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "103",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.75,
+      "connection_recall": 0.72,
+      "error_types": {
+        "wrong_connection": 10
+      },
+      "error_components": [
+        "C11",
+        "C13",
+        "C15",
+        "C17",
+        "C2",
+        "C22",
+        "C3",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C11",
+        "C13",
+        "C15",
+        "C17",
+        "C2",
+        "C22",
+        "C3",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net17",
+          "reference_net": "GND"
+        }
+      ]
+    },
+    {
+      "id": "104",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.48148148148148145,
+      "connection_recall": 0.5652173913043478,
+      "error_types": {
+        "wrong_connection": 4,
+        "wrong_component_type": 2
+      },
+      "error_components": [
+        "C1",
+        "C11",
+        "C13",
+        "C14",
+        "C16",
+        "C2"
+      ],
+      "flagged_components": [
+        "C1",
+        "C16",
+        "C2"
+      ],
+      "unflagged_error_components": [
+        "C11",
+        "C13",
+        "C14"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "105",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5,
+      "connection_recall": 0.5,
+      "error_types": {
+        "wrong_connection": 3,
+        "wrong_component_type": 2
+      },
+      "error_components": [
+        "C1",
+        "C11",
+        "C12",
+        "C2",
+        "C9"
+      ],
+      "flagged_components": [
+        "C1",
+        "C2"
+      ],
+      "unflagged_error_components": [
+        "C11",
+        "C12",
+        "C9"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "106",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "107",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5714285714285714,
+      "connection_recall": 0.5714285714285714,
+      "error_types": {
+        "wrong_connection": 1,
+        "wrong_polarity": 1
+      },
+      "error_components": [
+        "C6",
+        "C7"
+      ],
+      "flagged_components": [
+        "C7"
+      ],
+      "unflagged_error_components": [
+        "C6"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "108",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.3,
+      "connection_recall": 0.3,
+      "error_types": {
+        "wrong_connection": 6
+      },
+      "error_components": [
+        "C1",
+        "C11",
+        "C2",
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C1",
+        "C11",
+        "C2",
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "109",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.8,
+      "connection_recall": 0.8,
+      "error_types": {
+        "wrong_connection": 7
+      },
+      "error_components": [
+        "C10",
+        "C11",
+        "C12",
+        "C2",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C10",
+        "C11",
+        "C12",
+        "C2",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "110",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5555555555555556,
+      "connection_recall": 0.7142857142857143,
+      "error_types": {
+        "wrong_connection": 3
+      },
+      "error_components": [
+        "C1",
+        "C5",
+        "C7"
+      ],
+      "flagged_components": [
+        "C7"
+      ],
+      "unflagged_error_components": [
+        "C1",
+        "C5"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "111",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net7",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "112",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7777777777777778,
+      "connection_recall": 0.875,
+      "error_types": {
+        "wrong_connection": 1
+      },
+      "error_components": [
+        "C7"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C7"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "113",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "114",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5,
+      "connection_recall": 0.5714285714285714,
+      "error_types": {
+        "wrong_connection": 1
+      },
+      "error_components": [
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C9"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "115",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.8,
+      "connection_recall": 0.8888888888888888,
+      "error_types": {
+        "wrong_connection": 1
+      },
+      "error_components": [
+        "C5"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C5"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "116",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "117",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7777777777777778,
+      "connection_recall": 0.7777777777777778,
+      "error_types": {
+        "wrong_connection": 2
+      },
+      "error_components": [
+        "C3",
+        "C4"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C3",
+        "C4"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "118",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.75,
+      "connection_recall": 0.8571428571428571,
+      "error_types": {
+        "wrong_connection": 2
+      },
+      "error_components": [
+        "C12",
+        "C8"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C12",
+        "C8"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "119",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5384615384615384,
+      "connection_recall": 0.6363636363636364,
+      "error_types": {
+        "wrong_connection": 5
+      },
+      "error_components": [
+        "C10",
+        "C11",
+        "C12",
+        "C4",
+        "C6"
+      ],
+      "flagged_components": [
+        "C11"
+      ],
+      "unflagged_error_components": [
+        "C10",
+        "C12",
+        "C4",
+        "C6"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "120",
+      "component_count_match": false,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5,
+      "connection_recall": 0.2,
+      "error_types": {
+        "missed_component": 3,
+        "wrong_connection": 6
+      },
+      "error_components": [
+        "C1",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "flagged_components": [
+        "C1",
+        "C6"
+      ],
+      "unflagged_error_components": [
+        "C4",
+        "C5",
+        "C7",
+        "C8"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "121",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.36,
+      "connection_recall": 0.5,
+      "error_types": {
+        "wrong_connection": 8
+      },
+      "error_components": [
+        "C10",
+        "C13",
+        "C2",
+        "C4",
+        "C5",
+        "C6",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [
+        "C12",
+        "C8"
+      ],
+      "unflagged_error_components": [
+        "C10",
+        "C13",
+        "C2",
+        "C4",
+        "C5",
+        "C6",
+        "C9"
+      ],
+      "lost_rail_names": [
+        {
+          "predicted_net": "net20",
+          "reference_net": "VDD"
+        }
+      ]
+    },
+    {
+      "id": "122",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "123",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5384615384615384,
+      "connection_recall": 0.5384615384615384,
+      "error_types": {
+        "wrong_component_type": 1,
+        "wrong_polarity": 2,
+        "wrong_connection": 4
+      },
+      "error_components": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C8",
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C8",
+        "C9"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "124",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.7777777777777778,
+      "connection_recall": 0.7777777777777778,
+      "error_types": {
+        "wrong_connection": 3
+      },
+      "error_components": [
+        "C10",
+        "C14",
+        "C7"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C10",
+        "C14",
+        "C7"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "125",
+      "component_count_match": true,
+      "graph_isomorphic": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "error_types": {},
+      "error_components": [],
+      "flagged_components": [],
+      "unflagged_error_components": [],
+      "lost_rail_names": []
+    },
+    {
+      "id": "126",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.8888888888888888,
+      "connection_recall": 0.8,
+      "error_types": {
+        "wrong_connection": 5
+      },
+      "error_components": [
+        "C2",
+        "C4",
+        "C5",
+        "C7",
+        "C8"
+      ],
+      "flagged_components": [
+        "C10"
+      ],
+      "unflagged_error_components": [
+        "C2",
+        "C4",
+        "C5",
+        "C7",
+        "C8"
+      ],
+      "lost_rail_names": []
+    },
+    {
+      "id": "127",
+      "component_count_match": true,
+      "graph_isomorphic": false,
+      "connection_precision": 0.5625,
+      "connection_recall": 0.6428571428571429,
+      "error_types": {
+        "wrong_connection": 6
+      },
+      "error_components": [
+        "C10",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C9"
+      ],
+      "flagged_components": [],
+      "unflagged_error_components": [
+        "C10",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C9"
+      ],
+      "lost_rail_names": []
+    }
+  ],
+  "live": [
+    {
+      "circuit_id": "002",
+      "ned": 0.0,
+      "ned_lower_bound": 0.0,
+      "ned_exact": true,
+      "graph_isomorphism": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "components_true": 5,
+      "components_pred": 5,
+      "alignment": {
+        "ged": 0.0,
+        "exact": true,
+        "isomorphic": true,
+        "component_map": {
+          "C1": "C1",
+          "C5": "C2",
+          "C4": "C3",
+          "C2": "C4",
+          "C3": "C5"
+        },
+        "net_map": {
+          "net3": "net2",
+          "net1": "net1",
+          "net2": "net3",
+          "net8": "net5",
+          "GND": "GND",
+          "net5": "net4",
+          "VDD": "VDD"
+        },
+        "lower_bound": 0.0
+      },
+      "errors": []
+    },
+    {
+      "circuit_id": "003",
+      "ned": 0.0,
+      "ned_lower_bound": 0.0,
+      "ned_exact": true,
+      "graph_isomorphism": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "components_true": 7,
+      "components_pred": 7,
+      "alignment": {
+        "ged": 0.0,
+        "exact": true,
+        "isomorphic": true,
+        "component_map": {
+          "C2": "C1",
+          "C6": "C3",
+          "C7": "C4",
+          "C1": "C5",
+          "C3": "C2",
+          "C5": "C6",
+          "C4": "C7"
+        },
+        "net_map": {
+          "net1": "net3",
+          "net2": "VSS",
+          "net5": "net4",
+          "GND": "GND",
+          "net10": "net2",
+          "net8": "net1",
+          "VDD": "VDD"
+        },
+        "lower_bound": 0.0
+      },
+      "errors": []
+    },
+    {
+      "circuit_id": "014",
+      "ned": 0.0,
+      "ned_lower_bound": 0.0,
+      "ned_exact": true,
+      "graph_isomorphism": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "components_true": 6,
+      "components_pred": 6,
+      "alignment": {
+        "ged": 0.0,
+        "exact": true,
+        "isomorphic": true,
+        "component_map": {
+          "C1": "C1",
+          "C3": "C2",
+          "C6": "C5",
+          "C5": "C6",
+          "C2": "C3",
+          "C4": "C4"
+        },
+        "net_map": {
+          "GND": "GND",
+          "net1": "net4",
+          "net6": "net5",
+          "net5": "net3",
+          "net4": "net1",
+          "net3": "VDD"
+        },
+        "lower_bound": 0.0
+      },
+      "errors": []
+    },
+    {
+      "circuit_id": "015",
+      "ned": 0.0,
+      "ned_lower_bound": 0.0,
+      "ned_exact": true,
+      "graph_isomorphism": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "components_true": 6,
+      "components_pred": 6,
+      "alignment": {
+        "ged": 0.0,
+        "exact": true,
+        "isomorphic": true,
+        "component_map": {
+          "C5": "C1",
+          "C3": "C2",
+          "C4": "C5",
+          "C1": "C6",
+          "C2": "C4",
+          "C6": "C3"
+        },
+        "net_map": {
+          "net17": "net3",
+          "GND": "GND",
+          "net7": "vOUT",
+          "net5": "net2",
+          "net1": "net1",
+          "net29": "VDD",
+          "net6": "vG2",
+          "net19": "vG1"
+        },
+        "lower_bound": 0.0
+      },
+      "errors": []
+    },
+    {
+      "circuit_id": "019",
+      "ned": 0.0,
+      "ned_lower_bound": 0.0,
+      "ned_exact": true,
+      "graph_isomorphism": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "components_true": 11,
+      "components_pred": 11,
+      "alignment": {
+        "ged": 0.0,
+        "exact": true,
+        "isomorphic": true,
+        "component_map": {
+          "C4": "C1",
+          "C1": "C2",
+          "C10": "C3",
+          "C7": "C4",
+          "C11": "C10",
+          "C6": "C6",
+          "C2": "C11",
+          "C8": "C5",
+          "C9": "C8",
+          "C5": "C7",
+          "C3": "C9"
+        },
+        "net_map": {
+          "net1": "net7",
+          "net12": "net3",
+          "VDD": "net1",
+          "net3": "net6",
+          "net2": "net8",
+          "net19": "net2",
+          "net6": "net5",
+          "net21": "net15",
+          "net14": "net12",
+          "net17": "net14",
+          "net8": "net4",
+          "net15": "net13",
+          "net9": "net10",
+          "net10": "net11",
+          "net5": "net9"
+        },
+        "lower_bound": 0.0
+      },
+      "errors": []
+    },
+    {
+      "circuit_id": "085",
+      "ned": 0.0,
+      "ned_lower_bound": 0.0,
+      "ned_exact": true,
+      "graph_isomorphism": true,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "components_true": 3,
+      "components_pred": 3,
+      "alignment": {
+        "ged": 0.0,
+        "exact": true,
+        "isomorphic": true,
+        "component_map": {
+          "C3": "C1",
+          "C2": "C2",
+          "C1": "C3"
+        },
+        "net_map": {
+          "net10": "VSS1",
+          "net8": "VDD",
+          "net9": "IN",
+          "net5": "OUT",
+          "net1": "VGG2",
+          "net6": "GND",
+          "GND": "VSS2"
+        },
+        "lower_bound": 0.0
+      },
+      "errors": []
+    },
+    {
+      "circuit_id": "095",
+      "ned": 0.19047619047619047,
+      "ned_lower_bound": 0.14285714285714285,
+      "ned_exact": false,
+      "graph_isomorphism": false,
+      "connection_precision": 0.5833333333333334,
+      "connection_recall": 0.6363636363636364,
+      "components_true": 12,
+      "components_pred": 12,
+      "alignment": {
+        "ged": 12.0,
+        "exact": false,
+        "isomorphic": false,
+        "component_map": {
+          "C1": "C2",
+          "C2": "C1",
+          "C3": "C4",
+          "C4": "C3",
+          "C5": "C7",
+          "C6": "C12",
+          "C7": "C6",
+          "C8": "C5",
+          "C9": "C8",
+          "C10": "C11",
+          "C11": "C9",
+          "C12": "C10"
+        },
+        "net_map": {
+          "net1": "net14",
+          "net2": "net1",
+          "net3": "VSS",
+          "net4": "OUT",
+          "net5": "net22",
+          "net6": "vP",
+          "net7": "VDD",
+          "net8": "net17",
+          "net10": "vN",
+          "net11": "VREF",
+          "GND": "GND0"
+        },
+        "lower_bound": 9.0
+      },
+      "errors": [
+        {
+          "kind": "wrong_connection",
+          "category": "nmos",
+          "gt_component": "C1",
+          "pred_component": "C2",
+          "detail": "terminals: Body"
+        },
+        {
+          "kind": "wrong_connection",
+          "category": "nmos",
+          "gt_component": "C2",
+          "pred_component": "C1",
+          "detail": "terminals: Body, Drain"
+        },
+        {
+          "kind": "wrong_connection",
+          "category": "nmos",
+          "gt_component": "C3",
+          "pred_component": "C4",
+          "detail": "terminals: Body"
+        },
+        {
+          "kind": "wrong_connection",
+          "category": "nmos",
+          "gt_component": "C4",
+          "pred_component": "C3",
+          "detail": "terminals: Body"
+        },
+        {
+          "kind": "wrong_connection",
+          "category": "nmos",
+          "gt_component": "C5",
+          "pred_component": "C8",
+          "detail": "terminals: Body"
+        },
+        {
+          "kind": "wrong_connection",
+          "category": "pmos",
+          "gt_component": "C6",
+          "pred_component": "C7",
+          "detail": "terminals: Body"
+        },
+        {
+          "kind": "wrong_connection",
+          "category": "pmos",
+          "gt_component": "C7",
+          "pred_component": "C5",
+          "detail": "terminals: Body"
+        },
+        {
+          "kind": "wrong_connection",
+          "category": "pmos",
+          "gt_component": "C8",
+          "pred_component": "C9",
+          "detail": "terminals: Body"
+        }
+      ]
+    }
+  ]
+}
