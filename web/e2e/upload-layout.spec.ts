@@ -114,11 +114,17 @@ test("hiding the picture expands the explanation and showing it restores the col
   await page.goto("/try?run=layout");
   const panel = page.getByRole("tabpanel");
   const original = (await panel.boundingBox())!;
+  const toggle = (await page.getByRole("button", { name: "Hide picture", exact: true }).boundingBox())!;
   await page.getByRole("button", { name: "Hide picture", exact: true }).click();
   await expect(page.getByRole("group", { name: "Diagram", exact: true })).toHaveCount(0);
   const expanded = (await panel.boundingBox())!;
   expect(expanded.width).toBeGreaterThan(original.width * 1.7);
   expect(expanded.x).toBe(original.x);
+  const paragraph = (await panel.locator("p").first().boundingBox())!;
+  expect(paragraph.width).toBeCloseTo(expanded.width, 0);
+  const show = (await page.getByRole("button", { name: "Show picture", exact: true }).boundingBox())!;
+  expect(show.x).toBeCloseTo(toggle.x, 0);
+  expect(show.y).toBeCloseTo(toggle.y, 0);
   await expectNoHorizontalOverflow(page);
   await page.getByRole("button", { name: "Show picture", exact: true }).click();
   await expect(page.getByRole("group", { name: "Diagram", exact: true })).toBeVisible();

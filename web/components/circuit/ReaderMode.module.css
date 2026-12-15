@@ -189,12 +189,6 @@
   }
 }
 
-.textOnly,
-.flowLayout .textOnly {
-  grid-template-columns: minmax(0, 1fr);
-  flex-direction: column;
-}
-
 .voiceField {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr) max-content;
@@ -233,4 +227,44 @@
 @media (max-width: 600px) {
   .voiceField { grid-template-columns: minmax(0, 1fr) max-content; }
   .voiceField label { grid-column: 1 / -1; }
+}
+
+/* Keep the layer tabs and picture actions in one stable header row. */
+.columns,
+.flowLayout .columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: var(--space-xs);
+  align-items: start;
+}
+
+.columns .leftCol,
+.columns .rightCol,
+.columns .tabs {
+  display: contents;
+}
+
+.columns [role="tablist"] { grid-column: 1; grid-row: 1; }
+.columns [role="tabpanel"] { grid-column: 1; grid-row: 2; min-width: 0; }
+.columns .diagramHead { grid-column: 2; grid-row: 1; }
+.columns .diagramPane { grid-column: 2; grid-row: 2; }
+.columns.textOnly [role="tabpanel"] { grid-column: 1 / -1; }
+.scrollPane p { max-width: none; }
+
+@media (min-width: 761px) {
+  .flowLayout .diagramPane { position: sticky; top: var(--space-md); }
+}
+
+@media (max-width: 760px) {
+  .columns,
+  .flowLayout .columns { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; }
+  .columns .diagramHead { grid-column: 1; grid-row: 2; }
+  .columns [role="tabpanel"] { grid-column: 1; grid-row: 3; }
+  .columns .diagramPane { grid-column: 1; grid-row: 4; }
+}
+
+.pictureToggle {
+  width: 9rem;
+  max-width: 100%;
 }

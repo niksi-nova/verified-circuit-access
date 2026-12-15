@@ -262,11 +262,7 @@ export function ReaderMode({
         <Button variant="secondary" onClick={() => goTo((followIndex ?? -1) + 1, { andSpeak: audio.playing || waiting })}
           disabled={followIndex !== null && followIndex >= narration.length - 1}>Next part</Button>
         <BrailleDownload circuit={circuit} />
-        {!pictureVisible && (
-          <Button variant="secondary" onClick={() => setPictureVisible(true)}>
-            {t("listener.diagram.show")}
-          </Button>
-        )}
+
       </div>
       <details className={styles.readingOptions}>
         <summary>Reading options</summary>
@@ -347,27 +343,27 @@ export function ReaderMode({
 
         </div>
 
-        {pictureVisible && <div className={styles.rightCol}>
+        <div className={styles.rightCol}>
           <div className={styles.diagramHead}>
             <h2>{t("listener.diagram.title")}</h2>
             <div className={styles.diagramActions}>
               <Button variant="secondary" onClick={() => setLargerOpen(true)}>
                 {t("listener.diagram.larger")}
               </Button>
-              <Button variant="secondary" onClick={() => setPictureVisible((v) => !v)}>
+              <Button className={styles.pictureToggle} variant="secondary" onClick={() => setPictureVisible((v) => !v)}>
                 {pictureVisible ? t("listener.diagram.hide") : t("listener.diagram.show")}
               </Button>
             </div>
           </div>
-          <div
+          {pictureVisible && <div
             className={styles.diagramPane}
             tabIndex={0}
             role="group"
             aria-label={t("listener.diagram.title")}
           >
             {diagram}
-          </div>
-        </div>}
+          </div>}
+        </div>
       </div>
 
       <Dialog open={largerOpen} onOpenChange={setLargerOpen} title={t("listener.diagram.title")}>
