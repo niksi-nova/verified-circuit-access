@@ -232,6 +232,7 @@ export function TryFlow() {
 
   return (
     <ScreenShell
+      scrollable
       header={
         <ScreenHeader
           back={{ href: "/", label: "Home" }}
@@ -268,17 +269,19 @@ export function TryFlow() {
             </section>
           ) : current && run ? (
             <section className={styles.panel} aria-labelledby="result-heading">
-              <h2 id="result-heading" ref={heading} tabIndex={-1}>3. Result</h2>
-              <p className={styles.banner}>Machine-read, not yet checked by a teacher</p>
-              {current.from_saved && (
-                <p>
-                  Saved result from {new Date(current.saved_timestamp).toLocaleString()}.{" "}
-                  <button type="button" onClick={() => submit(() => fetchImage(`/api/runs/${run}/image`), false)}>
-                    Run again
-                  </button>
-                </p>
-              )}
-              {current.result.warnings?.map((warning) => <p key={warning}>{warning}</p>)}
+              <div className={styles.resultIntro}>
+                <h2 id="result-heading" ref={heading} tabIndex={-1}>3. Result</h2>
+                <p className={styles.banner}>Machine-read, not yet checked by a teacher</p>
+                {current.from_saved && (
+                  <div className={styles.savedResult}>
+                    <p>Saved result from {new Date(current.saved_timestamp).toLocaleString()}.</p>
+                    <Button variant="secondary" onClick={() => submit(() => fetchImage(`/api/runs/${run}/image`), false)}>
+                      Run again
+                    </Button>
+                  </div>
+                )}
+                {current.result.warnings?.map((warning) => <p key={warning}>{warning}</p>)}
+              </div>
               <CircuitClient
                 key={`${run}:${current.saved_timestamp}`}
                 embedded

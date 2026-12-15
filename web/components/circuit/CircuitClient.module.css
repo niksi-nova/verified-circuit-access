@@ -1,6 +1,9 @@
 .embedded {
-  max-width: 72rem;
-  margin: 0 auto;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
 }
 
 .embeddedHead {
@@ -9,11 +12,16 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: var(--space-md);
-  margin-bottom: var(--space-md);
+  margin-bottom: 0;
 }
 
 .embeddedHead h3 {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  overflow-wrap: anywhere;
 }
 
 .scrollBody {
@@ -87,4 +95,26 @@
   border: 2px solid var(--color-outline);
   border-radius: var(--radius);
   background: var(--color-surface);
+}
+
+.embedded .scrollBody,
+.embedded .downloadsLayout {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.embedded .downloadsMain,
+.embedded .shortcutsPane {
+  min-width: 0;
+  overflow: visible;
+}
+
+.embeddedHead [role="radiogroup"] {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.embedded .shortcutsTable kbd {
+  display: inline-block;
+  white-space: nowrap;
 }

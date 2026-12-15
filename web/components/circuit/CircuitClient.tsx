@@ -64,6 +64,7 @@ export function CircuitClient({
           status={status}
           shortcutsDisabled={shortcutsOff}
           showBanner={!embedded}
+          flowLayout={embedded}
         />
       ) : mode === "review" ? (
         <div className={styles.scrollBody}>

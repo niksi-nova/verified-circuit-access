@@ -7,6 +7,7 @@ import styles from "./AudioBar.module.css";
  * Web Speech API (lib/speech.ts) or a screen-reader-only layout where
  * these controls are hidden entirely. */
 export function AudioBar({
+  className,
   playing,
   caption,
   onPlayPause,
@@ -14,6 +15,7 @@ export function AudioBar({
   onSlower,
   onFaster,
 }: {
+  className?: string;
   playing: boolean;
   caption: string;
   onPlayPause: () => void;
@@ -22,7 +24,7 @@ export function AudioBar({
   onFaster: () => void;
 }) {
   return (
-    <div className={styles.bar} role="group" aria-label="Audio controls">
+    <div className={`${styles.bar} ${className ?? ""}`} role="group" aria-label="Audio controls">
       <p className={styles.caption} aria-live="polite">
         {caption}
       </p>

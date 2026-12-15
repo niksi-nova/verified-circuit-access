@@ -50,12 +50,13 @@
   border: 2px solid var(--color-outline);
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--color-surface-low) 95%, transparent);
-  padding: var(--space-lg);
-  overflow: hidden;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  overflow: visible;
 }
 
 .panel {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
+  min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -98,9 +99,9 @@
 }
 
 .scrollArea {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-height: 0;
-  overflow-y: auto;
+  overflow: visible;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
@@ -164,4 +165,41 @@
 
 .recent li {
   margin-block: var(--space-sm);
+}
+
+.resultIntro {
+  display: grid;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.resultIntro p {
+  margin: 0;
+}
+
+.savedResult {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.panel > button {
+  align-self: flex-start;
+  margin-top: var(--space-md);
+}
+
+@media (max-width: 600px) {
+  .stepNav {
+    gap: var(--space-xs);
+  }
+
+  .stepItem {
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+    font-size: 0.85rem;
+    text-align: center;
+  }
 }

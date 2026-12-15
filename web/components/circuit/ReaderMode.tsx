@@ -72,11 +72,13 @@ export function ReaderMode({
   status,
   shortcutsDisabled,
   showBanner = true,
+  flowLayout = false,
 }: {
   circuit: Circuit;
   status: ReviewStatus;
   shortcutsDisabled: boolean;
   showBanner?: boolean;
+  flowLayout?: boolean;
 }) {
   const t = useT();
   const [tab, setTab] = useState("overview");
@@ -195,7 +197,7 @@ export function ReaderMode({
   );
 
   return (
-    <div ref={containerRef} className={styles.layout}>
+    <div ref={containerRef} className={`${styles.layout} ${flowLayout ? styles.flowLayout : ""}`}>
       {showBanner && status === "unreviewed" && (
         <p className={styles.banner} role="note">
           Machine-read, not yet checked by a teacher.
@@ -300,7 +302,7 @@ export function ReaderMode({
             </div>
           </div>
           <div
-            className={styles.diagramPane}
+            className={`${styles.diagramPane} ${flowLayout && !pictureVisible ? styles.hiddenDiagram : ""}`}
             tabIndex={0}
             role="group"
             aria-label={t("listener.diagram.title")}
@@ -316,6 +318,7 @@ export function ReaderMode({
 
       {canSpeak && (
         <AudioBar
+          className={flowLayout ? styles.inlineAudio : undefined}
           playing={playing}
           caption={announcement || t("audio.idle")}
           onPlayPause={playPause}

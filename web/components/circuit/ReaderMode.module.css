@@ -147,3 +147,61 @@
     max-height: 36dvh;
   }
 }
+
+/* Uploaded results participate in the page's document flow. */
+.flowLayout {
+  flex: 0 0 auto;
+}
+
+.flowLayout .columns {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.flowLayout .leftCol,
+.flowLayout .rightCol {
+  overflow: visible;
+  max-height: none;
+}
+
+.flowLayout .tabs {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+.flowLayout .tabs [role="tablist"],
+.flowLayout .diagramActions {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.flowLayout .tabs [role="tabpanel"] {
+  overflow: visible;
+}
+
+.flowLayout .diagramPane {
+  flex: 0 0 auto;
+  max-height: none;
+}
+
+.inlineAudio {
+  position: static;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.inlineAudio > div {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .flowLayout .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.flowLayout .hiddenDiagram {
+  display: none;
+}

@@ -19,3 +19,16 @@
   display: flex;
   flex-direction: column;
 }
+
+/* Document scrolling is opt-in; the other screens retain their viewport layout. */
+.scrollable {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+@media (max-width: 600px) {
+  .scrollable {
+    padding: var(--space-sm);
+  }
+}
