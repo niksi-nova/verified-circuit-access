@@ -2,6 +2,7 @@
   max-width: 72rem;
   margin: 0 auto;
   padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+  width: 100%;
 }
 
 .head {
@@ -13,6 +14,26 @@
   margin-bottom: var(--space-md);
 }
 
-.head h1 {
+.head h1,
+.head h3 {
   margin: 0;
+}
+
+/* Listener (reader) screen: fits one viewport, no page scroll. The
+ * sticky-footer flex chain (body -> #main -> .wrap) means this only
+ * needs flex:1 + min-height:0 here; long text content scrolls inside
+ * ReaderMode's own internal panes instead of the page. */
+.fitViewport {
+  height: calc(100dvh - var(--header-h, 76px));
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--space-sm);
+  overflow: hidden;
+}
+
+.fitBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }

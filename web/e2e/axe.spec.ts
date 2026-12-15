@@ -28,7 +28,7 @@ test("The offline upload controls retain a selection and keep the picker availab
   await expect(page.getByText(/Example 015 selected/)).toBeVisible();
 });
 
-const THEMES = ["light", "dark"] as const;
+const THEMES = ["braille-press", "night-press"] as const;
 
 async function expectAccessible(page: Page) {
   const { violations } = await new AxeBuilder({ page })
@@ -86,7 +86,7 @@ for (const theme of THEMES) {
         await route.fulfill({ response });
       }, { times: 1 });
 
-      if (theme === "dark") await dropExample(page);
+      if (theme === "night-press") await dropExample(page);
       else await page.getByRole("button", { name: "Example 015" }).click();
       await expect(page).toHaveURL(/run=[a-f0-9]{64}&job=/);
       try {
@@ -100,6 +100,7 @@ for (const theme of THEMES) {
       await expect(heading).toBeFocused({ timeout: 40_000 });
       await expect(page.getByText("Machine-read, not yet checked by a teacher")).toBeVisible();
       await expectAccessible(page);
+      await page.getByText("Downloads", { exact: true }).click();
       await page.getByRole("tab", { name: "Braille preview" }).click();
       await expect(page.getByRole("link", { name: "Download BRF" })).toBeVisible();
       await expectAccessible(page);
@@ -116,6 +117,7 @@ for (const theme of THEMES) {
       await expectAccessible(page);
       await page.reload();
       await expect(page.getByText(/Saved result from/)).toBeVisible();
+      await page.getByText("Downloads", { exact: true }).click();
       await expect(page.getByRole("link", { name: "All layers" })).toBeVisible();
     });
   });

@@ -32,6 +32,17 @@
 }
 
 .current {
-  stroke: var(--color-ink);
+  stroke: var(--color-accent);
   stroke-width: 4;
+}
+
+.label {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-mono);
+  pointer-events: none;
+}
+
+.labelCurrent {
+  fill: var(--color-accent);
+  font-weight: 700;
 }

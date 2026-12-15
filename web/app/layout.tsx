@@ -3,6 +3,7 @@ import { STIX_Two_Text, Atkinson_Hyperlegible, Spline_Sans_Mono, Noto_Sans_Kanna
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeInitScript } from "@/components/ThemeInitScript";
+import { I18nProvider } from "@/lib/i18n";
 
 const heading = STIX_Two_Text({
   variable: "--font-heading",
@@ -51,11 +52,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         <ThemeInitScript />
-        <a href="#main" className="skip-link">
-          Skip to main content
-        </a>
-        <SiteHeader />
-        <main id="main">{children}</main>
+        <I18nProvider>
+          <a href="#main" className="skip-link">
+            Skip to main content
+          </a>
+          <SiteHeader />
+          <main id="main">{children}</main>
+        </I18nProvider>
       </body>
     </html>
   );

@@ -1,3 +1,10 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
 .list {
   display: flex;
   gap: var(--space-xs);
@@ -42,4 +49,11 @@
 
 .content {
   outline: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.content[hidden] {
+  display: none;
 }

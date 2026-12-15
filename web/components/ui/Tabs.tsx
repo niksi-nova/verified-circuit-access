@@ -23,12 +23,14 @@ export function Tabs({
   onValueChange,
   label,
   numberKeyShortcuts = false,
+  className,
 }: {
   items: TabItem[];
   value: string;
   onValueChange: (value: string) => void;
   label: string;
   numberKeyShortcuts?: boolean;
+  className?: string;
 }) {
   useEffect(() => {
     if (!numberKeyShortcuts) return undefined;
@@ -44,7 +46,7 @@ export function Tabs({
   }, [items, numberKeyShortcuts, onValueChange]);
 
   return (
-    <RadixTabs.Root value={value} onValueChange={onValueChange}>
+    <RadixTabs.Root value={value} onValueChange={onValueChange} className={`${styles.root} ${className ?? ""}`}>
       <RadixTabs.List className={styles.list} aria-label={label}>
         {items.map((item) => (
           <RadixTabs.Trigger key={item.value} value={item.value} className={styles.trigger}>

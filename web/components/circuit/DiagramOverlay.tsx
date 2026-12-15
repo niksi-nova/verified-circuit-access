@@ -3,6 +3,10 @@
 import type { Circuit } from "@/lib/types";
 import styles from "./DiagramOverlay.module.css";
 
+/** Renders the original diagram with an overlay of detected component
+ * boxes, each labelled with its part id — the same id used in the
+ * spoken follow-the-wire text, so what is said always matches what is
+ * shown. */
 export function DiagramOverlay({
   circuit,
   highlightIds = [],
@@ -36,20 +40,30 @@ export function DiagramOverlay({
           .map((c) => {
             const flagged = c.flags.level === "needs check";
             const isCurrent = highlighted.has(c.id);
+            const fontSize = Math.max(14, Math.min(c.bbox!.width, c.bbox!.height) * 0.3);
             return (
-              <rect
-                key={c.id}
-                x={c.bbox!.x}
-                y={c.bbox!.y}
-                width={c.bbox!.width}
-                height={c.bbox!.height}
-                className={`${styles.box} ${flagged ? styles.flagged : ""} ${
-                  isCurrent ? styles.current : ""
-                }`}
-                onClick={onSelect ? () => onSelect(c.id) : undefined}
-              >
-                <title>{`${c.id} — ${c.category}`}</title>
-              </rect>
+              <g key={c.id}>
+                <rect
+                  x={c.bbox!.x}
+                  y={c.bbox!.y}
+                  width={c.bbox!.width}
+                  height={c.bbox!.height}
+                  className={`${styles.box} ${flagged ? styles.flagged : ""} ${
+                    isCurrent ? styles.current : ""
+                  }`}
+                  onClick={onSelect ? () => onSelect(c.id) : undefined}
+                >
+                  <title>{`${c.id} — ${c.category}`}</title>
+                </rect>
+                <text
+                  x={c.bbox!.x + 4}
+                  y={c.bbox!.y + fontSize}
+                  className={`${styles.label} ${isCurrent ? styles.labelCurrent : ""}`}
+                  fontSize={fontSize}
+                >
+                  {c.id}
+                </text>
+              </g>
             );
           })}
       </svg>

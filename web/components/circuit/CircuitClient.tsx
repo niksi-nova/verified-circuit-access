@@ -11,6 +11,7 @@ import { ShortcutsDialog } from "@/components/circuit/ShortcutsDialog";
 import { StatusStamp } from "@/components/StatusStamp";
 import { areShortcutsDisabled, setShortcutsDisabled } from "@/lib/shortcuts";
 import { deriveStatus, loadReview } from "@/lib/reviewState";
+import { useHeaderHeight } from "@/lib/useHeaderHeight";
 import type { Circuit } from "@/lib/types";
 import styles from "./CircuitClient.module.css";
 
@@ -60,8 +61,13 @@ export function CircuitClient({
   }
 
   const Heading = embedded ? "h3" : "h1";
+  // The listener (reader) screen is the one view that must fit a single
+  // viewport with no page scroll; review and downloads scroll normally.
+  const fitViewport = mode === "reader" && !embedded;
+  useHeaderHeight();
+
   return (
-    <div className={styles.wrap}>
+    <div className={`${styles.wrap} ${fitViewport ? styles.fitViewport : ""}`}>
       <div className={styles.head}>
         <Heading>
           Circuit {circuit.id} <StatusStamp status={status} />
@@ -80,32 +86,41 @@ export function CircuitClient({
       />
       <ShortcutsDialog open={shortcutsDialogOpen} onOpenChange={setShortcutsDialogOpen} />
 
-      {mode === "reader" ? (
-        <ReaderMode
-          circuit={circuit}
-          textSize={textSize}
-          lineSpacing={lineSpacing}
-          shortcutsDisabled={shortcutsOff}
-        />
-      ) : (
-        <>
-          <Calculation circuit={circuit} result={calculation} onResult={setCalculation} />
-          <ReviewMode circuit={circuit} />
-        </>
-      )}
-
-      <Downloads circuit={circuit} textDownloads={textDownloads}
-        calculation={calculation} onReview={() => setMode("review")} />
-
-      <p
-        style={{
-          color: "var(--color-ink-muted)",
-          fontSize: "0.8rem",
-          marginTop: "var(--space-lg)",
-        }}
-      >
-        {verifierNote}
-      </p>
+      <div className={fitViewport ? styles.fitBody : undefined}>
+        {mode === "reader" ? (
+          <ReaderMode
+            circuit={circuit}
+            status={status}
+            textSize={textSize}
+            lineSpacing={lineSpacing}
+            shortcutsDisabled={shortcutsOff}
+            showBanner={!embedded}
+          />
+        ) : mode === "review" ? (
+          <>
+            <Calculation circuit={circuit} result={calculation} onResult={setCalculation} />
+            <ReviewMode circuit={circuit} />
+          </>
+        ) : (
+          <>
+            <Downloads
+              circuit={circuit}
+              textDownloads={textDownloads}
+              calculation={calculation}
+              onReview={() => setMode("review")}
+            />
+            <p
+              style={{
+                color: "var(--color-ink-muted)",
+                fontSize: "0.8rem",
+                marginTop: "var(--space-lg)",
+              }}
+            >
+              {verifierNote}
+            </p>
+          </>
+        )}
+      </div>
     </div>
   );
 }
