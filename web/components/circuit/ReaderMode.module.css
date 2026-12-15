@@ -50,9 +50,23 @@
   min-height: 140px;
 }
 
-.nowSpeaking { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs); flex: 0 0 auto; padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-outline-variant); }
-.nowSpeaking h2 { display: inline; font-size: 1rem; margin: 0 .5em 0 0; }
-.announcement { display: inline; margin: 0; }
+.nowSpeaking {
+  display: grid;
+  gap: var(--space-xs);
+  flex: 0 0 auto;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.nowSpeaking h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.announcement {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 .playback, .optionActions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
 .playback a { text-decoration: none; }
 .readingOptions summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: .5em; }
@@ -175,8 +189,10 @@
   }
 }
 
-.flowLayout .hiddenDiagram {
-  display: none;
+.textOnly,
+.flowLayout .textOnly {
+  grid-template-columns: minmax(0, 1fr);
+  flex-direction: column;
 }
 
 .voiceField {

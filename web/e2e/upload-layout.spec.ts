@@ -50,7 +50,7 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 800, height: 600 
       await expect(page.getByRole("navigation", { name: "Upload steps" })).toHaveCount(0);
       await expect(page.getByRole("combobox", { name: "Reading voice" })).not.toBeVisible();
       const explanation = await page.getByRole("tabpanel").boundingBox();
-      expect(explanation!.y).toBeLessThan(460);
+      expect(explanation!.y).toBeLessThan(480);
       await expect(page.getByRole("button", { name: "Start reading", exact: true })).toHaveCount(1);
     }
     await page.screenshot({ path: testInfo.outputPath("result-top.png") });
@@ -105,4 +105,22 @@ test("upload result reflows with larger text", async ({ page }) => {
   await expectNoHorizontalOverflow(page);
   await page.getByRole("button", { name: "Sign off and publish to students" }).scrollIntoViewIfNeeded();
   await expect(page.getByRole("button", { name: "Sign off and publish to students" })).toBeInViewport();
+});
+
+
+test("hiding the picture expands the explanation and showing it restores the columns", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await setupUpload(page);
+  await page.goto("/try?run=layout");
+  const panel = page.getByRole("tabpanel");
+  const original = (await panel.boundingBox())!;
+  await page.getByRole("button", { name: "Hide picture", exact: true }).click();
+  await expect(page.getByRole("group", { name: "Diagram", exact: true })).toHaveCount(0);
+  const expanded = (await panel.boundingBox())!;
+  expect(expanded.width).toBeGreaterThan(original.width * 1.7);
+  expect(expanded.x).toBe(original.x);
+  await expectNoHorizontalOverflow(page);
+  await page.getByRole("button", { name: "Show picture", exact: true }).click();
+  await expect(page.getByRole("group", { name: "Diagram", exact: true })).toBeVisible();
+  expect((await panel.boundingBox())!.width).toBeCloseTo(original.width, 0);
 });
