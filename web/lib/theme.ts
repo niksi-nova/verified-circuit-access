@@ -1,24 +1,46 @@
 export const THEME_STORAGE_KEY = "braille-press:theme";
 
-export type Theme = "light" | "dark";
+export const THEMES = [
+  "braille-press",
+  "night-press",
+  "yellow-on-black",
+  "blue-daylight",
+  "calm-cream",
+] as const;
 
-export function applyTheme(theme: Theme | "system"): void {
+export type Theme = (typeof THEMES)[number];
+
+export const THEME_LABELS: Record<Theme, string> = {
+  "braille-press": "Braille press",
+  "night-press": "Night press",
+  "yellow-on-black": "Yellow on black",
+  "blue-daylight": "Blue daylight",
+  "calm-cream": "Calm cream",
+};
+
+export const DEFAULT_THEME: Theme = "braille-press";
+
+function isTheme(value: string | null): value is Theme {
+  return value !== null && (THEMES as readonly string[]).includes(value);
+}
+
+export function applyTheme(theme: Theme): void {
   const root = document.documentElement;
-  if (theme === "system") {
-    root.removeAttribute("data-theme");
-    window.localStorage.removeItem(THEME_STORAGE_KEY);
-  } else {
-    root.setAttribute("data-theme", theme);
+  root.setAttribute("data-theme", theme);
+  try {
     window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // localStorage unavailable (private mode, blocked storage); theme
+    // still applies for this page load via the DOM attribute.
   }
 }
 
-export function readStoredTheme(): Theme | "system" {
+export function readStoredTheme(): Theme {
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return stored === "light" || stored === "dark" ? stored : "system";
+    return isTheme(stored) ? stored : DEFAULT_THEME;
   } catch {
-    return "system";
+    return DEFAULT_THEME;
   }
 }
 
@@ -29,7 +51,8 @@ export const THEME_INIT_SOURCE = `
 (function () {
   try {
     var stored = window.localStorage.getItem("${THEME_STORAGE_KEY}");
-    if (stored === "light" || stored === "dark") {
+    var known = ${JSON.stringify(THEMES)};
+    if (known.indexOf(stored) !== -1) {
       document.documentElement.setAttribute("data-theme", stored);
     }
   } catch (e) {}

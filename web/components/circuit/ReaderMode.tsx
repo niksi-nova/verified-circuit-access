@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DiagramOverlay } from "@/components/circuit/DiagramOverlay";
+import { summarizeCircuit } from "@/lib/circuitSummary";
 import { followTheWireOrder } from "@/lib/followTheWire";
 import { plainName } from "@/lib/plainNames";
 import { isTypingTarget } from "@/lib/shortcuts";
@@ -78,6 +79,7 @@ export function ReaderMode({
   const section2Ref = useRef<HTMLDetailsElement>(null);
   const section3Ref = useRef<HTMLDetailsElement>(null);
 
+  const { contents, purpose } = summarizeCircuit(circuit);
   const order = useMemo(() => followTheWireOrder(circuit), [circuit]);
 
   const goTo = useCallback(
@@ -118,6 +120,12 @@ export function ReaderMode({
         lineHeight: LINE_SCALE[lineSpacing],
       }}
     >
+      <section className={styles.circuitSummary} aria-label="Circuit summary">
+        <h2>Circuit summary</h2>
+        <p><strong>What it contains.</strong> {contents}</p>
+        <p><strong>What it may do.</strong> {purpose}</p>
+      </section>
+
       <details className={styles.diagramDetails}>
         <summary>Show original diagram</summary>
         <DiagramOverlay circuit={circuit} highlightIds={highlightIds} />

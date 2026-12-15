@@ -143,7 +143,7 @@ export function ReviewMode({ circuit }: { circuit: Circuit }) {
             </p>
           </div>
 
-          {evaluation && <div className={controlStyles.group} style={{ marginBottom: "var(--space-3)" }}>
+          {evaluation && <div className={controlStyles.group} style={{ marginBottom: "var(--space-md)" }}>
             <label htmlFor="evaluation-toggle">
               Evaluation view (research only) — not available for new circuits
             </label>

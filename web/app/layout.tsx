@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Fraunces, Atkinson_Hyperlegible, IBM_Plex_Mono } from "next/font/google";
+import { STIX_Two_Text, Atkinson_Hyperlegible, Spline_Sans_Mono, Noto_Sans_Kannada } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeInitScript } from "@/components/ThemeInitScript";
 
-const heading = Fraunces({
+const heading = STIX_Two_Text({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["600", "700"],
   display: "swap",
   fallback: ["Georgia", "Times New Roman", "serif"],
 });
@@ -20,12 +20,20 @@ const body = Atkinson_Hyperlegible({
   fallback: ["Segoe UI", "Arial", "sans-serif"],
 });
 
-const mono = IBM_Plex_Mono({
+const mono = Spline_Sans_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["500"],
   display: "swap",
   fallback: ["SF Mono", "Consolas", "monospace"],
+});
+
+const kannada = Noto_Sans_Kannada({
+  variable: "--font-kannada",
+  subsets: ["kannada"],
+  weight: ["400", "600", "700"],
+  display: "swap",
+  fallback: ["Atkinson Hyperlegible", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -38,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${heading.variable} ${body.variable} ${mono.variable}`}
+      className={`${heading.variable} ${body.variable} ${mono.variable} ${kannada.variable}`}
       suppressHydrationWarning
     >
       <body>

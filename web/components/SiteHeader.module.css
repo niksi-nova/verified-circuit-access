@@ -1,17 +1,17 @@
 .header {
-  border-bottom: 1px solid var(--color-rule);
-  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-outline-variant);
+  padding: var(--space-md) var(--space-lg);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-md);
   flex-wrap: wrap;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-sm);
   font-family: var(--font-heading);
   font-size: 1.15rem;
   color: var(--color-ink);
@@ -20,7 +20,7 @@
 
 .nav {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-lg);
   font-size: 0.95rem;
 }
 
@@ -36,7 +36,7 @@
 .right {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-md);
 }
 
 .engine {

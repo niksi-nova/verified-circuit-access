@@ -1,7 +1,7 @@
 .wrap {
   max-width: 68rem;
   margin: 0 auto;
-  padding: var(--space-5) var(--space-4) var(--space-6);
+  padding: var(--space-xl) var(--space-lg) var(--space-2xl);
 }
 
 .intro {
@@ -10,31 +10,31 @@
 }
 
 .startHere {
-  margin: var(--space-4) 0 var(--space-5);
-  padding: var(--space-3);
-  border: 1px solid var(--color-rule);
+  margin: var(--space-lg) 0 var(--space-xl);
+  padding: var(--space-md);
+  border: 1px solid var(--color-outline-variant);
 }
 
 .startHereTitle {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 var(--space-sm);
 }
 
 .startHereGroup {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-sm);
 }
 
 .startHereList {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--space-sm);
   flex-wrap: wrap;
   list-style: none;
-  margin: var(--space-1) 0 0;
+  margin: var(--space-xs) 0 0;
   padding: 0;
 }
 
 .startHereList a {
   font-family: var(--font-mono);
-  border: 1px solid var(--color-rule);
+  border: 1px solid var(--color-outline-variant);
   padding: 2px 8px;
   text-decoration: none;
   color: var(--color-ink);
@@ -46,7 +46,7 @@
 }
 
 .notice {
-  color: var(--color-text-muted);
+  color: var(--color-ink-muted);
   font-size: 0.85rem;
 }
 
@@ -55,12 +55,12 @@
   border: 2px solid currentColor;
   border-radius: 0.25rem;
   padding: 0.65rem 1.15rem;
-  margin-block: var(--space-3);
+  margin-block: var(--space-md);
   font-weight: 700;
 }
 
 .steps {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-md);
   padding-inline-start: 1.5rem;
 }

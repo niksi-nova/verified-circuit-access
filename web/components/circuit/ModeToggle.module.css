@@ -5,7 +5,7 @@
 
 .item {
   font-family: var(--font-heading);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-sm) var(--space-lg);
   background: transparent;
   color: var(--color-ink);
   border: none;
@@ -14,5 +14,5 @@
 
 .item[data-state="on"] {
   background: var(--color-ink);
-  color: var(--color-paper);
+  color: var(--color-bg);
 }

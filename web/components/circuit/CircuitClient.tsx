@@ -99,9 +99,9 @@ export function CircuitClient({
 
       <p
         style={{
-          color: "var(--color-text-muted)",
+          color: "var(--color-ink-muted)",
           fontSize: "0.8rem",
-          marginTop: "var(--space-4)",
+          marginTop: "var(--space-lg)",
         }}
       >
         {verifierNote}

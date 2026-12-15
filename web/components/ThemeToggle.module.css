@@ -1,21 +1,16 @@
 .toggle {
   display: inline-flex;
-  gap: 2px;
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius);
 }
 
-.button {
+.select {
+  min-height: 48px;
   font-family: var(--font-body);
-  font-size: 0.8rem;
-  padding: var(--space-1) var(--space-2);
-  background: transparent;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-surface);
   color: var(--color-ink);
-  border: none;
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
   cursor: pointer;
-}
-
-.active {
-  background: var(--color-ink);
-  color: var(--color-paper);
 }

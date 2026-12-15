@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { applyTheme, readStoredTheme, type Theme } from "@/lib/theme";
+import { applyTheme, readStoredTheme, THEME_LABELS, THEMES, type Theme } from "@/lib/theme";
 import styles from "./ThemeToggle.module.css";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme | "system">("system");
+  const [theme, setTheme] = useState<Theme>("braille-press");
 
   useEffect(() => {
     // localStorage is browser-only; sync once after mount.
@@ -13,30 +13,25 @@ export function ThemeToggle() {
     setTheme(readStoredTheme());
   }, []);
 
-  function select(next: Theme | "system") {
+  function select(next: Theme) {
     setTheme(next);
     applyTheme(next);
   }
 
-  const options: Array<{ value: Theme | "system"; label: string }> = [
-    { value: "light", label: "Light" },
-    { value: "dark", label: "Dark" },
-    { value: "system", label: "Auto" },
-  ];
-
   return (
-    <div className={styles.toggle} role="group" aria-label="Theme">
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          className={`${styles.button} ${theme === option.value ? styles.active : ""}`}
-          aria-pressed={theme === option.value}
-          onClick={() => select(option.value)}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
+    <label className={styles.toggle}>
+      <span className="visually-hidden">Theme</span>
+      <select
+        className={styles.select}
+        value={theme}
+        onChange={(event) => select(event.target.value as Theme)}
+      >
+        {THEMES.map((option) => (
+          <option key={option} value={option}>
+            {THEME_LABELS[option]}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import * as Dialog from "@radix-ui/react-dialog";
+import { Dialog } from "@/components/ui/Dialog";
 import styles from "./ShortcutsDialog.module.css";
 
 const SHORTCUTS: Array<[string, string]> = [
@@ -18,26 +18,19 @@ export function ShortcutsDialog({
   onOpenChange: (open: boolean) => void;
 }) {
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Overlay className={styles.overlay} />
-        <Dialog.Content className={styles.content} aria-describedby={undefined}>
-          <Dialog.Title>Keyboard shortcuts</Dialog.Title>
-          <dl>
-            {SHORTCUTS.map(([key, desc]) => (
-              <div key={key}>
-                <dt>{key}</dt>
-                <dd>{desc}</dd>
-              </div>
-            ))}
-          </dl>
-          <p>
-            Shortcuts never fire while typing in a text field, and can be turned off
-            entirely in the controls panel.
-          </p>
-          <Dialog.Close className={styles.close}>Close</Dialog.Close>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <Dialog open={open} onOpenChange={onOpenChange} title="Keyboard shortcuts">
+      <dl className={styles.list}>
+        {SHORTCUTS.map(([key, desc]) => (
+          <div key={key}>
+            <dt>{key}</dt>
+            <dd>{desc}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>
+        Shortcuts never fire while typing in a text field, and can be turned off
+        entirely in the controls panel.
+      </p>
+    </Dialog>
   );
 }

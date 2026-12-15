@@ -9,7 +9,8 @@ import { api, useEngineStatus } from "@/lib/engine";
 import type { Circuit } from "@/lib/types";
 import styles from "./TryFlow.module.css";
 
-const EXAMPLES = ["002", "003", "014", "015", "019", "095"];
+const EXAMPLE_DRAG_TYPE = "application/x-braille-press-example";
+const EXAMPLES = ["002", "003", "014", "015", "019", "085", "095"];
 const LAYERS = ["layer1", "layer2", "layer3", "all"];
 const STAGES: Record<string, string> = {
   read_image: "Reading the image",
@@ -172,6 +173,10 @@ export function TryFlow() {
     if (ready) void submit(load, useSaved);
   }
 
+  function selectExample(id: string) {
+    selectImage(`Example ${id}`, () => fetchImage(`/api/examples/${id}`));
+  }
+
   async function fetchImage(url: string) {
     const response = await fetch(url, { cache: "no-store" });
     if (!response.ok) throw new Error("The image could not be opened.");
@@ -266,7 +271,12 @@ export function TryFlow() {
               event.preventDefault();
               setDragging(false);
               const file = event.dataTransfer.files[0];
-              if (file) selectImage(file.name, async () => file);
+              if (file) {
+                selectImage(file.name, async () => file);
+                return;
+              }
+              const example = event.dataTransfer.getData(EXAMPLE_DRAG_TYPE);
+              if (EXAMPLES.includes(example)) selectExample(example);
             }}
             onPaste={(event) => {
               const file = event.clipboardData.files[0];
@@ -276,7 +286,7 @@ export function TryFlow() {
               }
             }}
           >
-            <p>Drop an image here or focus the button and paste from the clipboard.</p>
+            <p>Drop an image or an example thumbnail here. You can also focus the button and paste from the clipboard.</p>
             <p>PNG or JPEG, up to 10 MB. The image stays on this computer.</p>
             <input
               hidden ref={input} type="file" accept="image/png,image/jpeg,.jpg,.jpeg,.png"
@@ -303,9 +313,14 @@ export function TryFlow() {
           <ul className={styles.examples}>
             {EXAMPLES.map((id) => (
               <li key={id}>
-                <button type="button" onClick={() => selectImage(`Example ${id}`, () => fetchImage(`/api/examples/${id}`))}>
+                <button type="button" onClick={() => selectExample(id)}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/api/examples/${id}`} alt="" width={108} height={76} />
+                  <img src={`/api/examples/${id}`} alt="" draggable
+                    onDragStart={(event) => {
+                      event.dataTransfer.effectAllowed = "copy";
+                      event.dataTransfer.setData(EXAMPLE_DRAG_TYPE, id);
+                    }}
+                    width={108} height={76} />
                   Example {id}
                 </button>
               </li>

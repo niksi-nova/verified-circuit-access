@@ -1,7 +1,7 @@
 .wrap {
   max-width: 72rem;
   margin: 0 auto;
-  padding: var(--space-4) var(--space-4) var(--space-6);
+  padding: var(--space-lg) var(--space-lg) var(--space-2xl);
 }
 
 .head {
@@ -9,8 +9,8 @@
   justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
 }
 
 .head h1 {

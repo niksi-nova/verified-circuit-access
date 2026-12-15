@@ -1,25 +1,25 @@
 .layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-4);
+  gap: var(--space-lg);
 }
 
 .follow {
-  border: 1px solid var(--color-rule);
-  padding: var(--space-3);
-  margin-bottom: var(--space-4);
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
 }
 
 .followButtons {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--space-sm);
   align-items: center;
-  margin-top: var(--space-2);
+  margin-top: var(--space-sm);
 }
 
 .followButtons button {
   font-family: var(--font-body);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-sm) var(--space-md);
   border: 1.5px solid var(--color-ink);
   background: transparent;
   color: var(--color-ink);
@@ -32,7 +32,7 @@
 }
 
 .announcement {
-  margin-top: var(--space-2);
+  margin-top: var(--space-sm);
   font-family: var(--font-mono);
   font-size: 0.95rem;
 }
@@ -40,12 +40,12 @@
 .diagramDetails summary {
   cursor: pointer;
   font-family: var(--font-heading);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-sm);
 }
 
 .section {
-  border-top: 1px solid var(--color-rule);
-  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-outline-variant);
+  padding: var(--space-md) 0;
 }
 
 .section summary {
@@ -54,29 +54,29 @@
   font-size: 1.2rem;
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-sm);
 }
 
 .key {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  border: 1px solid var(--color-rule);
+  border: 1px solid var(--color-outline-variant);
   padding: 0 4px;
 }
 
 .sentence {
   display: flex;
   align-items: baseline;
-  gap: var(--space-2);
-  margin: var(--space-2) 0;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0;
 }
 
 .sourceButton {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  border: 1px solid var(--color-rule);
+  border: 1px solid var(--color-outline-variant);
   background: transparent;
-  color: var(--color-text-muted);
+  color: var(--color-ink-muted);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -84,10 +84,23 @@
 .speakButton {
   font-family: var(--font-body);
   font-size: 0.8rem;
-  border: 1px solid var(--color-rule);
+  border: 1px solid var(--color-outline-variant);
   background: transparent;
   color: var(--color-ink);
   cursor: pointer;
   padding: 2px 6px;
-  margin-left: var(--space-2);
+  margin-left: var(--space-sm);
+}
+
+.circuitSummary {
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-md);
+}
+
+.circuitSummary h2 {
+  margin-top: 0;
+}
+
+.circuitSummary p:last-child {
+  margin-bottom: 0;
 }
