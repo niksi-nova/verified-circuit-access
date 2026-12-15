@@ -82,7 +82,7 @@ export interface Circuit {
   tactile?: Record<"A4" | "Letter", { kind: "diagram" | "connections"; svg: string }>;
   netlist?: {
     components: { id: string; canonical_category: string }[];
-    nets: { name: string }[];
+    nets: { name: string; endpoints?: { component_id: string; terminal_name: string }[] }[];
   };
   image_url?: string;
   verifier_source?: string;
