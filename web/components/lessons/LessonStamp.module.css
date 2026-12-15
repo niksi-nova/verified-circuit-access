@@ -1,0 +1,31 @@
+.wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px solid currentColor;
+  border-radius: var(--radius);
+  color: var(--color-secondary);
+  background: var(--color-secondary-container);
+  width: fit-content;
+}
+
+.note {
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.checked .stamp {
+  background: var(--color-success);
+  color: var(--color-on-success);
+  border-color: var(--color-success);
+}

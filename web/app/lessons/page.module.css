@@ -1,0 +1,21 @@
+.title {
+  flex: 0 0 auto;
+  margin: 0 0 var(--space-sm);
+}
+
+.teacherDesk {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.teacherDesk:hover {
+  border-color: var(--color-accent);
+}

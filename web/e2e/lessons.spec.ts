@@ -1,0 +1,95 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const THEMES = ["braille-press", "night-press"] as const;
+const LOCALES = ["en", "kn"] as const;
+const LESSON_IDS = ["easy-03-two-resistors-series", "medium-03-series-parallel-a"];
+
+async function expectAccessible(page: Page) {
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
+}
+
+for (const theme of THEMES) {
+  for (const locale of LOCALES) {
+    test.describe(`lessons — ${theme} theme, ${locale} locale`, () => {
+      test.beforeEach(async ({ page }) => {
+        await page.addInitScript(
+          ([t, l]) => {
+            window.localStorage.setItem("braille-press:theme", t);
+            window.localStorage.setItem("braille-press:locale", l);
+          },
+          [theme, locale] as const,
+        );
+      });
+
+      test("/lessons has no WCAG violations and fits one viewport", async ({ page }) => {
+        await page.goto("/lessons");
+        await expect(page.getByRole("heading", { name: "Lessons" })).toBeVisible();
+        const [scrollHeight, viewportHeight] = await page.evaluate(() => [
+          document.documentElement.scrollHeight,
+          window.innerHeight,
+        ]);
+        expect(scrollHeight).toBeLessThanOrEqual(viewportHeight);
+        await expectAccessible(page);
+      });
+
+      test("/lessons never shows banned words or circuit-pipeline wording", async ({ page }) => {
+        await page.goto("/lessons");
+        const text = (await page.locator("body").innerText()).toLowerCase();
+        for (const word of ["hardcoded", "demo", "mock", "sample"]) {
+          expect(text).not.toContain(word);
+        }
+        expect(text).not.toContain("machine-read");
+      });
+
+      for (const id of LESSON_IDS) {
+        test(`/lessons/${id} has no WCAG violations`, async ({ page }) => {
+          await page.goto(`/lessons/${id}`);
+          await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+          await expectAccessible(page);
+        });
+
+        test(`/lessons/${id}: check yourself reveals the question then the answer on request`, async ({ page }) => {
+          await page.goto(`/lessons/${id}`);
+          await page.getByRole("button", { name: "Show the question" }).click();
+          await expect(page.getByRole("button", { name: "Show and hear the answer" })).toBeVisible();
+          await expectAccessible(page);
+          await page.getByRole("button", { name: "Show and hear the answer" }).click();
+          await expect(page.getByRole("button", { name: "Show and hear the answer" })).toHaveCount(0);
+          await expectAccessible(page);
+        });
+
+        test(`/lessons/${id}: layer tabs switch between big picture, main blocks and every part`, async ({ page }) => {
+          await page.goto(`/lessons/${id}`);
+          await page.getByRole("tab", { name: "Main blocks" }).click();
+          await expect(page.getByRole("tab", { name: "Main blocks" })).toHaveAttribute("data-state", "active");
+          await page.getByRole("tab", { name: "Every part" }).click();
+          await expect(page.getByRole("tab", { name: "Every part" })).toHaveAttribute("data-state", "active");
+          await expectAccessible(page);
+        });
+      }
+    });
+  }
+}
+
+test("/lessons/review (teacher desk) is reachable and shows figure issues", async ({ page }) => {
+  await page.goto("/lessons");
+  await page.getByRole("link", { name: "Teacher desk" }).click();
+  await expect(page).toHaveURL(/\/lessons\/review$/);
+  await expect(page.getByRole("heading", { name: "Teacher desk" })).toBeVisible();
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
+});
+
+test("the student lesson screen never shows figure_issues text", async ({ page }) => {
+  // easy-01 has real figure_issues authored for teacher review.
+  await page.goto("/lessons/easy-01-basic-closed-circuit");
+  const text = await page.locator("body").innerText();
+  expect(text).not.toContain("Current arrows and the ammeter's");
+  expect(text).not.toContain("compilation item");
+});

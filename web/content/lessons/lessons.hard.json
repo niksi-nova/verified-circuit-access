@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "lessons": [
+    {
+      "id": "hard-01-ladder-network",
+      "level": "hard",
+      "title": { "en": "Five-resistor ladder network", "kn": "ಐದು ರೋಧಕಗಳ ಏಣಿ ಜಾಲ" },
+      "figure_ref": "compilation item 16",
+      "figure_issues": [
+        "In the drawing the bottom return wire has a gap (an open dot), so the circuit looks open. The text assumes the wire is complete. Fix the drawing before showing it to sighted teachers.",
+        "Values come out untidy (about 31.2 ohms). Consider changing a value if a neat answer is wanted."
+      ],
+      "values": { "voltage_V": 12, "r1_ohm": 10, "r2_ohm": 40, "r3_ohm": 30, "r4_ohm": 20, "r5_ohm": 60, "r4_r5_parallel_ohm": 15, "r3_plus_that_ohm": 45, "with_r2_parallel_ohm": 21.176, "equivalent_ohm": 31.176, "total_A": 0.385 },
+      "parts": [
+        { "id": "battery", "name": { "en": "12 volt battery", "kn": "12 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ" } },
+        { "id": "ammeter", "name": { "en": "ammeter A", "kn": "ಆಮ್ಮೀಟರ್ A" } },
+        { "id": "r1", "name": { "en": "R1, 10 ohms", "kn": "R1, 10 ಓಮ್" } },
+        { "id": "r2", "name": { "en": "R2, 40 ohms", "kn": "R2, 40 ಓಮ್" } },
+        { "id": "r3", "name": { "en": "R3, 30 ohms", "kn": "R3, 30 ಓಮ್" } },
+        { "id": "r4", "name": { "en": "R4, 20 ohms", "kn": "R4, 20 ಓಮ್" } },
+        { "id": "r5", "name": { "en": "R5, 60 ohms", "kn": "R5, 60 ಓಮ್" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This circuit has several stages of series and parallel resistors. It is solved by simplifying one stage at a time, starting from the far end.",
+            "kn": "ಈ ಪರಿಪಥದಲ್ಲಿ ಶ್ರೇಣಿ ಮತ್ತು ಸಮಾನಾಂತರದ ಹಲವು ಹಂತಗಳಿವೆ. ದೂರದ ತುದಿಯಿಂದ ಪ್ರಾರಂಭಿಸಿ ಒಂದೊಂದು ಹಂತವನ್ನು ಸರಳಗೊಳಿಸುವ ಮೂಲಕ ಇದನ್ನು ಬಿಡಿಸಲಾಗುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["battery", "ammeter", "r1", "r2", "r3", "r4", "r5"],
+          "text": {
+            "en": "It has a 12 volt battery, an ammeter A, and five resistors: R1 of 10 ohms, R2 of 40 ohms, R3 of 30 ohms, R4 of 20 ohms and R5 of 60 ohms.",
+            "kn": "ಇದರಲ್ಲಿ 12 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ, ಒಂದು ಆಮ್ಮೀಟರ್ A ಮತ್ತು ಐದು ರೋಧಕಗಳಿವೆ: R1 10 ಓಮ್, R2 40 ಓಮ್, R3 30 ಓಮ್, R4 20 ಓಮ್ ಮತ್ತು R5 60 ಓಮ್." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "ammeter", "r1", "r2", "r3", "r4", "r5"],
+          "text": {
+            "en": "From the battery, current passes through the ammeter and R1 and reaches a junction. There it has two routes: down through R2, or across through R3 and then through R4 and R5, which are side by side. Both routes meet at the bottom and return to the battery.",
+            "kn": "ಬ್ಯಾಟರಿಯಿಂದ ಪ್ರವಾಹವು ಆಮ್ಮೀಟರ್ ಮತ್ತು R1 ಮೂಲಕ ಹಾದು ಒಂದು ಸಂಧಿಬಿಂದುವನ್ನು ತಲುಪುತ್ತದೆ. ಅಲ್ಲಿ ಅದಕ್ಕೆ ಎರಡು ದಾರಿಗಳಿವೆ: ಕೆಳಗೆ R2 ಮೂಲಕ, ಅಥವಾ ಪಕ್ಕಕ್ಕೆ R3 ಮೂಲಕ ಹಾದು ನಂತರ ಅಕ್ಕಪಕ್ಕದಲ್ಲಿರುವ R4 ಮತ್ತು R5 ಮೂಲಕ. ಎರಡೂ ದಾರಿಗಳು ಕೆಳಗೆ ಸೇರಿ ಬ್ಯಾಟರಿಗೆ ಮರಳುತ್ತವೆ." } },
+        { "id": "stage1", "kind": "detail", "refs": ["r4", "r5"],
+          "text": {
+            "en": "Stage one: R4 and R5 are in parallel. 20 and 60 in parallel make 15 ohms.",
+            "kn": "ಹಂತ ಒಂದು: R4 ಮತ್ತು R5 ಸಮಾನಾಂತರದಲ್ಲಿವೆ. 20 ಮತ್ತು 60 ಸಮಾನಾಂತರದಲ್ಲಿ 15 ಓಮ್ ಆಗುತ್ತದೆ." } },
+        { "id": "stage2", "kind": "detail", "refs": ["r3", "r4", "r5"],
+          "text": {
+            "en": "Stage two: that 15 ohms is in series with R3, which is 30 ohms, so this branch is 45 ohms.",
+            "kn": "ಹಂತ ಎರಡು: ಆ 15 ಓಮ್ R3 ಅಂದರೆ 30 ಓಮ್‌ನೊಂದಿಗೆ ಶ್ರೇಣಿಯಲ್ಲಿದೆ, ಆದ್ದರಿಂದ ಈ ಶಾಖೆ 45 ಓಮ್ ಆಗುತ್ತದೆ." } },
+        { "id": "stage3", "kind": "detail", "refs": ["r2", "r3", "r4", "r5"],
+          "text": {
+            "en": "Stage three: this 45 ohm branch is in parallel with R2, which is 40 ohms. Together they make about 21.2 ohms.",
+            "kn": "ಹಂತ ಮೂರು: ಈ 45 ಓಮ್ ಶಾಖೆ R2 ಅಂದರೆ 40 ಓಮ್‌ನೊಂದಿಗೆ ಸಮಾನಾಂತರದಲ್ಲಿದೆ. ಇವೆರಡೂ ಸೇರಿ ಸುಮಾರು 21.2 ಓಮ್ ಆಗುತ್ತವೆ." } },
+        { "id": "stage4", "kind": "detail", "refs": ["r1", "ammeter", "battery"],
+          "text": {
+            "en": "Stage four: R1 of 10 ohms is in series with that, so the total resistance is about 31.2 ohms. The ammeter reads about 0.385 ampere.",
+            "kn": "ಹಂತ ನಾಲ್ಕು: 10 ಓಮ್‌ನ R1 ಅದರೊಂದಿಗೆ ಶ್ರೇಣಿಯಲ್ಲಿದೆ, ಆದ್ದರಿಂದ ಒಟ್ಟು ರೋಧ ಸುಮಾರು 31.2 ಓಮ್. ಆಮ್ಮೀಟರ್ ಸುಮಾರು 0.385 ಆಂಪಿಯರ್ ತೋರಿಸುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "Which two resistors are in parallel at the far end?", "kn": "ದೂರದ ತುದಿಯಲ್ಲಿ ಯಾವ ಎರಡು ರೋಧಕಗಳು ಸಮಾನಾಂತರದಲ್ಲಿವೆ?" },
+        "a": { "en": "R4 and R5.", "kn": "R4 ಮತ್ತು R5." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "hard-02-balanced-bridge",
+      "level": "hard",
+      "title": { "en": "Balanced bridge network", "kn": "ಸಮತೋಲಿತ ಸೇತುವೆ ಜಾಲ" },
+      "figure_ref": "compilation item 17",
+      "figure_issues": ["The label D overlaps the battery symbol. The text assumes the battery is connected across A and C. Confirm against the drawing."],
+      "values": { "voltage_V": 6, "bridge_ohm": 20, "top_path_ohm": 20, "bottom_path_ohm": 20, "equivalent_ohm": 10, "total_A": 0.6, "each_path_A": 0.3, "bridge_A": 0 },
+      "parts": [
+        { "id": "battery", "name": { "en": "6 volt battery", "kn": "6 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ" } },
+        { "id": "ab", "name": { "en": "10 ohm resistor from A to B", "kn": "A ನಿಂದ B ಗೆ 10 ಓಮ್ ರೋಧಕ" } },
+        { "id": "bc", "name": { "en": "10 ohm resistor from B to C", "kn": "B ನಿಂದ C ಗೆ 10 ಓಮ್ ರೋಧಕ" } },
+        { "id": "ad", "name": { "en": "10 ohm resistor from A to D", "kn": "A ನಿಂದ D ಗೆ 10 ಓಮ್ ರೋಧಕ" } },
+        { "id": "dc", "name": { "en": "10 ohm resistor from D to C", "kn": "D ನಿಂದ C ಗೆ 10 ಓಮ್ ರೋಧಕ" } },
+        { "id": "bd", "name": { "en": "20 ohm resistor from B to D", "kn": "B ನಿಂದ D ಗೆ 20 ಓಮ್ ರೋಧಕ" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This is a balanced bridge. Five resistors form a diamond between points A, B, C and D, and the battery is connected across A and C.",
+            "kn": "ಇದು ಸಮತೋಲಿತ ಸೇತುವೆ. ಐದು ರೋಧಕಗಳು A, B, C ಮತ್ತು D ಬಿಂದುಗಳ ನಡುವೆ ವಜ್ರಾಕೃತಿಯನ್ನು ರೂಪಿಸುತ್ತವೆ, ಮತ್ತು ಬ್ಯಾಟರಿ A ಮತ್ತು C ಗೆ ಅಡ್ಡಲಾಗಿ ಜೋಡಿಸಲ್ಪಟ್ಟಿದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["ab", "bc", "ad", "dc", "bd", "battery"],
+          "text": {
+            "en": "There are four 10 ohm resistors: A to B, B to C, A to D, and D to C. A 20 ohm resistor in the middle joins B to D. A 6 volt battery is across A and C.",
+            "kn": "ನಾಲ್ಕು 10 ಓಮ್ ರೋಧಕಗಳಿವೆ: A ನಿಂದ B, B ನಿಂದ C, A ನಿಂದ D ಮತ್ತು D ನಿಂದ C. ಮಧ್ಯದಲ್ಲಿ B ಮತ್ತು D ಅನ್ನು ಜೋಡಿಸುವ 20 ಓಮ್ ರೋಧಕ ಇದೆ. 6 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ A ಮತ್ತು C ಗೆ ಅಡ್ಡಲಾಗಿ ಇದೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["ab", "bc", "ad", "dc", "bd"],
+          "text": {
+            "en": "Current from the battery reaches A. It can go along the top route, A to B to C, or the bottom route, A to D to C. The 20 ohm resistor between B and D is a cross link. The routes meet at C and return to the battery.",
+            "kn": "ಬ್ಯಾಟರಿಯಿಂದ ಪ್ರವಾಹ A ತಲುಪುತ್ತದೆ. ಅದು ಮೇಲಿನ ದಾರಿ A ನಿಂದ B ಮೂಲಕ C ಗೆ, ಅಥವಾ ಕೆಳಗಿನ ದಾರಿ A ನಿಂದ D ಮೂಲಕ C ಗೆ ಹೋಗಬಹುದು. B ಮತ್ತು D ನಡುವಿನ 20 ಓಮ್ ರೋಧಕ ಒಂದು ಅಡ್ಡ ಸಂಪರ್ಕ. ದಾರಿಗಳು C ನಲ್ಲಿ ಸೇರಿ ಬ್ಯಾಟರಿಗೆ ಮರಳುತ್ತವೆ." } },
+        { "id": "balanced", "kind": "detail", "refs": ["bd", "ab", "bc", "ad", "dc"],
+          "text": {
+            "en": "The top route has two 10 ohm resistors, and so does the bottom route. So B and D are at the same voltage, 3 volts each. With no voltage between B and D, no current flows through the 20 ohm resistor. The bridge is balanced.",
+            "kn": "ಮೇಲಿನ ದಾರಿಯಲ್ಲಿ ಎರಡು 10 ಓಮ್ ರೋಧಕಗಳಿವೆ, ಕೆಳಗಿನ ದಾರಿಯಲ್ಲೂ ಅದೇ. ಆದ್ದರಿಂದ B ಮತ್ತು D ಒಂದೇ ವಿಭವದಲ್ಲಿವೆ, ತಲಾ 3 ವೋಲ್ಟ್. B ಮತ್ತು D ನಡುವೆ ವಿಭವಾಂತರ ಇಲ್ಲದ್ದರಿಂದ 20 ಓಮ್ ರೋಧಕದಲ್ಲಿ ಪ್ರವಾಹ ಹರಿಯುವುದಿಲ್ಲ. ಸೇತುವೆ ಸಮತೋಲಿತವಾಗಿದೆ." } },
+        { "id": "reduce", "kind": "detail", "refs": ["battery"],
+          "text": {
+            "en": "So the 20 ohm resistor can be ignored. The top route is 20 ohms, the bottom route is 20 ohms, and together in parallel they make 10 ohms. The total current is 6 divided by 10, which is 0.6 ampere, and each route carries 0.3 ampere.",
+            "kn": "ಆದ್ದರಿಂದ 20 ಓಮ್ ರೋಧಕವನ್ನು ಬಿಟ್ಟುಬಿಡಬಹುದು. ಮೇಲಿನ ದಾರಿ 20 ಓಮ್, ಕೆಳಗಿನ ದಾರಿ 20 ಓಮ್, ಮತ್ತು ಸಮಾನಾಂತರದಲ್ಲಿ ಅವು 10 ಓಮ್ ಆಗುತ್ತವೆ. ಒಟ್ಟು ಪ್ರವಾಹ 6 ಭಾಗಿಸಿ 10, ಅಂದರೆ 0.6 ಆಂಪಿಯರ್, ಮತ್ತು ಪ್ರತಿ ದಾರಿಯಲ್ಲಿ 0.3 ಆಂಪಿಯರ್ ಹರಿಯುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "Why does no current flow through the 20 ohm resistor?", "kn": "20 ಓಮ್ ರೋಧಕದಲ್ಲಿ ಪ್ರವಾಹ ಏಕೆ ಹರಿಯುವುದಿಲ್ಲ?" },
+        "a": { "en": "Because points B and D are at the same voltage.", "kn": "ಏಕೆಂದರೆ B ಮತ್ತು D ಬಿಂದುಗಳು ಒಂದೇ ವಿಭವದಲ್ಲಿವೆ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "hard-03-electric-motor",
+      "level": "hard",
+      "title": { "en": "Electric motor with split-ring commutator", "kn": "ವಿಭಜಿತ ಉಂಗುರ ಪರಿವರ್ತಕವಿರುವ ವಿದ್ಯುತ್ ಮೋಟಾರ್" },
+      "figure_ref": "compilation item 18",
+      "figure_issues": ["Battery polarity is not marked, so the direction of current and of rotation cannot be stated from this drawing."],
+      "parts": [
+        { "id": "coil", "name": { "en": "coil ABCD", "kn": "ಸುರುಳಿ ABCD" } },
+        { "id": "n", "name": { "en": "north pole N", "kn": "ಉತ್ತರ ಧ್ರುವ N" } },
+        { "id": "s", "name": { "en": "south pole S", "kn": "ದಕ್ಷಿಣ ಧ್ರುವ S" } },
+        { "id": "p", "name": { "en": "half ring P", "kn": "ಉಂಗುರದ ಅರ್ಧ P" } },
+        { "id": "q", "name": { "en": "half ring Q", "kn": "ಉಂಗುರದ ಅರ್ಧ Q" } },
+        { "id": "x", "name": { "en": "brush X", "kn": "ಕುಂಚ X" } },
+        { "id": "y", "name": { "en": "brush Y", "kn": "ಕುಂಚ Y" } },
+        { "id": "battery", "name": { "en": "battery", "kn": "ಬ್ಯಾಟರಿ" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This is a simple electric motor. It changes electrical energy into rotation.",
+            "kn": "ಇದು ಒಂದು ಸರಳ ವಿದ್ಯುತ್ ಮೋಟಾರ್. ಇದು ವಿದ್ಯುತ್ ಶಕ್ತಿಯನ್ನು ತಿರುಗುವ ಚಲನೆಯಾಗಿ ಬದಲಾಯಿಸುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["coil", "n", "s", "p", "q", "x", "y", "battery"],
+          "text": {
+            "en": "A rectangular coil ABCD sits between the north pole N on the left and the south pole S on the right. The coil's ends connect to the two halves of a split ring, P and Q. Two fixed brushes, X and Y, touch the halves and connect to the battery.",
+            "kn": "ಎಡಕ್ಕೆ ಉತ್ತರ ಧ್ರುವ N ಮತ್ತು ಬಲಕ್ಕೆ ದಕ್ಷಿಣ ಧ್ರುವ S ನ ನಡುವೆ ABCD ಎಂಬ ಆಯತಾಕಾರದ ಸುರುಳಿ ಇದೆ. ಸುರುಳಿಯ ತುದಿಗಳು ವಿಭಜಿತ ಉಂಗುರದ ಎರಡು ಅರ್ಧಗಳಾದ P ಮತ್ತು Q ಗೆ ಜೋಡಿಸಲ್ಪಟ್ಟಿವೆ. X ಮತ್ತು Y ಎಂಬ ಎರಡು ಸ್ಥಿರ ಕುಂಚಗಳು ಆ ಅರ್ಧಗಳನ್ನು ಸ್ಪರ್ಶಿಸಿ ಬ್ಯಾಟರಿಗೆ ಜೋಡಿಸಲ್ಪಟ್ಟಿವೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "x", "p", "coil", "q", "y"],
+          "text": {
+            "en": "Current goes in through one brush, into its half of the split ring, round the coil through A, B, C and D, and out through the other half ring and brush back to the battery. Depending on how the battery is connected, this order may be reversed.",
+            "kn": "ಪ್ರವಾಹವು ಒಂದು ಕುಂಚದ ಮೂಲಕ ಒಳಗೆ ಬಂದು, ಅದರ ಉಂಗುರದ ಅರ್ಧಕ್ಕೆ, ನಂತರ A, B, C ಮತ್ತು D ಮೂಲಕ ಸುರುಳಿಯಲ್ಲಿ ಸುತ್ತಿ, ಇನ್ನೊಂದು ಉಂಗುರದ ಅರ್ಧ ಮತ್ತು ಕುಂಚದ ಮೂಲಕ ಬ್ಯಾಟರಿಗೆ ಮರಳುತ್ತದೆ. ಬ್ಯಾಟರಿಯ ಜೋಡಣೆಯನ್ನು ಅವಲಂಬಿಸಿ ಈ ಕ್ರಮ ಉಲ್ಟಾ ಕೂಡ ಆಗಬಹುದು." } },
+        { "id": "force", "kind": "detail", "refs": ["coil", "n", "s"],
+          "text": {
+            "en": "The two long sides, AB and CD, carry current in opposite directions inside the magnetic field. So one side is pushed forward and the other is pushed backward. Together they turn the coil.",
+            "kn": "ಕಾಂತ ಕ್ಷೇತ್ರದೊಳಗೆ ಉದ್ದದ ಎರಡು ಬದಿಗಳಾದ AB ಮತ್ತು CD ಯಲ್ಲಿ ಪ್ರವಾಹ ವಿರುದ್ಧ ದಿಕ್ಕುಗಳಲ್ಲಿ ಹರಿಯುತ್ತದೆ. ಆದ್ದರಿಂದ ಒಂದು ಬದಿ ಮುಂದಕ್ಕೆ ಮತ್ತು ಇನ್ನೊಂದು ಹಿಂದಕ್ಕೆ ತಳ್ಳಲ್ಪಡುತ್ತದೆ. ಇವೆರಡೂ ಸೇರಿ ಸುರುಳಿಯನ್ನು ತಿರುಗಿಸುತ್ತವೆ." } },
+        { "id": "commutator", "kind": "detail", "refs": ["p", "q", "x", "y"],
+          "text": {
+            "en": "After half a turn, each half of the split ring touches the opposite brush. This reverses the current in the coil, so the push keeps turning the coil the same way. The split ring is called a commutator.",
+            "kn": "ಅರ್ಧ ಸುತ್ತಿನ ನಂತರ ವಿಭಜಿತ ಉಂಗುರದ ಪ್ರತಿ ಅರ್ಧವು ಎದುರಿನ ಕುಂಚವನ್ನು ಸ್ಪರ್ಶಿಸುತ್ತದೆ. ಇದರಿಂದ ಸುರುಳಿಯಲ್ಲಿನ ಪ್ರವಾಹ ಉಲ್ಟಾ ಆಗುತ್ತದೆ, ಆದ್ದರಿಂದ ತಳ್ಳುವಿಕೆ ಸುರುಳಿಯನ್ನು ಅದೇ ದಿಕ್ಕಿನಲ್ಲಿ ತಿರುಗಿಸುತ್ತಲೇ ಇರುತ್ತದೆ. ವಿಭಜಿತ ಉಂಗುರವನ್ನು ಪರಿವರ್ತಕ (ಕಮ್ಯುಟೇಟರ್) ಎನ್ನುತ್ತಾರೆ." } }
+      ],
+      "check": {
+        "q": { "en": "What is the job of the split ring?", "kn": "ವಿಭಜಿತ ಉಂಗುರದ ಕೆಲಸ ಏನು?" },
+        "a": { "en": "To reverse the current in the coil every half turn, so the coil keeps turning in the same direction.", "kn": "ಸುರುಳಿ ಅದೇ ದಿಕ್ಕಿನಲ್ಲಿ ತಿರುಗುತ್ತಲೇ ಇರುವಂತೆ ಪ್ರತಿ ಅರ್ಧ ಸುತ್ತಿಗೂ ಸುರುಳಿಯಲ್ಲಿನ ಪ್ರವಾಹವನ್ನು ಉಲ್ಟಾ ಮಾಡುವುದು." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "hard-04-multi-switch-lamps",
+      "level": "hard",
+      "title": { "en": "Three switches and two lamps", "kn": "ಮೂರು ಸ್ವಿಚ್‌ಗಳು ಮತ್ತು ಎರಡು ಬಲ್ಬ್‌ಗಳು" },
+      "figure_ref": "compilation item 19",
+      "figure_issues": ["The PDF calls this a brightness control circuit, but it only switches each bulb on or off. The lesson title and text say so."],
+      "parts": [
+        { "id": "battery", "name": { "en": "12 volt DC battery", "kn": "12 ವೋಲ್ಟ್ ಡಿ.ಸಿ. ಬ್ಯಾಟರಿ" } },
+        { "id": "s1", "name": { "en": "main switch S1", "kn": "ಮುಖ್ಯ ಸ್ವಿಚ್ S1" } },
+        { "id": "s2", "name": { "en": "switch S2", "kn": "ಸ್ವಿಚ್ S2" } },
+        { "id": "s3", "name": { "en": "switch S3", "kn": "ಸ್ವಿಚ್ S3" } },
+        { "id": "bulba", "name": { "en": "bulb A", "kn": "ಬಲ್ಬ್ A" } },
+        { "id": "bulbb", "name": { "en": "bulb B", "kn": "ಬಲ್ಬ್ B" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This circuit has three switches and two bulbs. It shows which switch settings make which bulb light.",
+            "kn": "ಈ ಪರಿಪಥದಲ್ಲಿ ಮೂರು ಸ್ವಿಚ್‌ಗಳು ಮತ್ತು ಎರಡು ಬಲ್ಬ್‌ಗಳಿವೆ. ಯಾವ ಸ್ವಿಚ್ ಸ್ಥಿತಿಯಲ್ಲಿ ಯಾವ ಬಲ್ಬ್ ಉರಿಯುತ್ತದೆ ಎಂಬುದನ್ನು ಇದು ತೋರಿಸುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["battery", "s1", "s2", "s3", "bulba", "bulbb"],
+          "text": {
+            "en": "There is a 12 volt DC battery, a main switch S1, and two branches side by side. The upper branch has bulb A in series with switch S2. The lower branch has bulb B in series with switch S3.",
+            "kn": "ಇದರಲ್ಲಿ 12 ವೋಲ್ಟ್ ಡಿ.ಸಿ. ಬ್ಯಾಟರಿ, ಮುಖ್ಯ ಸ್ವಿಚ್ S1, ಮತ್ತು ಅಕ್ಕಪಕ್ಕದ ಎರಡು ಶಾಖೆಗಳಿವೆ. ಮೇಲಿನ ಶಾಖೆಯಲ್ಲಿ ಬಲ್ಬ್ A ಸ್ವಿಚ್ S2 ನೊಂದಿಗೆ ಶ್ರೇಣಿಯಲ್ಲಿದೆ. ಕೆಳಗಿನ ಶಾಖೆಯಲ್ಲಿ ಬಲ್ಬ್ B ಸ್ವಿಚ್ S3 ನೊಂದಿಗೆ ಶ್ರೇಣಿಯಲ್ಲಿದೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "s1", "bulba", "s2", "bulbb", "s3"],
+          "text": {
+            "en": "Current leaves the battery and must pass through S1 first. Then it reaches a junction and can go through the upper branch, bulb A and S2, or the lower branch, bulb B and S3. The branches join again and return to the battery.",
+            "kn": "ಪ್ರವಾಹವು ಬ್ಯಾಟರಿಯಿಂದ ಹೊರಟು ಮೊದಲು S1 ಮೂಲಕ ಹಾದುಹೋಗಬೇಕು. ನಂತರ ಒಂದು ಸಂಧಿಬಿಂದುವನ್ನು ತಲುಪಿ ಮೇಲಿನ ಶಾಖೆ, ಅಂದರೆ ಬಲ್ಬ್ A ಮತ್ತು S2, ಅಥವಾ ಕೆಳಗಿನ ಶಾಖೆ, ಅಂದರೆ ಬಲ್ಬ್ B ಮತ್ತು S3, ಮೂಲಕ ಹೋಗಬಹುದು. ಶಾಖೆಗಳು ಮತ್ತೆ ಸೇರಿ ಬ್ಯಾಟರಿಗೆ ಮರಳುತ್ತವೆ." } },
+        { "id": "rules", "kind": "detail", "refs": ["s1", "s2", "s3", "bulba", "bulbb"],
+          "text": {
+            "en": "S1 is in series with everything, so if S1 is open, both bulbs are off. With S1 closed, bulb A is on only if S2 is closed, and bulb B is on only if S3 is closed. The two bulbs work independently.",
+            "kn": "S1 ಎಲ್ಲದರೊಂದಿಗೆ ಶ್ರೇಣಿಯಲ್ಲಿದೆ, ಆದ್ದರಿಂದ S1 ತೆರೆದಿದ್ದರೆ ಎರಡೂ ಬಲ್ಬ್‌ಗಳು ಆರಿರುತ್ತವೆ. S1 ಮುಚ್ಚಿದ್ದಾಗ, S2 ಮುಚ್ಚಿದ್ದರೆ ಮಾತ್ರ ಬಲ್ಬ್ A ಉರಿಯುತ್ತದೆ, ಮತ್ತು S3 ಮುಚ್ಚಿದ್ದರೆ ಮಾತ್ರ ಬಲ್ಬ್ B ಉರಿಯುತ್ತದೆ. ಎರಡು ಬಲ್ಬ್‌ಗಳು ಒಂದರಿಂದ ಒಂದು ಸ್ವತಂತ್ರವಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ." } },
+        { "id": "brightness", "kind": "detail", "refs": ["battery", "bulba", "bulbb"],
+          "text": {
+            "en": "Each bulb in its own branch gets the full 12 volts from the battery, so a bulb is just as bright whether the other one is on or off. The battery supplies more current when both are on.",
+            "kn": "ತನ್ನ ಶಾಖೆಯಲ್ಲಿರುವ ಪ್ರತಿ ಬಲ್ಬ್‌ಗೂ ಬ್ಯಾಟರಿಯ ಪೂರ್ಣ 12 ವೋಲ್ಟ್ ಸಿಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಇನ್ನೊಂದು ಬಲ್ಬ್ ಉರಿಯುತ್ತಿರಲಿ ಅಥವಾ ಆರಿರಲಿ, ಬಲ್ಬ್‌ನ ಪ್ರಕಾಶ ಒಂದೇ. ಎರಡೂ ಉರಿಯುವಾಗ ಬ್ಯಾಟರಿ ಹೆಚ್ಚು ಪ್ರವಾಹ ಕೊಡುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "S1 is closed, S2 is open and S3 is closed. Which bulb is on?", "kn": "S1 ಮುಚ್ಚಿದೆ, S2 ತೆರೆದಿದೆ ಮತ್ತು S3 ಮುಚ್ಚಿದೆ. ಯಾವ ಬಲ್ಬ್ ಉರಿಯುತ್ತದೆ?" },
+        "a": { "en": "Bulb B only.", "kn": "ಬಲ್ಬ್ B ಮಾತ್ರ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "hard-05-two-paths-pq",
+      "level": "hard",
+      "title": { "en": "Two paths between P and Q", "kn": "P ಮತ್ತು Q ನಡುವಿನ ಎರಡು ದಾರಿಗಳು" },
+      "figure_ref": "compilation item 20",
+      "figure_issues": ["The PDF title says 'delta bridge' and 'node potential analysis', but point R is not joined to the middle of the lower path, so there is no bridge. This lesson is titled and explained as two parallel paths."],
+      "values": { "voltage_V": 6, "top_path_ohm": 12, "bottom_path_ohm": 6, "equivalent_ohm": 4, "total_A": 1.5, "top_A": 0.5, "bottom_A": 1 },
+      "parts": [
+        { "id": "battery", "name": { "en": "6 volt battery", "kn": "6 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ" } },
+        { "id": "p", "name": { "en": "point P", "kn": "ಬಿಂದು P" } },
+        { "id": "q", "name": { "en": "point Q", "kn": "ಬಿಂದು Q" } },
+        { "id": "r", "name": { "en": "point R", "kn": "ಬಿಂದು R" } },
+        { "id": "pr", "name": { "en": "6 ohm resistor from P to R", "kn": "P ನಿಂದ R ಗೆ 6 ಓಮ್ ರೋಧಕ" } },
+        { "id": "rq", "name": { "en": "6 ohm resistor from R to Q", "kn": "R ನಿಂದ Q ಗೆ 6 ಓಮ್ ರೋಧಕ" } },
+        { "id": "pm", "name": { "en": "first 3 ohm resistor", "kn": "ಮೊದಲ 3 ಓಮ್ ರೋಧಕ" } },
+        { "id": "mq", "name": { "en": "second 3 ohm resistor", "kn": "ಎರಡನೇ 3 ಓಮ್ ರೋಧಕ" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "In this circuit a battery is connected across two points, P and Q, and there are two separate paths between them.",
+            "kn": "ಈ ಪರಿಪಥದಲ್ಲಿ ಬ್ಯಾಟರಿ P ಮತ್ತು Q ಎಂಬ ಎರಡು ಬಿಂದುಗಳಿಗೆ ಅಡ್ಡಲಾಗಿ ಜೋಡಿಸಲ್ಪಟ್ಟಿದೆ, ಮತ್ತು ಅವುಗಳ ನಡುವೆ ಎರಡು ಪ್ರತ್ಯೇಕ ದಾರಿಗಳಿವೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["battery", "p", "q", "r", "pr", "rq", "pm", "mq"],
+          "text": {
+            "en": "A 6 volt battery is across P and Q. One path has two 6 ohm resistors with point R between them at the top. The other path goes straight across through two 3 ohm resistors.",
+            "kn": "P ಮತ್ತು Q ಗೆ ಅಡ್ಡಲಾಗಿ 6 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ ಇದೆ. ಒಂದು ದಾರಿಯಲ್ಲಿ ಎರಡು 6 ಓಮ್ ರೋಧಕಗಳಿವೆ ಮತ್ತು ಅವುಗಳ ನಡುವೆ ಮೇಲೆ R ಬಿಂದು ಇದೆ. ಇನ್ನೊಂದು ದಾರಿ ನೇರವಾಗಿ ಎರಡು 3 ಓಮ್ ರೋಧಕಗಳ ಮೂಲಕ ಹೋಗುತ್ತದೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "p", "pr", "r", "rq", "q", "pm", "mq"],
+          "text": {
+            "en": "Current from the battery reaches P and splits. The top path goes from P up through a 6 ohm resistor to R, then down through the other 6 ohm resistor to Q. The lower path goes from P through a 3 ohm resistor and another 3 ohm resistor to Q. At Q the paths join and the current returns to the battery.",
+            "kn": "ಬ್ಯಾಟರಿಯಿಂದ ಪ್ರವಾಹ P ತಲುಪಿ ಒಡೆಯುತ್ತದೆ. ಮೇಲಿನ ದಾರಿಯಲ್ಲಿ P ಯಿಂದ ಮೇಲಕ್ಕೆ 6 ಓಮ್ ರೋಧಕದ ಮೂಲಕ R ಗೆ, ನಂತರ ಕೆಳಗೆ ಇನ್ನೊಂದು 6 ಓಮ್ ರೋಧಕದ ಮೂಲಕ Q ಗೆ ಹೋಗುತ್ತದೆ. ಕೆಳಗಿನ ದಾರಿಯಲ್ಲಿ P ಯಿಂದ ಒಂದು 3 ಓಮ್ ಮತ್ತು ಇನ್ನೊಂದು 3 ಓಮ್ ರೋಧಕದ ಮೂಲಕ Q ಗೆ ಹೋಗುತ್ತದೆ. Q ನಲ್ಲಿ ದಾರಿಗಳು ಸೇರಿ ಪ್ರವಾಹ ಬ್ಯಾಟರಿಗೆ ಮರಳುತ್ತದೆ." } },
+        { "id": "note", "kind": "detail", "refs": ["r"],
+          "text": {
+            "en": "Point R is not joined to the middle of the lower path, so there is no bridge here. These are just two paths in parallel.",
+            "kn": "R ಬಿಂದು ಕೆಳಗಿನ ದಾರಿಯ ಮಧ್ಯಕ್ಕೆ ಜೋಡಿಸಲ್ಪಟ್ಟಿಲ್ಲ, ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಸೇತುವೆ ಇಲ್ಲ. ಇವು ಕೇವಲ ಸಮಾನಾಂತರದಲ್ಲಿರುವ ಎರಡು ದಾರಿಗಳು." } },
+        { "id": "reduce", "kind": "detail", "refs": ["pr", "rq", "pm", "mq"],
+          "text": {
+            "en": "The top path is 6 plus 6, which is 12 ohms. The lower path is 3 plus 3, which is 6 ohms. In parallel, 12 and 6 make 4 ohms.",
+            "kn": "ಮೇಲಿನ ದಾರಿ 6 ಪ್ಲಸ್ 6, ಅಂದರೆ 12 ಓಮ್. ಕೆಳಗಿನ ದಾರಿ 3 ಪ್ಲಸ್ 3, ಅಂದರೆ 6 ಓಮ್. ಸಮಾನಾಂತರದಲ್ಲಿ 12 ಮತ್ತು 6 ಸೇರಿ 4 ಓಮ್ ಆಗುತ್ತದೆ." } },
+        { "id": "current", "kind": "detail", "refs": ["battery"],
+          "text": {
+            "en": "The total current is 6 divided by 4, which is 1.5 amperes. The lower path carries 1 ampere and the top path carries 0.5 ampere.",
+            "kn": "ಒಟ್ಟು ಪ್ರವಾಹ 6 ಭಾಗಿಸಿ 4, ಅಂದರೆ 1.5 ಆಂಪಿಯರ್. ಕೆಳಗಿನ ದಾರಿಯಲ್ಲಿ 1 ಆಂಪಿಯರ್ ಮತ್ತು ಮೇಲಿನ ದಾರಿಯಲ್ಲಿ 0.5 ಆಂಪಿಯರ್ ಹರಿಯುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "Which path carries more current, and why?", "kn": "ಯಾವ ದಾರಿಯಲ್ಲಿ ಹೆಚ್ಚು ಪ್ರವಾಹ ಹರಿಯುತ್ತದೆ, ಏಕೆ?" },
+        "a": { "en": "The lower path, because its resistance is smaller: 6 ohms against 12 ohms.", "kn": "ಕೆಳಗಿನ ದಾರಿಯಲ್ಲಿ, ಏಕೆಂದರೆ ಅದರ ರೋಧ 6 ಓಮ್, ಮೇಲಿನದರ 12 ಓಮ್‌ಗಿಂತ ಕಡಿಮೆ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    }
+  ]
+}

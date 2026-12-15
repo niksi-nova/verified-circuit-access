@@ -1,0 +1,96 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--space-sm);
+}
+
+.columns {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--space-md);
+}
+
+.leftCol {
+  flex: 1 1 55%;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.rightCol {
+  flex: 1 1 45%;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.tabs {
+  min-height: 140px;
+}
+
+.scrollPane {
+  padding: var(--space-sm) var(--space-md);
+}
+
+.scrollPane p {
+  margin: var(--space-sm) 0;
+}
+
+.nowSpeaking,
+.follow,
+.checkPane {
+  flex: 0 0 auto;
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-surface-low);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.nowSpeaking h2,
+.follow h2,
+.checkPane h2 {
+  margin: 0 0 var(--space-xs);
+  font-size: 1.05rem;
+}
+
+.announcement {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+
+.followButtons,
+.checkButtons {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.checkText {
+  margin: var(--space-xs) 0;
+}
+
+.voiceWarning {
+  color: var(--color-error);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .columns {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .leftCol,
+  .rightCol {
+    flex: 0 0 auto;
+  }
+}

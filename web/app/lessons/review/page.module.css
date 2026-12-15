@@ -1,0 +1,54 @@
+.list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.card {
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-surface-low);
+  padding: var(--space-md);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.cardHead h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.level {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+}
+
+.issues {
+  margin: var(--space-sm) 0 0;
+  padding-left: var(--space-lg);
+  color: var(--color-accent);
+}
+
+.none {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-ink-muted);
+}
+
+.reviewBadge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 2px solid currentColor;
+  border-radius: var(--radius);
+  color: var(--color-accent);
+}

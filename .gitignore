@@ -43,3 +43,7 @@ wandb/
 .kiro/
 demo/data/
 demo/uploads/
+
+# Lesson figures and generated audio — never committed (see web/scripts/generate_audio.py)
+web/public/figures/
+web/public/audio/

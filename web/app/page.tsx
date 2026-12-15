@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { ScreenShell } from "@/components/ScreenShell";
-import { LibraryIcon, SettingsIcon, UploadIcon, ChevronRightIcon } from "@/components/ui/icons";
+import { DocumentIcon, LibraryIcon, SettingsIcon, UploadIcon, ChevronRightIcon } from "@/components/ui/icons";
 import styles from "./page.module.css";
 
 const CARDS = [
@@ -20,6 +20,14 @@ const CARDS = [
     tag: "Library",
     title: "Browse the library",
     description: "Every circuit read so far, filterable by review status.",
+  },
+  {
+    href: "/lessons",
+    icon: DocumentIcon,
+    tone: "success" as const,
+    tag: "Lessons",
+    title: "Lessons",
+    description: "Prepared physics lessons with spoken layers, grouped by level.",
   },
   {
     href: "/settings",

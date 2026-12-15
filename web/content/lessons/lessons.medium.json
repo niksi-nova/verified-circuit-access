@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "lessons": [
+    {
+      "id": "medium-01-three-resistors-series",
+      "level": "medium",
+      "title": { "en": "Three resistors in series with voltmeters", "kn": "ವೋಲ್ಟ್‌ಮೀಟರ್‌ಗಳೊಂದಿಗೆ ಮೂರು ರೋಧಕಗಳ ಶ್ರೇಣಿ ಜೋಡಣೆ" },
+      "figure_ref": "compilation item 6",
+      "figure_issues": ["Battery polarity is not marked, so the text does not say which end current leaves."],
+      "parts": [
+        { "id": "battery", "name": { "en": "battery", "kn": "ಬ್ಯಾಟರಿ" } },
+        { "id": "key", "name": { "en": "key", "kn": "ಕೀ" } },
+        { "id": "ammeter", "name": { "en": "ammeter A", "kn": "ಆಮ್ಮೀಟರ್ A" } },
+        { "id": "r1", "name": { "en": "R1", "kn": "R1" } },
+        { "id": "r2", "name": { "en": "R2", "kn": "R2" } },
+        { "id": "r3", "name": { "en": "R3", "kn": "R3" } },
+        { "id": "v1", "name": { "en": "voltmeter V1", "kn": "ವೋಲ್ಟ್‌ಮೀಟರ್ V1" } },
+        { "id": "v2", "name": { "en": "voltmeter V2", "kn": "ವೋಲ್ಟ್‌ಮೀಟರ್ V2" } },
+        { "id": "v3", "name": { "en": "voltmeter V3", "kn": "ವೋಲ್ಟ್‌ಮೀಟರ್ V3" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This circuit shows how voltage is shared among resistors joined in series.",
+            "kn": "ಶ್ರೇಣಿಯಲ್ಲಿರುವ ರೋಧಕಗಳ ನಡುವೆ ವಿಭವಾಂತರ ಹೇಗೆ ಹಂಚಿಕೆಯಾಗುತ್ತದೆ ಎಂಬುದನ್ನು ಈ ಪರಿಪಥ ತೋರಿಸುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["r1", "r2", "r3", "v1", "v2", "v3", "ammeter", "battery", "key"],
+          "text": {
+            "en": "There are three resistors one after another: R1, R2 and R3. A voltmeter is connected across each one: V1, V2 and V3. There is also an ammeter A, a battery and a key.",
+            "kn": "ಇದರಲ್ಲಿ ಒಂದರ ನಂತರ ಒಂದರಂತೆ ಮೂರು ರೋಧಕಗಳಿವೆ: R1, R2 ಮತ್ತು R3. ಪ್ರತಿಯೊಂದಕ್ಕೂ ಅಡ್ಡಲಾಗಿ ಒಂದು ವೋಲ್ಟ್‌ಮೀಟರ್ ಇದೆ: V1, V2 ಮತ್ತು V3. ಜೊತೆಗೆ ಒಂದು ಆಮ್ಮೀಟರ್ A, ಒಂದು ಬ್ಯಾಟರಿ ಮತ್ತು ಒಂದು ಕೀ ಇವೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "key", "ammeter", "r3", "r2", "r1"],
+          "text": {
+            "en": "Follow the single loop: the battery, the key, the ammeter, then R3, R2 and R1, and back to the battery.",
+            "kn": "ಒಂದೇ ಸುತ್ತನ್ನು ಅನುಸರಿಸಿ: ಬ್ಯಾಟರಿ, ಕೀ, ಆಮ್ಮೀಟರ್, ನಂತರ R3, R2, R1, ಮತ್ತು ಮತ್ತೆ ಬ್ಯಾಟರಿಗೆ." } },
+        { "id": "voltmeters", "kind": "detail", "refs": ["v1", "v2", "v3"],
+          "text": {
+            "en": "Each voltmeter is connected across just one resistor, in parallel with it, and reads the voltage across that resistor only.",
+            "kn": "ಪ್ರತಿ ವೋಲ್ಟ್‌ಮೀಟರ್ ಒಂದೇ ರೋಧಕಕ್ಕೆ ಅಡ್ಡಲಾಗಿ, ಅಂದರೆ ಅದಕ್ಕೆ ಸಮಾನಾಂತರದಲ್ಲಿ ಜೋಡಿಸಲ್ಪಟ್ಟಿದೆ, ಮತ್ತು ಆ ರೋಧಕದ ಮೇಲಿನ ವಿಭವಾಂತರವನ್ನು ಮಾತ್ರ ಅಳೆಯುತ್ತದೆ." } },
+        { "id": "rule", "kind": "detail", "refs": ["ammeter", "v1", "v2", "v3"],
+          "text": {
+            "en": "The same current flows through all three resistors, and the ammeter shows it. The three voltmeter readings add up to the battery voltage: V equals V1 plus V2 plus V3. A bigger resistor gets a bigger share.",
+            "kn": "ಮೂರೂ ರೋಧಕಗಳ ಮೂಲಕ ಒಂದೇ ಪ್ರವಾಹ ಹರಿಯುತ್ತದೆ; ಆಮ್ಮೀಟರ್ ಅದನ್ನು ತೋರಿಸುತ್ತದೆ. ಮೂರು ವೋಲ್ಟ್‌ಮೀಟರ್ ಓದುಗಳ ಮೊತ್ತವು ಬ್ಯಾಟರಿಯ ವಿಭವಾಂತರಕ್ಕೆ ಸಮ: V ಎಂದರೆ V1 ಪ್ಲಸ್ V2 ಪ್ಲಸ್ V3. ದೊಡ್ಡ ರೋಧಕಕ್ಕೆ ದೊಡ್ಡ ಪಾಲು ಸಿಗುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "If V1 reads 2 volts, V2 reads 3 volts and V3 reads 1 volt, what is the battery voltage?", "kn": "V1 2 ವೋಲ್ಟ್, V2 3 ವೋಲ್ಟ್ ಮತ್ತು V3 1 ವೋಲ್ಟ್ ತೋರಿಸಿದರೆ ಬ್ಯಾಟರಿಯ ವಿಭವಾಂತರ ಎಷ್ಟು?" },
+        "a": { "en": "6 volts.", "kn": "6 ವೋಲ್ಟ್." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "medium-02-three-resistors-parallel",
+      "level": "medium",
+      "title": { "en": "Three resistors in parallel with ammeters", "kn": "ಆಮ್ಮೀಟರ್‌ಗಳೊಂದಿಗೆ ಮೂರು ರೋಧಕಗಳ ಸಮಾನಾಂತರ ಜೋಡಣೆ" },
+      "figure_ref": "compilation item 7",
+      "figure_issues": ["Labels R1, R2, R3 overlap the branch ends in the drawing (cosmetic)."],
+      "parts": [
+        { "id": "battery", "name": { "en": "battery", "kn": "ಬ್ಯಾಟರಿ" } },
+        { "id": "a", "name": { "en": "main ammeter A", "kn": "ಮುಖ್ಯ ಆಮ್ಮೀಟರ್ A" } },
+        { "id": "a1", "name": { "en": "ammeter A1", "kn": "ಆಮ್ಮೀಟರ್ A1" } },
+        { "id": "a2", "name": { "en": "ammeter A2", "kn": "ಆಮ್ಮೀಟರ್ A2" } },
+        { "id": "a3", "name": { "en": "ammeter A3", "kn": "ಆಮ್ಮೀಟರ್ A3" } },
+        { "id": "r1", "name": { "en": "R1", "kn": "R1" } },
+        { "id": "r2", "name": { "en": "R2", "kn": "R2" } },
+        { "id": "r3", "name": { "en": "R3", "kn": "R3" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This circuit shows how current divides among resistors joined in parallel.",
+            "kn": "ಸಮಾನಾಂತರದಲ್ಲಿರುವ ರೋಧಕಗಳ ನಡುವೆ ಪ್ರವಾಹ ಹೇಗೆ ಹಂಚಿಕೆಯಾಗುತ್ತದೆ ಎಂಬುದನ್ನು ಈ ಪರಿಪಥ ತೋರಿಸುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["battery", "a", "a1", "a2", "a3", "r1", "r2", "r3"],
+          "text": {
+            "en": "There is a battery, a main ammeter A, and three branches side by side. Each branch has a resistor and its own ammeter: A1 with R1, A2 with R2, and A3 with R3.",
+            "kn": "ಇದರಲ್ಲಿ ಒಂದು ಬ್ಯಾಟರಿ, ಒಂದು ಮುಖ್ಯ ಆಮ್ಮೀಟರ್ A ಮತ್ತು ಅಕ್ಕಪಕ್ಕದ ಮೂರು ಶಾಖೆಗಳಿವೆ. ಪ್ರತಿ ಶಾಖೆಯಲ್ಲೂ ಒಂದು ರೋಧಕ ಮತ್ತು ಅದರದೇ ಆಮ್ಮೀಟರ್ ಇದೆ: R1 ಜೊತೆ A1, R2 ಜೊತೆ A2, R3 ಜೊತೆ A3." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "a", "a1", "r1", "a2", "r2", "a3", "r3"],
+          "text": {
+            "en": "Current from the battery passes through the main ammeter A and reaches a junction. It splits into three branches. In each branch it passes through that branch's ammeter and resistor. The branches join at a second junction and the current returns to the battery.",
+            "kn": "ಬ್ಯಾಟರಿಯಿಂದ ಬರುವ ಪ್ರವಾಹ ಮುಖ್ಯ ಆಮ್ಮೀಟರ್ A ಮೂಲಕ ಹಾದು ಒಂದು ಸಂಧಿಬಿಂದುವನ್ನು ತಲುಪಿ ಮೂರು ಶಾಖೆಗಳಾಗಿ ಒಡೆಯುತ್ತದೆ. ಪ್ರತಿ ಶಾಖೆಯಲ್ಲಿ ಅದರ ಆಮ್ಮೀಟರ್ ಮತ್ತು ರೋಧಕದ ಮೂಲಕ ಹಾದು, ಎರಡನೇ ಸಂಧಿಬಿಂದುವಿನಲ್ಲಿ ಮತ್ತೆ ಸೇರಿ ಬ್ಯಾಟರಿಗೆ ಮರಳುತ್ತದೆ." } },
+        { "id": "rule", "kind": "detail", "refs": ["a", "a1", "a2", "a3"],
+          "text": {
+            "en": "Every resistor has the same voltage across it. The main ammeter reading equals the sum of the branch readings: A equals A1 plus A2 plus A3. The branch with the smallest resistance carries the most current.",
+            "kn": "ಪ್ರತಿ ರೋಧಕದ ಮೇಲೂ ಒಂದೇ ವಿಭವಾಂತರ ಇರುತ್ತದೆ. ಮುಖ್ಯ ಆಮ್ಮೀಟರ್ ಓದು ಶಾಖೆಗಳ ಓದುಗಳ ಮೊತ್ತಕ್ಕೆ ಸಮ: A ಎಂದರೆ A1 ಪ್ಲಸ್ A2 ಪ್ಲಸ್ A3. ಅತ್ಯಂತ ಕಡಿಮೆ ರೋಧ ಇರುವ ಶಾಖೆಯಲ್ಲಿ ಹೆಚ್ಚು ಪ್ರವಾಹ ಹರಿಯುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "If A1 reads 1 ampere, A2 reads 2 amperes and A3 reads 0.5 ampere, what does the main ammeter read?", "kn": "A1 1 ಆಂಪಿಯರ್, A2 2 ಆಂಪಿಯರ್ ಮತ್ತು A3 0.5 ಆಂಪಿಯರ್ ತೋರಿಸಿದರೆ ಮುಖ್ಯ ಆಮ್ಮೀಟರ್ ಎಷ್ಟು ತೋರಿಸುತ್ತದೆ?" },
+        "a": { "en": "3.5 amperes.", "kn": "3.5 ಆಂಪಿಯರ್." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "medium-03-series-parallel-a",
+      "level": "medium",
+      "title": { "en": "Series-parallel network, type A", "kn": "ಶ್ರೇಣಿ-ಸಮಾನಾಂತರ ಜಾಲ, ವಿಧ A" },
+      "figure_ref": "compilation item 8",
+      "figure_issues": ["Battery polarity is not marked."],
+      "values": { "voltage_V": 8, "series_ohm": 4, "parallel_each_ohm": 8, "parallel_equivalent_ohm": 4, "equivalent_ohm": 8, "total_A": 1, "each_parallel_A": 0.5 },
+      "parts": [
+        { "id": "battery", "name": { "en": "8 volt battery", "kn": "8 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ" } },
+        { "id": "r4", "name": { "en": "4 ohm resistor", "kn": "4 ಓಮ್ ರೋಧಕ" } },
+        { "id": "r8a", "name": { "en": "upper 8 ohm resistor", "kn": "ಮೇಲಿನ 8 ಓಮ್ ರೋಧಕ" } },
+        { "id": "r8b", "name": { "en": "lower 8 ohm resistor", "kn": "ಕೆಳಗಿನ 8 ಓಮ್ ರೋಧಕ" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This circuit has both a series part and a parallel part. It shows how to find the combined resistance of such a network.",
+            "kn": "ಶ್ರೇಣಿ ಮತ್ತು ಸಮಾನಾಂತರ ಎರಡೂ ಇರುವ ಪರಿಪಥದ ಸಮಾನ ರೋಧವನ್ನು ಹೇಗೆ ಕಂಡುಹಿಡಿಯುವುದು ಎಂಬುದನ್ನು ಇದು ತೋರಿಸುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["battery", "r4", "r8a", "r8b"],
+          "text": {
+            "en": "It has an 8 volt battery, one 4 ohm resistor, and two 8 ohm resistors side by side.",
+            "kn": "ಇದರಲ್ಲಿ 8 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ, 4 ಓಮ್‌ನ ಒಂದು ರೋಧಕ, ಮತ್ತು ಅಕ್ಕಪಕ್ಕದಲ್ಲಿರುವ ತಲಾ 8 ಓಮ್‌ನ ಎರಡು ರೋಧಕಗಳಿವೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "r4", "r8a", "r8b"],
+          "text": {
+            "en": "Current from the battery first passes through the 4 ohm resistor and reaches a junction. There it splits through the two 8 ohm resistors, joins again at the next junction, and returns to the battery.",
+            "kn": "ಬ್ಯಾಟರಿಯಿಂದ ಹೊರಟ ಪ್ರವಾಹವು ಮೊದಲು 4 ಓಮ್ ರೋಧಕದ ಮೂಲಕ ಹಾದು ಒಂದು ಸಂಧಿಬಿಂದುವನ್ನು ತಲುಪುತ್ತದೆ. ಅಲ್ಲಿ ಅದು ಎರಡು 8 ಓಮ್ ರೋಧಕಗಳ ಮೂಲಕ ಒಡೆದು, ಇನ್ನೊಂದು ಸಂಧಿಬಿಂದುವಿನಲ್ಲಿ ಸೇರಿ ಬ್ಯಾಟರಿಗೆ ಮರಳುತ್ತದೆ." } },
+        { "id": "reduce", "kind": "detail", "refs": ["r4", "r8a", "r8b"],
+          "text": {
+            "en": "First simplify the parallel part. Two 8 ohm resistors in parallel make 4 ohms. That is in series with the 4 ohm resistor, so the total resistance is 8 ohms.",
+            "kn": "ಮೊದಲು ಸಮಾನಾಂತರ ಭಾಗವನ್ನು ಸರಳಗೊಳಿಸಿ. ಎರಡು 8 ಓಮ್ ರೋಧಕಗಳು ಸಮಾನಾಂತರದಲ್ಲಿದ್ದರೆ 4 ಓಮ್ ಆಗುತ್ತದೆ. ಅದು 4 ಓಮ್ ರೋಧಕದೊಂದಿಗೆ ಶ್ರೇಣಿಯಲ್ಲಿದೆ, ಆದ್ದರಿಂದ ಒಟ್ಟು ಸಮಾನ ರೋಧ 8 ಓಮ್." } },
+        { "id": "current", "kind": "detail", "refs": ["battery", "r4", "r8a", "r8b"],
+          "text": {
+            "en": "The total current is 8 volts divided by 8 ohms, which is 1 ampere. The 4 ohm resistor has 4 volts across it, and the parallel part has the other 4 volts. Each 8 ohm resistor carries 0.5 ampere.",
+            "kn": "ಒಟ್ಟು ಪ್ರವಾಹ 8 ವೋಲ್ಟ್ ಭಾಗಿಸಿ 8 ಓಮ್, ಅಂದರೆ 1 ಆಂಪಿಯರ್. 4 ಓಮ್ ರೋಧಕದ ಮೇಲೆ 4 ವೋಲ್ಟ್ ಇರುತ್ತದೆ; ಉಳಿದ 4 ವೋಲ್ಟ್ ಸಮಾನಾಂತರ ಭಾಗದ ಮೇಲೆ. ಪ್ರತಿ 8 ಓಮ್ ರೋಧಕದಲ್ಲಿ 0.5 ಆಂಪಿಯರ್ ಹರಿಯುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "What is the combined resistance of two 8 ohm resistors in parallel?", "kn": "ಎರಡು 8 ಓಮ್ ರೋಧಕಗಳನ್ನು ಸಮಾನಾಂತರದಲ್ಲಿ ಜೋಡಿಸಿದರೆ ಅವುಗಳ ಸಮಾನ ರೋಧ ಎಷ್ಟು?" },
+        "a": { "en": "4 ohms.", "kn": "4 ಓಮ್." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "medium-04-series-parallel-b",
+      "level": "medium",
+      "title": { "en": "Series-parallel network, type B", "kn": "ಶ್ರೇಣಿ-ಸಮಾನಾಂತರ ಜಾಲ, ವಿಧ B" },
+      "figure_ref": "compilation item 9",
+      "figure_issues": ["Battery polarity is not marked."],
+      "values": { "voltage_V": 12, "upper_branch_ohm": 30, "lower_branch_ohm": 30, "equivalent_ohm": 15, "total_A": 0.8, "each_branch_A": 0.4 },
+      "parts": [
+        { "id": "battery", "name": { "en": "12 volt battery", "kn": "12 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ" } },
+        { "id": "r10", "name": { "en": "10 ohm resistor", "kn": "10 ಓಮ್ ರೋಧಕ" } },
+        { "id": "r20", "name": { "en": "20 ohm resistor", "kn": "20 ಓಮ್ ರೋಧಕ" } },
+        { "id": "r5", "name": { "en": "5 ohm resistor", "kn": "5 ಓಮ್ ರೋಧಕ" } },
+        { "id": "r25", "name": { "en": "25 ohm resistor", "kn": "25 ಓಮ್ ರೋಧಕ" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This circuit has two parallel branches, and each branch has two resistors in series.",
+            "kn": "ಪ್ರತಿ ಶಾಖೆಯಲ್ಲೂ ಎರಡು ರೋಧಕಗಳು ಶ್ರೇಣಿಯಲ್ಲಿರುವ ಎರಡು ಸಮಾನಾಂತರ ಶಾಖೆಗಳನ್ನು ಈ ಪರಿಪಥ ತೋರಿಸುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["battery", "r10", "r20", "r5", "r25"],
+          "text": {
+            "en": "It has a 12 volt battery and two branches. The upper branch has a 10 ohm and a 20 ohm resistor. The lower branch has a 5 ohm and a 25 ohm resistor.",
+            "kn": "ಇದರಲ್ಲಿ 12 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ ಮತ್ತು ಎರಡು ಶಾಖೆಗಳಿವೆ. ಮೇಲಿನ ಶಾಖೆಯಲ್ಲಿ 10 ಓಮ್ ಮತ್ತು 20 ಓಮ್ ರೋಧಕಗಳಿವೆ. ಕೆಳಗಿನ ಶಾಖೆಯಲ್ಲಿ 5 ಓಮ್ ಮತ್ತು 25 ಓಮ್ ರೋಧಕಗಳಿವೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "r10", "r20", "r5", "r25"],
+          "text": {
+            "en": "Current leaves the battery and splits at a junction. In the upper branch it passes the 10 ohm and then the 20 ohm resistor. In the lower branch it passes the 5 ohm and then the 25 ohm resistor. Both branches join at the other junction and return to the battery.",
+            "kn": "ಪ್ರವಾಹವು ಬ್ಯಾಟರಿಯಿಂದ ಹೊರಟು ಒಂದು ಸಂಧಿಬಿಂದುವಿನಲ್ಲಿ ಎರಡು ಶಾಖೆಗಳಾಗಿ ಒಡೆಯುತ್ತದೆ. ಮೇಲಿನ ಶಾಖೆಯಲ್ಲಿ 10 ಓಮ್ ನಂತರ 20 ಓಮ್ ಮೂಲಕ ಹಾದುಹೋಗುತ್ತದೆ. ಕೆಳಗಿನ ಶಾಖೆಯಲ್ಲಿ 5 ಓಮ್ ನಂತರ 25 ಓಮ್ ಮೂಲಕ ಹಾದುಹೋಗುತ್ತದೆ. ಎರಡೂ ಇನ್ನೊಂದು ಸಂಧಿಬಿಂದುವಿನಲ್ಲಿ ಸೇರಿ ಬ್ಯಾಟರಿಗೆ ಮರಳುತ್ತವೆ." } },
+        { "id": "reduce", "kind": "detail", "refs": ["r10", "r20", "r5", "r25"],
+          "text": {
+            "en": "Each branch's resistance is the sum of its resistors. Upper: 10 plus 20 is 30 ohms. Lower: 5 plus 25 is 30 ohms. Two 30 ohm branches in parallel make 15 ohms.",
+            "kn": "ಪ್ರತಿ ಶಾಖೆಯ ರೋಧ ಅದರ ರೋಧಕಗಳ ಮೊತ್ತ. ಮೇಲಿನದು 10 ಪ್ಲಸ್ 20, ಅಂದರೆ 30 ಓಮ್. ಕೆಳಗಿನದು 5 ಪ್ಲಸ್ 25, ಅಂದರೆ 30 ಓಮ್. ಎರಡು 30 ಓಮ್ ಶಾಖೆಗಳು ಸಮಾನಾಂತರದಲ್ಲಿ 15 ಓಮ್ ಆಗುತ್ತವೆ." } },
+        { "id": "current", "kind": "detail", "refs": ["battery"],
+          "text": {
+            "en": "The total current is 12 divided by 15, which is 0.8 ampere. Both branches have equal resistance, so each carries 0.4 ampere.",
+            "kn": "ಒಟ್ಟು ಪ್ರವಾಹ 12 ಭಾಗಿಸಿ 15, ಅಂದರೆ 0.8 ಆಂಪಿಯರ್. ಎರಡೂ ಶಾಖೆಗಳ ರೋಧ ಸಮ ಆದ್ದರಿಂದ ಪ್ರತಿಯೊಂದರಲ್ಲಿ 0.4 ಆಂಪಿಯರ್ ಹರಿಯುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "Why is the current equal in both branches?", "kn": "ಎರಡೂ ಶಾಖೆಗಳಲ್ಲಿ ಪ್ರವಾಹ ಏಕೆ ಸಮ?" },
+        "a": { "en": "Because both branches have 30 ohms and the same 12 volts across them.", "kn": "ಏಕೆಂದರೆ ಎರಡೂ ಶಾಖೆಗಳ ರೋಧ 30 ಓಮ್ ಮತ್ತು ಅವುಗಳ ಮೇಲೆ ಒಂದೇ 12 ವೋಲ್ಟ್ ಇದೆ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "medium-05-joule-heating",
+      "level": "medium",
+      "title": { "en": "Joule's law of heating", "kn": "ಜೂಲ್‌ನ ಉಷ್ಣ ನಿಯಮ" },
+      "figure_ref": "compilation item 10",
+      "figure_issues": ["In the PDF the title is on page 3 and the drawing is on page 4. The label 'Heating Coil (R)' overlaps the voltmeter."],
+      "parts": [
+        { "id": "battery", "name": { "en": "battery", "kn": "ಬ್ಯಾಟರಿ" } },
+        { "id": "rheostat", "name": { "en": "rheostat Rh", "kn": "ರೀಯೋಸ್ಟ್ಯಾಟ್ Rh" } },
+        { "id": "ammeter", "name": { "en": "ammeter", "kn": "ಆಮ್ಮೀಟರ್" } },
+        { "id": "coil", "name": { "en": "heating coil R", "kn": "ಶಾಖ ನೀಡುವ ಸುರುಳಿ R" } },
+        { "id": "voltmeter", "name": { "en": "voltmeter", "kn": "ವೋಲ್ಟ್‌ಮೀಟರ್" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This circuit is used to study the heating effect of current. A wire carrying current becomes hot.",
+            "kn": "ಪ್ರವಾಹ ಹರಿಯುವ ತಂತಿ ಬಿಸಿಯಾಗುತ್ತದೆ ಎಂಬ ವಿದ್ಯುತ್ ಪ್ರವಾಹದ ಉಷ್ಣ ಪರಿಣಾಮವನ್ನು ಅಧ್ಯಯನ ಮಾಡಲು ಈ ಪರಿಪಥ ಬಳಸಲಾಗುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["battery", "rheostat", "ammeter", "coil", "voltmeter"],
+          "text": {
+            "en": "It has a battery, a rheostat, a heating coil R, an ammeter in series with the coil, and a voltmeter across the coil.",
+            "kn": "ಇದರಲ್ಲಿ ಒಂದು ಬ್ಯಾಟರಿ, ಒಂದು ರೀಯೋಸ್ಟ್ಯಾಟ್, ಒಂದು ಶಾಖ ನೀಡುವ ಸುರುಳಿ R, ಅದರೊಂದಿಗೆ ಶ್ರೇಣಿಯಲ್ಲಿರುವ ಆಮ್ಮೀಟರ್ ಮತ್ತು ಸುರುಳಿಗೆ ಅಡ್ಡಲಾಗಿರುವ ವೋಲ್ಟ್‌ಮೀಟರ್ ಇವೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "rheostat", "ammeter", "coil", "voltmeter"],
+          "text": {
+            "en": "Follow the single loop: the battery, the rheostat, the ammeter, the heating coil, and back to the battery. The voltmeter is connected across the two ends of the coil.",
+            "kn": "ಒಂದೇ ಸುತ್ತನ್ನು ಅನುಸರಿಸಿ: ಬ್ಯಾಟರಿ, ರೀಯೋಸ್ಟ್ಯಾಟ್, ಆಮ್ಮೀಟರ್, ಶಾಖ ನೀಡುವ ಸುರುಳಿ, ಮತ್ತು ಮತ್ತೆ ಬ್ಯಾಟರಿ. ವೋಲ್ಟ್‌ಮೀಟರ್ ಸುರುಳಿಯ ಎರಡು ತುದಿಗಳಿಗೆ ಅಡ್ಡಲಾಗಿದೆ." } },
+        { "id": "joule", "kind": "detail", "refs": ["rheostat", "coil"],
+          "text": {
+            "en": "The rheostat changes the current. Joule's law says the heat produced equals the current squared, times the resistance, times the time. If you double the current, the same coil gives four times as much heat in the same time.",
+            "kn": "ರೀಯೋಸ್ಟ್ಯಾಟ್ ಪ್ರವಾಹವನ್ನು ಬದಲಿಸುತ್ತದೆ. ಜೂಲ್‌ನ ನಿಯಮದ ಪ್ರಕಾರ ಉತ್ಪತ್ತಿಯಾಗುವ ಶಾಖವು ಪ್ರವಾಹದ ವರ್ಗ ಗುಣಿಸಿ ರೋಧ ಗುಣಿಸಿ ಕಾಲಕ್ಕೆ ಸಮ. ಪ್ರವಾಹವನ್ನು ದ್ವಿಗುಣಗೊಳಿಸಿದರೆ ಅದೇ ಸುರುಳಿ ಅದೇ ಕಾಲದಲ್ಲಿ ನಾಲ್ಕು ಪಟ್ಟು ಶಾಖ ಕೊಡುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "If the current is doubled and the time and resistance stay the same, how many times more heat is produced?", "kn": "ಕಾಲ ಮತ್ತು ರೋಧ ಒಂದೇ ಇದ್ದು ಪ್ರವಾಹ ಎರಡರಷ್ಟಾದರೆ ಶಾಖ ಎಷ್ಟು ಪಟ್ಟು ಹೆಚ್ಚಾಗುತ್ತದೆ?" },
+        "a": { "en": "Four times.", "kn": "ನಾಲ್ಕು ಪಟ್ಟು." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "medium-06-domestic-circuit",
+      "level": "medium",
+      "title": { "en": "Domestic electric circuit", "kn": "ಮನೆಯ ವಿದ್ಯುತ್ ಪರಿಪಥ" },
+      "figure_ref": "compilation item 11",
+      "figure_issues": ["The 'Fuse' label overlaps 'Live (Red)'. The drawing is simplified compared with a real house wiring plan."],
+      "parts": [
+        { "id": "live", "name": { "en": "live wire, red", "kn": "ಕೆಂಪು ಲೈವ್ ತಂತಿ" } },
+        { "id": "neutral", "name": { "en": "neutral wire, black", "kn": "ಕಪ್ಪು ತಟಸ್ಥ ತಂತಿ" } },
+        { "id": "earth", "name": { "en": "earth wire, green", "kn": "ಹಸಿರು ಭೂ ತಂತಿ" } },
+        { "id": "fuse", "name": { "en": "fuse", "kn": "ಫ್ಯೂಸ್" } },
+        { "id": "meter", "name": { "en": "kilowatt-hour meter", "kn": "ಕಿಲೋವ್ಯಾಟ್-ಗಂಟೆ ಮೀಟರ್" } },
+        { "id": "mainswitch", "name": { "en": "main switch", "kn": "ಮುಖ್ಯ ಸ್ವಿಚ್" } },
+        { "id": "socket", "name": { "en": "socket", "kn": "ಸಾಕೆಟ್" } },
+        { "id": "load", "name": { "en": "load (appliance)", "kn": "ಲೋಡ್ (ಉಪಕರಣ)" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This diagram shows how electricity reaches the sockets and appliances in a house.",
+            "kn": "ಮನೆಯೊಳಗಿನ ಸಾಕೆಟ್‌ಗಳಿಗೆ ಮತ್ತು ಉಪಕರಣಗಳಿಗೆ ವಿದ್ಯುತ್ ಹೇಗೆ ತಲುಪುತ್ತದೆ ಎಂಬುದನ್ನು ಈ ಚಿತ್ರ ತೋರಿಸುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["live", "neutral", "earth", "fuse", "meter", "mainswitch", "socket", "load"],
+          "text": {
+            "en": "There are three wires: a red live wire, a black neutral wire, and a green dashed earth wire. Along the live wire are a fuse, a kilowatt-hour meter and a main switch. After them come a socket and a load, which is an appliance.",
+            "kn": "ಮೂರು ತಂತಿಗಳಿವೆ: ಕೆಂಪು ಬಣ್ಣದ ಲೈವ್ ತಂತಿ, ಕಪ್ಪು ಬಣ್ಣದ ತಟಸ್ಥ ತಂತಿ ಮತ್ತು ಹಸಿರು ಚುಕ್ಕಿ ಗೆರೆಯ ಭೂ ತಂತಿ. ಲೈವ್ ತಂತಿಯ ಮೇಲೆ ಕ್ರಮವಾಗಿ ಫ್ಯೂಸ್, ಕಿಲೋವ್ಯಾಟ್-ಗಂಟೆ ಮೀಟರ್ ಮತ್ತು ಮುಖ್ಯ ಸ್ವಿಚ್ ಇವೆ. ನಂತರ ಒಂದು ಸಾಕೆಟ್ ಮತ್ತು ಒಂದು ಲೋಡ್ ಅಂದರೆ ಉಪಕರಣ ಇವೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["live", "fuse", "meter", "mainswitch", "socket", "load", "neutral"],
+          "text": {
+            "en": "Electricity comes in on the live and neutral wires. The live wire passes the fuse, the meter that records the energy used, and the main switch. Then live and neutral supply the socket and the load.",
+            "kn": "ವಿದ್ಯುತ್ ಲೈವ್ ಮತ್ತು ತಟಸ್ಥ ತಂತಿಗಳ ಮೂಲಕ ಬರುತ್ತದೆ. ಲೈವ್ ತಂತಿಯು ಫ್ಯೂಸ್, ಬಳಸಿದ ವಿದ್ಯುತ್ ಶಕ್ತಿಯನ್ನು ದಾಖಲಿಸುವ ಮೀಟರ್ ಮತ್ತು ಮುಖ್ಯ ಸ್ವಿಚ್ ಮೂಲಕ ಹಾದುಹೋಗುತ್ತದೆ. ನಂತರ ಲೈವ್ ಮತ್ತು ತಟಸ್ಥ ತಂತಿಗಳು ಸಾಕೆಟ್ ಮತ್ತು ಲೋಡ್‌ಗೆ ವಿದ್ಯುತ್ ಕೊಡುತ್ತವೆ." } },
+        { "id": "parallel", "kind": "detail", "refs": ["socket", "load", "live", "neutral"],
+          "text": {
+            "en": "Each appliance is connected between the live and neutral wires, so the appliances are in parallel and each gets the full supply voltage.",
+            "kn": "ಪ್ರತಿ ಉಪಕರಣವು ಲೈವ್ ಮತ್ತು ತಟಸ್ಥ ತಂತಿಗಳ ನಡುವೆ ಜೋಡಿಸಲ್ಪಟ್ಟಿದೆ, ಆದ್ದರಿಂದ ಉಪಕರಣಗಳು ಸಮಾನಾಂತರದಲ್ಲಿವೆ ಮತ್ತು ಪ್ರತಿಯೊಂದಕ್ಕೂ ಪೂರ್ಣ ವಿದ್ಯುತ್ ಪೂರೈಕೆ ಸಿಗುತ್ತದೆ." } },
+        { "id": "earth", "kind": "detail", "refs": ["earth", "socket", "load"],
+          "text": {
+            "en": "The earth wire does not carry current in normal use. It connects the metal body of an appliance to the ground. If a fault makes the body live, the current goes safely to earth instead of through a person.",
+            "kn": "ಸಾಮಾನ್ಯವಾಗಿ ಭೂ ತಂತಿಯಲ್ಲಿ ಪ್ರವಾಹ ಹರಿಯುವುದಿಲ್ಲ. ಅದು ಉಪಕರಣದ ಲೋಹದ ಕವಚವನ್ನು ನೆಲಕ್ಕೆ ಜೋಡಿಸುತ್ತದೆ. ದೋಷದಿಂದ ಕವಚಕ್ಕೆ ವಿದ್ಯುತ್ ಬಂದರೆ ಪ್ರವಾಹವು ವ್ಯಕ್ತಿಯ ಮೂಲಕ ಹರಿಯದೆ ಸುರಕ್ಷಿತವಾಗಿ ನೆಲಕ್ಕೆ ಹೋಗುತ್ತದೆ." } },
+        { "id": "fuse", "kind": "detail", "refs": ["fuse", "mainswitch"],
+          "text": {
+            "en": "The fuse is on the live wire. If too much current flows, it melts and cuts the supply. The main switch can cut the supply to the whole house.",
+            "kn": "ಫ್ಯೂಸ್ ಲೈವ್ ತಂತಿಯ ಮೇಲಿದೆ. ಹೆಚ್ಚು ಪ್ರವಾಹ ಹರಿದರೆ ಅದು ಕರಗಿ ಪೂರೈಕೆಯನ್ನು ಕಡಿತಗೊಳಿಸುತ್ತದೆ. ಮುಖ್ಯ ಸ್ವಿಚ್ ಇಡೀ ಮನೆಯ ವಿದ್ಯುತ್ ನಿಲ್ಲಿಸಬಲ್ಲದು." } }
+      ],
+      "check": {
+        "q": { "en": "On which wire is the fuse placed?", "kn": "ಫ್ಯೂಸ್ ಯಾವ ತಂತಿಯ ಮೇಲೆ ಇರುತ್ತದೆ?" },
+        "a": { "en": "On the live wire.", "kn": "ಲೈವ್ ತಂತಿಯ ಮೇಲೆ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "medium-07-oersted-experiment",
+      "level": "medium",
+      "title": { "en": "Oersted's experiment", "kn": "ಓರ್ಸ್ಟೆಡ್‌ನ ಪ್ರಯೋಗ" },
+      "figure_ref": "compilation item 12",
+      "figure_issues": [],
+      "parts": [
+        { "id": "battery", "name": { "en": "battery", "kn": "ಬ್ಯಾಟರಿ" } },
+        { "id": "key", "name": { "en": "key K", "kn": "ಕೀ K" } },
+        { "id": "wire", "name": { "en": "copper wire between X and Y", "kn": "X ಮತ್ತು Y ನಡುವಿನ ತಾಮ್ರದ ತಂತಿ" } },
+        { "id": "needle", "name": { "en": "compass needle", "kn": "ದಿಕ್ಸೂಚಿ ಸೂಜಿ" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This circuit shows that an electric current produces a magnetic effect. A compass needle placed near the wire moves when current flows.",
+            "kn": "ವಿದ್ಯುತ್ ಪ್ರವಾಹವು ಕಾಂತೀಯ ಪರಿಣಾಮವನ್ನು ಉಂಟುಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ಈ ಪರಿಪಥ ತೋರಿಸುತ್ತದೆ. ತಂತಿಯ ಬಳಿ ಇಟ್ಟ ದಿಕ್ಸೂಚಿ ಸೂಜಿ, ಪ್ರವಾಹ ಹರಿದಾಗ ಚಲಿಸುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["battery", "key", "wire", "needle"],
+          "text": {
+            "en": "It has a battery, a key K, a copper wire between the points X and Y, and a small compass needle with its north and south ends, placed just below the wire.",
+            "kn": "ಇದರಲ್ಲಿ ಒಂದು ಬ್ಯಾಟರಿ, ಒಂದು ಕೀ K, X ಮತ್ತು Y ಬಿಂದುಗಳ ನಡುವಿನ ತಾಮ್ರದ ತಂತಿ, ಮತ್ತು ತಂತಿಯ ಕೆಳಗೆ ಇಟ್ಟಿರುವ, ಉತ್ತರ ಮತ್ತು ದಕ್ಷಿಣ ತುದಿಗಳಿರುವ ಒಂದು ಸಣ್ಣ ದಿಕ್ಸೂಚಿ ಸೂಜಿ ಇವೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "key", "wire"],
+          "text": {
+            "en": "Follow the single loop: the battery, the key, up to Y, along the copper wire from Y to X, and back to the battery.",
+            "kn": "ಒಂದೇ ಸುತ್ತನ್ನು ಅನುಸರಿಸಿ: ಬ್ಯಾಟರಿ, ಕೀ, ಮೇಲೆ Y ವರೆಗೆ, ತಾಮ್ರದ ತಂತಿಯ ಮೂಲಕ Y ನಿಂದ X ವರೆಗೆ, ಮತ್ತು ಮತ್ತೆ ಬ್ಯಾಟರಿಗೆ." } },
+        { "id": "effect", "kind": "detail", "refs": ["key", "needle"],
+          "text": {
+            "en": "When the key is closed and current flows, the compass needle turns away from its usual north-south direction. When the key is opened, the needle returns to its usual position.",
+            "kn": "ಕೀ ಮುಚ್ಚಿ ಪ್ರವಾಹ ಹರಿದಾಗ ದಿಕ್ಸೂಚಿ ಸೂಜಿ ತನ್ನ ಸಾಮಾನ್ಯ ಉತ್ತರ-ದಕ್ಷಿಣ ದಿಕ್ಕಿನಿಂದ ತಿರುಗುತ್ತದೆ. ಕೀ ತೆರೆದಾಗ ಸೂಜಿ ತನ್ನ ಮೊದಲಿನ ಸ್ಥಾನಕ್ಕೆ ಮರಳುತ್ತದೆ." } },
+        { "id": "reverse", "kind": "detail", "refs": ["wire", "needle"],
+          "text": {
+            "en": "If the current is reversed, the needle turns the other way. This shows that a wire carrying current has a magnetic field around it, and the field changes direction when the current does.",
+            "kn": "ಪ್ರವಾಹದ ದಿಕ್ಕನ್ನು ಉಲ್ಟಾ ಮಾಡಿದರೆ ಸೂಜಿ ವಿರುದ್ಧ ದಿಕ್ಕಿಗೆ ತಿರುಗುತ್ತದೆ. ಪ್ರವಾಹ ಹರಿಯುವ ತಂತಿಯ ಸುತ್ತ ಕಾಂತ ಕ್ಷೇತ್ರ ಇರುತ್ತದೆ ಮತ್ತು ಪ್ರವಾಹದ ದಿಕ್ಕು ಬದಲಾದರೆ ಆ ಕ್ಷೇತ್ರದ ದಿಕ್ಕೂ ಬದಲಾಗುತ್ತದೆ ಎಂದು ಇದು ತೋರಿಸುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "What happens to the needle when the key is opened?", "kn": "ಕೀ ತೆರೆದರೆ ಸೂಜಿಗೆ ಏನಾಗುತ್ತದೆ?" },
+        "a": { "en": "It goes back to its original north-south position, because there is no current and no magnetic field from the wire.", "kn": "ಅದು ತನ್ನ ಮೂಲ ಉತ್ತರ-ದಕ್ಷಿಣ ಸ್ಥಾನಕ್ಕೆ ಮರಳುತ್ತದೆ, ಏಕೆಂದರೆ ಪ್ರವಾಹವೂ ಇಲ್ಲ, ತಂತಿಯ ಕಾಂತ ಕ್ಷೇತ್ರವೂ ಇಲ್ಲ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "medium-08-electromagnetic-induction",
+      "level": "medium",
+      "title": { "en": "Electromagnetic induction with two coils", "kn": "ಎರಡು ಸುರುಳಿಗಳೊಂದಿಗೆ ವಿದ್ಯುತ್ಕಾಂತೀಯ ಪ್ರೇರಣೆ" },
+      "figure_ref": "compilation item 13",
+      "figure_issues": ["The key symbol is cut off at the right edge of the primary circuit in the drawing."],
+      "parts": [
+        { "id": "coil1", "name": { "en": "coil 1, the primary", "kn": "ಸುರುಳಿ 1, ಪ್ರಾಥಮಿಕ ಸುರುಳಿ" } },
+        { "id": "battery", "name": { "en": "battery", "kn": "ಬ್ಯಾಟರಿ" } },
+        { "id": "key", "name": { "en": "key", "kn": "ಕೀ" } },
+        { "id": "coil2", "name": { "en": "coil 2", "kn": "ಸುರುಳಿ 2" } },
+        { "id": "galvanometer", "name": { "en": "galvanometer G", "kn": "ಗ್ಯಾಲ್ವನೋಮೀಟರ್ G" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This set-up shows electromagnetic induction. A changing current in one coil makes a current in a nearby second coil.",
+            "kn": "ಇದು ವಿದ್ಯುತ್ಕಾಂತೀಯ ಪ್ರೇರಣೆಯನ್ನು ತೋರಿಸುತ್ತದೆ. ಒಂದು ಸುರುಳಿಯಲ್ಲಿ ಬದಲಾಗುವ ಪ್ರವಾಹವು ಹತ್ತಿರದ ಎರಡನೇ ಸುರುಳಿಯಲ್ಲಿ ಪ್ರವಾಹವನ್ನು ಉಂಟುಮಾಡುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["coil1", "battery", "key", "coil2", "galvanometer"],
+          "text": {
+            "en": "Two coils sit on a common rod. Coil 1, the primary, has more turns and is connected to a battery and a key. Coil 2 is connected to a galvanometer, which detects small currents. The second circuit has no battery.",
+            "kn": "ಒಂದೇ ದಂಡದ ಮೇಲೆ ಎರಡು ಸುರುಳಿಗಳಿವೆ. ಸುರುಳಿ 1, ಅಂದರೆ ಪ್ರಾಥಮಿಕ ಸುರುಳಿ, ಹೆಚ್ಚು ಸುತ್ತುಗಳನ್ನು ಹೊಂದಿದ್ದು ಬ್ಯಾಟರಿ ಮತ್ತು ಕೀ ಜೊತೆ ಜೋಡಿಸಲ್ಪಟ್ಟಿದೆ. ಸುರುಳಿ 2 ಗ್ಯಾಲ್ವನೋಮೀಟರ್ ಜೊತೆ ಜೋಡಿಸಲ್ಪಟ್ಟಿದೆ; ಅದು ಸಣ್ಣ ಪ್ರವಾಹಗಳನ್ನು ಪತ್ತೆಹಚ್ಚುತ್ತದೆ. ಎರಡನೇ ಪರಿಪಥದಲ್ಲಿ ಬ್ಯಾಟರಿ ಇಲ್ಲ." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "key", "coil1", "coil2", "galvanometer"],
+          "text": {
+            "en": "In the first circuit, current goes from the battery through the key and round coil 1. The second circuit is separate: coil 2 is joined only to the galvanometer.",
+            "kn": "ಮೊದಲ ಪರಿಪಥದಲ್ಲಿ ಪ್ರವಾಹ ಬ್ಯಾಟರಿಯಿಂದ ಕೀ ಮೂಲಕ ಹಾದು ಸುರುಳಿ 1 ರಲ್ಲಿ ಸುತ್ತುತ್ತದೆ. ಎರಡನೇ ಪರಿಪಥ ಬೇರೆ: ಸುರುಳಿ 2 ಕೇವಲ ಗ್ಯಾಲ್ವನೋಮೀಟರ್‌ಗೆ ಜೋಡಿಸಲ್ಪಟ್ಟಿದೆ." } },
+        { "id": "effect", "kind": "detail", "refs": ["key", "galvanometer"],
+          "text": {
+            "en": "When the key is closed, the galvanometer needle jerks for a moment and then returns to zero. When the key is opened, it jerks the other way for a moment. While a steady current flows, the needle stays at zero.",
+            "kn": "ಕೀ ಮುಚ್ಚಿದಾಗ ಗ್ಯಾಲ್ವನೋಮೀಟರ್ ಸೂಜಿ ಒಂದು ಕ್ಷಣ ಅಲುಗಾಡಿ ಮತ್ತೆ ಸೊನ್ನೆಗೆ ಬರುತ್ತದೆ. ಕೀ ತೆರೆದಾಗ ಒಂದು ಕ್ಷಣ ವಿರುದ್ಧ ದಿಕ್ಕಿಗೆ ಅಲುಗಾಡುತ್ತದೆ. ಸ್ಥಿರ ಪ್ರವಾಹ ಹರಿಯುತ್ತಿರುವಾಗ ಸೂಜಿ ಸೊನ್ನೆಯಲ್ಲೇ ಇರುತ್ತದೆ." } },
+        { "id": "why", "kind": "detail", "refs": ["coil1", "coil2"],
+          "text": {
+            "en": "Only a changing current in coil 1 changes the magnetic field through coil 2, and that induces a current there. A steady current does not.",
+            "kn": "ಸುರುಳಿ 1 ರಲ್ಲಿ ಬದಲಾಗುವ ಪ್ರವಾಹ ಮಾತ್ರ ಸುರುಳಿ 2 ರ ಮೂಲಕ ಹಾದುಹೋಗುವ ಕಾಂತ ಕ್ಷೇತ್ರವನ್ನು ಬದಲಿಸುತ್ತದೆ ಮತ್ತು ಅಲ್ಲಿ ಪ್ರವಾಹವನ್ನು ಪ್ರೇರೇಪಿಸುತ್ತದೆ. ಸ್ಥಿರ ಪ್ರವಾಹ ಹಾಗೆ ಮಾಡುವುದಿಲ್ಲ." } }
+      ],
+      "check": {
+        "q": { "en": "What does the galvanometer show while the key stays closed and the current is steady?", "kn": "ಕೀ ಮುಚ್ಚಿರುವಾಗ ಮತ್ತು ಪ್ರವಾಹ ಸ್ಥಿರವಾಗಿರುವಾಗ ಗ್ಯಾಲ್ವನೋಮೀಟರ್ ಏನು ತೋರಿಸುತ್ತದೆ?" },
+        "a": { "en": "Zero, because the magnetic field is not changing.", "kn": "ಸೊನ್ನೆ, ಏಕೆಂದರೆ ಕಾಂತ ಕ್ಷೇತ್ರ ಬದಲಾಗುತ್ತಿಲ್ಲ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "medium-09-factors-affecting-resistance",
+      "level": "medium",
+      "title": { "en": "What affects the resistance of a wire", "kn": "ತಂತಿಯ ರೋಧದ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವ ಅಂಶಗಳು" },
+      "figure_ref": "compilation item 14",
+      "figure_issues": ["The drawing does not show clearly how each of the four wires is connected into the gap one at a time. The text describes the activity (one wire at a time) rather than the exact drawn wiring."],
+      "parts": [
+        { "id": "battery", "name": { "en": "battery", "kn": "ಬ್ಯಾಟರಿ" } },
+        { "id": "key", "name": { "en": "key", "kn": "ಕೀ" } },
+        { "id": "ammeter", "name": { "en": "ammeter", "kn": "ಆಮ್ಮೀಟರ್" } },
+        { "id": "w1", "name": { "en": "wire 1, nichrome, length l", "kn": "ತಂತಿ 1, ಉದ್ದ l ನ ನಿಕ್ರೋಮ್" } },
+        { "id": "w2", "name": { "en": "wire 2, nichrome, length 2l", "kn": "ತಂತಿ 2, ಉದ್ದ 2l ನ ನಿಕ್ರೋಮ್" } },
+        { "id": "w3", "name": { "en": "wire 3, thick nichrome, area 2A", "kn": "ತಂತಿ 3, ಅಡ್ಡಕೊಯ್ತ 2A ನ ದಪ್ಪ ನಿಕ್ರೋಮ್" } },
+        { "id": "w4", "name": { "en": "wire 4, copper, length l", "kn": "ತಂತಿ 4, ಉದ್ದ l ನ ತಾಮ್ರ" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This activity shows what the resistance of a wire depends on: its length, its thickness, and its material.",
+            "kn": "ತಂತಿಯ ರೋಧವು ಯಾವುದರ ಮೇಲೆ ಅವಲಂಬಿತವಾಗಿದೆ ಎಂಬುದನ್ನು ಈ ಚಟುವಟಿಕೆ ತೋರಿಸುತ್ತದೆ: ಅದರ ಉದ್ದ, ದಪ್ಪ ಮತ್ತು ವಸ್ತು." } },
+        { "id": "parts", "kind": "parts", "refs": ["battery", "key", "ammeter", "w1", "w2", "w3", "w4"],
+          "text": {
+            "en": "There is a battery, a key, an ammeter, and a gap with two terminals. Four wires are shown: wire 1 is nichrome of length l; wire 2 is nichrome of length 2l; wire 3 is thick nichrome of area 2A; wire 4 is copper of length l.",
+            "kn": "ಇದರಲ್ಲಿ ಒಂದು ಬ್ಯಾಟರಿ, ಒಂದು ಕೀ, ಒಂದು ಆಮ್ಮೀಟರ್ ಮತ್ತು ಎರಡು ತುದಿಗಳಿರುವ ಒಂದು ಖಾಲಿ ಅಂತರ ಇವೆ. ನಾಲ್ಕು ತಂತಿಗಳನ್ನು ತೋರಿಸಲಾಗಿದೆ: ತಂತಿ 1, ಉದ್ದ l ನ ನಿಕ್ರೋಮ್; ತಂತಿ 2, ಉದ್ದ 2l ನ ನಿಕ್ರೋಮ್; ತಂತಿ 3, ಅಡ್ಡಕೊಯ್ತ 2A ನ ದಪ್ಪ ನಿಕ್ರೋಮ್; ತಂತಿ 4, ಉದ್ದ l ನ ತಾಮ್ರ." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "key", "ammeter"],
+          "text": {
+            "en": "The loop is the battery, the key, the ammeter, and the gap where one wire is placed. Put one wire at a time in the gap and note the ammeter reading.",
+            "kn": "ಸುತ್ತು ಹೀಗಿದೆ: ಬ್ಯಾಟರಿ, ಕೀ, ಆಮ್ಮೀಟರ್, ಮತ್ತು ಒಂದು ತಂತಿಯನ್ನು ಇಡುವ ಅಂತರ. ಒಂದು ಬಾರಿಗೆ ಒಂದೊಂದು ತಂತಿಯನ್ನು ಆ ಅಂತರದಲ್ಲಿ ಇಟ್ಟು ಆಮ್ಮೀಟರ್ ಓದನ್ನು ಬರೆದುಕೊಳ್ಳಿ." } },
+        { "id": "compare", "kind": "detail", "refs": ["w1", "w2", "w3", "w4"],
+          "text": {
+            "en": "Wire 2 is twice as long as wire 1, so it has more resistance and the ammeter reading is smaller. Wire 3 is thicker, so it has less resistance and the reading is bigger. Wire 4 is copper, which carries current much better than nichrome, so it gives the biggest reading.",
+            "kn": "ತಂತಿ 2 ತಂತಿ 1 ಕ್ಕಿಂತ ಎರಡು ಪಟ್ಟು ಉದ್ದವಾಗಿದೆ, ಆದ್ದರಿಂದ ಅದರ ರೋಧ ಹೆಚ್ಚು ಮತ್ತು ಆಮ್ಮೀಟರ್ ಓದು ಕಡಿಮೆ. ತಂತಿ 3 ದಪ್ಪವಾಗಿದೆ, ಆದ್ದರಿಂದ ರೋಧ ಕಡಿಮೆ ಮತ್ತು ಓದು ಹೆಚ್ಚು. ತಂತಿ 4 ತಾಮ್ರದ್ದು; ತಾಮ್ರವು ನಿಕ್ರೋಮ್‌ಗಿಂತ ಚೆನ್ನಾಗಿ ವಿದ್ಯುತ್ ಹರಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದು ಅತಿ ಹೆಚ್ಚು ಓದು ಕೊಡುತ್ತದೆ." } },
+        { "id": "rule", "kind": "detail", "refs": [],
+          "text": {
+            "en": "So resistance grows with length, falls with thickness, and depends on the material.",
+            "kn": "ಹೀಗೆ ರೋಧವು ಉದ್ದದೊಂದಿಗೆ ಹೆಚ್ಚುತ್ತದೆ, ದಪ್ಪದೊಂದಿಗೆ ಕಡಿಮೆಯಾಗುತ್ತದೆ ಮತ್ತು ವಸ್ತುವನ್ನು ಅವಲಂಬಿಸುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "Which wire gives the smallest ammeter reading, and why?", "kn": "ಯಾವ ತಂತಿ ಅತಿ ಕಡಿಮೆ ಆಮ್ಮೀಟರ್ ಓದು ಕೊಡುತ್ತದೆ, ಏಕೆ?" },
+        "a": { "en": "Wire 2, the longest nichrome wire, because it has the most resistance.", "kn": "ತಂತಿ 2, ಅತಿ ಉದ್ದದ ನಿಕ್ರೋಮ್ ತಂತಿ, ಏಕೆಂದರೆ ಅದಕ್ಕೆ ಅತಿ ಹೆಚ್ಚು ರೋಧ ಇದೆ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "medium-10-solenoid",
+      "level": "medium",
+      "title": { "en": "A current-carrying solenoid", "kn": "ಪ್ರವಾಹ ಹರಿಯುವ ಸೊಲೆನಾಯ್ಡ್" },
+      "figure_ref": "compilation item 15",
+      "figure_issues": [],
+      "parts": [
+        { "id": "solenoid", "name": { "en": "solenoid", "kn": "ಸೊಲೆನಾಯ್ಡ್" } },
+        { "id": "battery", "name": { "en": "battery", "kn": "ಬ್ಯಾಟರಿ" } },
+        { "id": "key", "name": { "en": "key K", "kn": "ಕೀ K" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This circuit shows that a coil of wire carrying current behaves like a bar magnet. The coil is called a solenoid.",
+            "kn": "ಪ್ರವಾಹ ಹರಿಯುವ ತಂತಿಯ ಸುರುಳಿಯು ದಂಡ ಆಯಸ್ಕಾಂತದಂತೆ ವರ್ತಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ಈ ಪರಿಪಥ ತೋರಿಸುತ್ತದೆ. ಆ ಸುರುಳಿಯನ್ನು ಸೊಲೆನಾಯ್ಡ್ ಎನ್ನುತ್ತಾರೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["solenoid", "battery", "key"],
+          "text": {
+            "en": "It has a solenoid, which is a long coil of wire, a battery, and a key K. The two ends of the solenoid are marked S on the left and N on the right.",
+            "kn": "ಇದರಲ್ಲಿ ಸೊಲೆನಾಯ್ಡ್ ಅಂದರೆ ತಂತಿಯ ಉದ್ದ ಸುರುಳಿ, ಒಂದು ಬ್ಯಾಟರಿ ಮತ್ತು ಒಂದು ಕೀ K ಇವೆ. ಸೊಲೆನಾಯ್ಡ್‌ನ ಎರಡು ತುದಿಗಳನ್ನು ಎಡಕ್ಕೆ S ಮತ್ತು ಬಲಕ್ಕೆ N ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "key", "solenoid"],
+          "text": {
+            "en": "The current goes from the battery through the key, then round all the turns of the solenoid, and back to the battery.",
+            "kn": "ಪ್ರವಾಹವು ಬ್ಯಾಟರಿಯಿಂದ ಕೀ ಮೂಲಕ ಹಾದು, ಸೊಲೆನಾಯ್ಡ್‌ನ ಎಲ್ಲಾ ಸುತ್ತುಗಳಲ್ಲಿ ಸುತ್ತಿ, ಮತ್ತೆ ಬ್ಯಾಟರಿಗೆ ಮರಳುತ್ತದೆ." } },
+        { "id": "field", "kind": "detail", "refs": ["solenoid"],
+          "text": {
+            "en": "When the key is closed, the solenoid has a magnetic field like a bar magnet. One end acts as a north pole and the other as a south pole. The field inside is strong and even.",
+            "kn": "ಕೀ ಮುಚ್ಚಿದಾಗ ಸೊಲೆನಾಯ್ಡ್ ದಂಡ ಆಯಸ್ಕಾಂತದಂತೆ ಕಾಂತ ಕ್ಷೇತ್ರ ಹೊಂದುತ್ತದೆ: ಒಂದು ತುದಿ ಉತ್ತರ ಧ್ರುವದಂತೆ, ಇನ್ನೊಂದು ದಕ್ಷಿಣ ಧ್ರುವದಂತೆ ವರ್ತಿಸುತ್ತದೆ. ಒಳಗಿನ ಕ್ಷೇತ್ರ ಬಲವಾಗಿದ್ದು ಸಮನಾಗಿರುತ್ತದೆ." } },
+        { "id": "more", "kind": "detail", "refs": ["solenoid"],
+          "text": {
+            "en": "The field is stronger with more turns, more current, or a soft iron core inside. Reversing the current swaps the north and south ends.",
+            "kn": "ಹೆಚ್ಚು ಸುತ್ತುಗಳು, ಹೆಚ್ಚು ಪ್ರವಾಹ ಅಥವಾ ಒಳಗೆ ಮೃದು ಕಬ್ಬಿಣದ ಕೋರ್ ಇದ್ದರೆ ಕ್ಷೇತ್ರ ಬಲವಾಗುತ್ತದೆ. ಪ್ರವಾಹವನ್ನು ಉಲ್ಟಾ ಮಾಡಿದರೆ ಉತ್ತರ ಮತ್ತು ದಕ್ಷಿಣ ತುದಿಗಳು ಅದಲುಬದಲಾಗುತ್ತವೆ." } }
+      ],
+      "check": {
+        "q": { "en": "How can you make the solenoid's magnet stronger?", "kn": "ಸೊಲೆನಾಯ್ಡ್‌ನ ಆಯಸ್ಕಾಂತವನ್ನು ಹೇಗೆ ಬಲಗೊಳಿಸಬಹುದು?" },
+        "a": { "en": "Use more current, more turns, or put a soft iron core inside.", "kn": "ಹೆಚ್ಚು ಪ್ರವಾಹ, ಹೆಚ್ಚು ಸುತ್ತುಗಳು ಅಥವಾ ಒಳಗೆ ಮೃದು ಕಬ್ಬಿಣದ ಕೋರ್ ಬಳಸಿ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    }
+  ]
+}
