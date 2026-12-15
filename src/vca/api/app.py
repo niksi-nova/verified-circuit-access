@@ -167,7 +167,7 @@ def delete_run(run_id: str):
     return {"deleted": True}
 
 
-EXAMPLES = {"002", "003", "014", "015", "019", "095"}
+EXAMPLES = {"002", "003", "014", "015", "019", "085", "095"}
 LAYERS = {"layer1", "layer2", "layer3", "all"}
 
 

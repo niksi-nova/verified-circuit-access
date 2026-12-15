@@ -1,41 +1,112 @@
-import { act, renderHook, waitFor } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, cleanup, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useLessonAudio } from "./useLessonAudio";
 
-// jsdom's HTMLMediaElement.play() always rejects ("not implemented"),
-// which is exactly the shape of a real 404/unsupported-source failure —
-// perfect for exercising the audio-file-fails-fall-back-to-speech path
-// without a real network request.
-
 describe("useLessonAudio", () => {
-  it("falls back cleanly when the manifest file fails, and pause/resume afterwards never touch the broken <audio> element", async () => {
-    const { result } = renderHook(() => useLessonAudio());
+  let utterances: SpeechSynthesisUtterance[];
+  let synthesis: { speak: ReturnType<typeof vi.fn>; cancel: ReturnType<typeof vi.fn>; pause: ReturnType<typeof vi.fn>; resume: ReturnType<typeof vi.fn>; getVoices: ReturnType<typeof vi.fn>; paused: boolean };
+  const request = { text: "The cell pushes current through the bulb.", lang: "en" as const };
 
-    act(() => {
-      result.current.play({ url: "/audio/does-not-exist/step.en.mp3", text: "hello", lang: "en" });
+  beforeEach(() => {
+    utterances = [];
+    vi.stubGlobal("SpeechSynthesisUtterance", class {
+      text: string;
+      constructor(text: string) { this.text = text; }
     });
-
-    // The failed play() promise settles asynchronously — wait for the
-    // fallback path to finish instead of asserting mid-flight.
-    await waitFor(() => expect(result.current.playing).toBe(false));
-
-    // Regression test for a real crash: pause() and resume() used to
-    // call audioRef.current.pause()/.play() on the now-unusable element
-    // left behind by the failed load, throwing
-    // "NotSupportedError: The media resource ... was not suitable."
-    expect(() => act(() => result.current.pause())).not.toThrow();
-    expect(() => act(() => result.current.resume())).not.toThrow();
+    synthesis = {
+      speak: vi.fn((utterance: SpeechSynthesisUtterance) => utterances.push(utterance)),
+      cancel: vi.fn(), pause: vi.fn(), resume: vi.fn(), paused: false,
+      getVoices: vi.fn(() => [{ lang: "en-US", name: "Installed English" }]),
+    };
+    vi.stubGlobal("speechSynthesis", synthesis);
   });
 
-  it("speech-only playback (no url) never touches an <audio> element at all", async () => {
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
+  it("narrates the exact text with an installed voice and never creates a media element", () => {
+    const media = vi.fn();
+    vi.stubGlobal("Audio", media);
     const { result } = renderHook(() => useLessonAudio());
+    act(() => result.current.play(request));
+    expect(utterances[0].text).toBe(request.text);
+    expect(utterances[0].lang).toBe("en-US");
+    expect(utterances[0].voice).toMatchObject({ lang: "en-US", name: "Installed English" });
+    expect(media).not.toHaveBeenCalled();
+    expect(result.current.playing).toBe(true);
+  });
 
+  it("reports speech engine errors and lets Resume retry", () => {
+    const { result } = renderHook(() => useLessonAudio());
+    const onEnd = vi.fn();
+    act(() => result.current.play(request, onEnd));
+    act(() => utterances[0].onerror?.({ error: "not-allowed" } as SpeechSynthesisErrorEvent));
+    expect(result.current.playing).toBe(false);
+    expect(result.current.voiceUnavailable).toBe(true);
+    expect(onEnd).not.toHaveBeenCalled();
+    act(() => result.current.resume());
+    expect(utterances).toHaveLength(2);
+    expect(result.current.voiceUnavailable).toBe(false);
+  });
+
+  it("catches synchronous speech failures", () => {
+    synthesis.speak.mockImplementation(() => { throw new Error("Speech engine unavailable"); });
+    const { result } = renderHook(() => useLessonAudio());
+    expect(() => act(() => result.current.play(request))).not.toThrow();
+    expect(result.current.playing).toBe(false);
+    expect(result.current.voiceUnavailable).toBe(true);
+  });
+
+  it("resumes a genuinely paused utterance", () => {
+    const { result } = renderHook(() => useLessonAudio());
+    act(() => result.current.play(request));
+    act(() => result.current.pause());
+    synthesis.paused = true;
+    act(() => result.current.resume());
+    expect(synthesis.pause).toHaveBeenCalled();
+    expect(synthesis.resume).toHaveBeenCalled();
+    expect(utterances).toHaveLength(1);
+    expect(result.current.playing).toBe(true);
+  });
+
+  it("restarts the displayed text if the browser discarded paused speech", () => {
+    const { result } = renderHook(() => useLessonAudio());
+    act(() => result.current.play(request));
+    act(() => result.current.pause());
+    synthesis.paused = false;
+    act(() => result.current.resume());
+    expect(utterances).toHaveLength(2);
+    expect(utterances[1].text).toBe(request.text);
+  });
+
+  it("does not announce successful playback with no matching voice or missing speech support", () => {
+    synthesis.getVoices.mockReturnValue([{ lang: "fr-FR" }]);
+    const { result } = renderHook(() => useLessonAudio());
+    act(() => result.current.play(request));
+    expect(synthesis.speak).not.toHaveBeenCalled();
+    expect(result.current.playing).toBe(false);
+    expect(result.current.voiceUnavailable).toBe(true);
+    vi.stubGlobal("speechSynthesis", undefined);
+    act(() => result.current.play(request));
+    expect(result.current.playing).toBe(false);
+    expect(result.current.voiceUnavailable).toBe(true);
+  });
+
+  it("ignores delayed events from replaced utterances", () => {
+    const { result } = renderHook(() => useLessonAudio());
+    const onEnd = vi.fn();
+    act(() => result.current.play(request, onEnd));
+    const staleEnd = utterances[0].onend;
+    const staleError = utterances[0].onerror;
+    act(() => result.current.play({ ...request, text: "The next part." }, onEnd));
     act(() => {
-      result.current.play({ text: "R1, four ohms", lang: "en" });
+      staleEnd?.call(utterances[0], {} as SpeechSynthesisEvent);
+      staleError?.call(utterances[0], {} as SpeechSynthesisErrorEvent);
     });
-
-    expect(() => act(() => result.current.pause())).not.toThrow();
-    expect(() => act(() => result.current.resume())).not.toThrow();
-    expect(() => act(() => result.current.repeat())).not.toThrow();
+    expect(onEnd).not.toHaveBeenCalled();
+    expect(result.current.playing).toBe(true);
+    expect(result.current.voiceUnavailable).toBe(false);
   });
 });

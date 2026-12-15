@@ -1,11 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AudioBar } from "@/components/ui/AudioBar";
 import { Button } from "@/components/ui/Button";
 import { Tabs } from "@/components/ui/Tabs";
 import { FigurePane } from "./FigurePane";
-import { checkAnswerAudioUrl, checkQuestionAudioUrl, stepAudioUrl } from "@/lib/lessons/audio";
 import { localize } from "@/lib/lessons/localize";
 import { buildPlaybackQueue, firstIndexForTab, tabForItem, type LayerTab } from "@/lib/lessons/playback";
 import { useLessonAudio } from "@/lib/lessons/useLessonAudio";
@@ -33,11 +32,28 @@ export function LessonReader({
   const [checkRevealed, setCheckRevealed] = useState(false);
   const [answerRevealed, setAnswerRevealed] = useState(false);
   const audio = useLessonAudio();
+  const { play, stop } = audio;
+  const [waiting, setWaiting] = useState(false);
+  const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingIndex = useRef<number | null>(null);
+  const pausedSpeech = useRef(false);
+  const answerActive = useRef(false);
+
+  const clearAdvance = useCallback(() => {
+    if (advanceTimer.current !== null) clearTimeout(advanceTimer.current);
+    advanceTimer.current = null;
+    setWaiting(false);
+  }, []);
 
   const queue = useMemo(() => buildPlaybackQueue(lesson), [lesson]);
 
   const goTo = useCallback(
-    (nextIndex: number, { andPlay = false }: { andPlay?: boolean } = {}) => {
+    function navigate(nextIndex: number, { andPlay = false }: { andPlay?: boolean } = {}) {
+      clearAdvance();
+      pendingIndex.current = null;
+      pausedSpeech.current = false;
+      answerActive.current = false;
+      stop();
       const clamped = Math.max(0, Math.min(queue.length - 1, nextIndex));
       const item = queue[clamped];
       setIndex(clamped);
@@ -50,66 +66,95 @@ export function LessonReader({
       if (item.kind === "check-question") setCheckRevealed(true);
 
       if (andPlay) {
-        const url =
-          item.kind === "follow-ref"
-            ? undefined
-            : item.kind === "check-question"
-              ? checkQuestionAudioUrl(lesson.id, locale)
-              : stepAudioUrl(lesson.id, item.stepId ?? "step", locale);
-        audio.play({ url, text: localized.text, lang: locale }, () => {});
+        // Speak the same localized text that is displayed in Now speaking.
+        play({ text: localized.text, lang: localized.usedFallback ? "en" : locale }, () => {
+          if (clamped >= queue.length - 1) return;
+          pendingIndex.current = clamped + 1;
+          setWaiting(true);
+          advanceTimer.current = setTimeout(() => {
+            navigate(clamped + 1, { andPlay: true });
+          }, 2500);
+        });
       }
       return clamped;
     },
-    [queue, locale, lesson.id, audio],
+    [queue, locale, play, stop, clearAdvance],
   );
 
   function selectTab(nextTab: string) {
     const layerTab = nextTab as LayerTab;
     setTab(layerTab);
     const targetIndex = firstIndexForTab(queue, layerTab);
-    goTo(targetIndex);
+    goTo(targetIndex, { andPlay: audio.playing || waiting });
   }
 
   function playPause() {
-    if (audio.playing) {
+    if (audio.playing || waiting) {
+      pausedSpeech.current = audio.playing;
+      clearAdvance();
       audio.pause();
       return;
     }
-    if (index === null) {
-      goTo(0, { andPlay: true });
-      return;
+    if (pendingIndex.current !== null) {
+      goTo(pendingIndex.current, { andPlay: true });
+    } else if (pausedSpeech.current) {
+      pausedSpeech.current = false;
+      audio.resume();
+    } else if (answerActive.current) {
+      audio.repeat();
+    } else {
+      goTo(index ?? 0, { andPlay: true });
     }
-    audio.resume();
   }
 
   function next() {
-    goTo((index ?? -1) + 1, { andPlay: audio.playing || index === null });
+    goTo((index ?? -1) + 1, { andPlay: audio.playing || waiting || index === null });
   }
 
   function previous() {
-    goTo((index ?? 1) - 1, { andPlay: audio.playing });
+    goTo((index ?? 1) - 1, { andPlay: audio.playing || waiting });
   }
 
   function repeat() {
-    audio.repeat();
+    clearAdvance();
+    pendingIndex.current = null;
+    pausedSpeech.current = false;
+    if (answerActive.current) audio.repeat();
+    else goTo(index ?? 0, { andPlay: true });
   }
 
   function revealAnswer() {
+    clearAdvance();
+    pendingIndex.current = null;
+    pausedSpeech.current = false;
+    answerActive.current = true;
     setAnswerRevealed(true);
     const localized = localize(lesson.check.a, locale);
-    audio.play({ url: checkAnswerAudioUrl(lesson.id, locale), text: localized.text, lang: locale }, () => {});
+    setAnnouncement(localized.text);
+    setAnnouncementFallback(localized.usedFallback);
+    setHighlightIds([]);
+    play({ text: localized.text, lang: localized.usedFallback ? "en" : locale });
   }
 
   useEffect(() => {
-    // Reset per-lesson state when navigating between lessons.
-    /* eslint-disable react-hooks/set-state-in-effect */
+    // Reset playback when the lesson or narration language changes.
+    setTab("overview");
     setIndex(null);
     setHighlightIds([]);
     setAnnouncement("");
+    setAnnouncementFallback(false);
+    setWaiting(false);
+    pendingIndex.current = null;
+    pausedSpeech.current = false;
+    answerActive.current = false;
     setCheckRevealed(false);
     setAnswerRevealed(false);
-    /* eslint-enable react-hooks/set-state-in-effect */
-  }, [lesson.id]);
+    return () => {
+      if (advanceTimer.current !== null) clearTimeout(advanceTimer.current);
+      advanceTimer.current = null;
+      stop();
+    };
+  }, [lesson.id, locale, stop]);
 
   const highlightedNames = highlightIds
     .map((id) => lesson.parts.find((p) => p.id === id)?.name)
@@ -187,7 +232,7 @@ export function LessonReader({
             )}
             {audio.voiceUnavailable && (
               <p className={styles.voiceWarning} role="alert">
-                No spoken voice is available for this language on this device.
+                Read aloud could not start. Select Resume to try again, or choose a language with an installed voice.
               </p>
             )}
           </section>
@@ -201,7 +246,7 @@ export function LessonReader({
               <Button variant="primary" onClick={next} disabled={index !== null && index >= queue.length - 1}>
                 {index === null ? "Start" : "Next part"}
               </Button>
-              <Button variant="secondary" onClick={() => index !== null && goTo(index)} disabled={index === null}>
+              <Button variant="secondary" onClick={() => index !== null && goTo(index, { andPlay: audio.playing || waiting })} disabled={index === null}>
                 Where am I
               </Button>
             </div>
@@ -239,7 +284,7 @@ export function LessonReader({
       </div>
 
       <AudioBar
-        playing={audio.playing}
+        playing={audio.playing || waiting}
         caption={announcement || "Nothing is playing."}
         onPlayPause={playPause}
         onRepeat={repeat}

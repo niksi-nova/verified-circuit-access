@@ -1,0 +1,585 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuit Reader — Listener</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#7A2513',
+        'on-accent': '#FFFFFF',
+        'teal-trace': '#004D67',
+        'on-teal-trace': '#FFFFFF',
+        'success': '#14574A',
+        'on-success': '#FFFFFF',
+        'warning': '#7A4B00',
+        'on-warning': '#FFFFFF',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'hc-bg': '#000000',
+        'hc-surface': '#0F0F0F',
+        'hc-text': '#FFFFFF',
+        'hc-accent': '#FFD400',
+        'hc-on-accent': '#000000',
+        'hc-secondary': '#7FDBFF',
+        'daylight-bg': '#FFFFFF',
+        'daylight-text': '#0A1F44',
+        'daylight-accent': '#0043CE',
+        'daylight-secondary': '#3E4D6B',
+        'cream-bg': '#FAF3DD',
+        'cream-text': '#2B2B2B',
+        'cream-accent': '#14574A',
+        'cream-secondary': '#54472F',
+        'light-primary': '#7A2513',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F9E6E1',
+        'light-on-primary-container': '#3D0600',
+        'light-secondary': '#004D67',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2F3FF',
+        'light-on-secondary-container': '#001E2B',
+        'light-background': '#F4EFE6',
+        'light-on-background': '#1C1A17',
+        'light-surface': '#F4EFE6',
+        'light-surface-container-low': '#FAF6EE',
+        'light-surface-container': '#EFE8DC',
+        'light-surface-container-high': '#E5DDD0',
+        'light-on-surface': '#1C1A17',
+        'light-on-surface-variant': '#4A453D',
+        'light-outline': '#5A554C',
+        'light-outline-variant': '#C9C0B3',
+        'dark-primary': '#E27D5F',
+        'dark-on-primary': '#14120F',
+        'dark-primary-container': '#4F241A',
+        'dark-on-primary-container': '#FFDAD3',
+        'dark-secondary': '#7FDBFF',
+        'dark-on-secondary': '#001E2B',
+        'dark-secondary-container': '#003548',
+        'dark-on-secondary-container': '#C2E8FF',
+        'dark-background': '#14120F',
+        'dark-on-background': '#F1EADB',
+        'dark-surface': '#14120F',
+        'dark-surface-container-low': '#1D1A15',
+        'dark-surface-container': '#26221C',
+        'dark-surface-container-high': '#322D25',
+        'dark-on-surface': '#F1EADB',
+        'dark-on-surface-variant': '#BDB5A5',
+        'dark-outline': '#969086',
+        'dark-outline-variant': '#4B463E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '4px',
+        'full': '4px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"STIX Two Text"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['22px', { lineHeight: '35px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['20px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;family=STIX+Two+Text:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .font-kannada { font-family: "Noto Sans Kannada", "Atkinson Hyperlegible", sans-serif; }
+    .circuit-bg {
+      background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%235A554C' stroke-width='1.5' stroke-opacity='0.12'%3E%3Cpath d='M0 40h48v40h64v-40h48'/%3E%3Cpath d='M48 120h64v40'/%3E%3Cpath d='M0 120h24v-24'/%3E%3Ccircle cx='48' cy='40' r='3' fill='%235A554C' fill-opacity='0.16'/%3E%3Ccircle cx='112' cy='80' r='3' fill='%235A554C' fill-opacity='0.16'/%3E%3Ccircle cx='48' cy='120' r='3' fill='%235A554C' fill-opacity='0.16'/%3E%3Ccircle cx='112' cy='120' r='3' fill='%235A554C' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .word-active {
+      text-decoration-line: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body text-body-md antialiased circuit-bg">
+  <div class="min-h-[1024px] flex flex-col justify-between max-w-6xl mx-auto px-xl py-lg gap-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-md focus:left-md focus:z-50 focus:min-h-[48px] focus:px-md focus:py-sm focus:rounded focus:bg-light-primary focus:text-light-on-primary focus:outline focus:outline-[3px] focus:outline-light-on-background focus:outline-offset-[3px] font-body text-label-lg">
+      Skip to main content
+    </a>
+
+    <!-- TOP BAR: Single neat row with generous vertical breathing room -->
+    <header class="flex items-center justify-between gap-md px-lg py-sm rounded bg-light-surface-container-low/95 backdrop-blur-md border-2 border-light-outline">
+      <div class="flex items-center gap-md min-w-0">
+        <a href="../lesson-library/LessonLibrary.html" class="inline-flex items-center gap-xs min-h-[48px] px-md rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px] shrink-0">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+            <path d="M15 6l-6 6 6 6"></path>
+          </svg>
+          <span data-design-text-token="label-md">Library</span>
+        </a>
+
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-background truncate">
+          Ohm&#39;s Law Setup
+        </h1>
+
+        <span id="header-trust-stamp" data-component-id="badge-machine-read" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-light-primary-container border-2 border-light-primary text-light-primary font-body text-label-md shrink-0">
+          <svg id="stamp-icon-machine" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="8" cy="6" r="2.2"></circle>
+            <circle cx="16" cy="6" r="2.2"></circle>
+            <circle cx="8" cy="12" r="2.2"></circle>
+            <circle cx="16" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <circle cx="8" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <circle cx="16" cy="18" r="2.2"></circle>
+          </svg>
+          <svg id="stamp-icon-confirmed" hidden aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <path d="M8 12.5l3 3 5.5-6.5"></path>
+          </svg>
+          <span id="header-stamp-text" data-design-text-token="label-md">Machine-read</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <div role="group" aria-label="Language" class="inline-flex rounded bg-light-surface-container border-2 border-light-outline p-xs gap-xs">
+          <button type="button" data-lang-btn="en" aria-pressed="true" class="min-h-[48px] min-w-[48px] px-sm rounded bg-light-primary text-light-on-primary font-body text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+            <span data-design-text-token="label-md">EN</span>
+          </button>
+          <button type="button" data-lang-btn="kn" aria-pressed="false" class="min-h-[48px] min-w-[48px] px-sm rounded bg-transparent text-light-on-surface font-kannada text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+            <span data-design-text-token="label-md">ಕನ್ನಡ</span>
+          </button>
+        </div>
+
+        <button id="open-shortcuts-btn" type="button" class="inline-flex items-center gap-xs min-h-[48px] px-md rounded bg-transparent text-light-on-surface-variant border-2 border-light-outline-variant font-body text-label-md hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+          <span class="inline-flex items-center justify-center w-lg h-lg rounded border border-light-outline font-mono text-mono-md" aria-hidden="true">?</span>
+          <span data-design-text-token="label-md">Hear shortcuts</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE: Two clean panes -->
+    <main id="main-content" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-md items-stretch">
+
+      <!-- LEFT PANE: Single unified Listening Studio card (no fragmented boxes) -->
+      <section id="listening-pane" aria-label="Listening workspace" class="lg:col-span-7 flex flex-col justify-between rounded bg-light-surface-container-low/95 backdrop-blur-md border-2 border-light-outline overflow-hidden">
+
+        <!-- 1. Trust Banner + Layer Tabs + Guided Tour -->
+        <div class="flex flex-col gap-sm px-lg py-md bg-light-surface-container/70 border-b-2 border-light-outline-variant">
+          <div id="trust-banner" role="region" aria-label="Verification status" class="flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm text-light-primary">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" class="shrink-0">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 8v5"></path>
+                <circle cx="12" cy="16.5" r="1" fill="currentColor"></circle>
+              </svg>
+              <p id="trust-banner-text" data-design-text-token="label-md" class="font-body text-label-md">
+                Machine-read, not yet checked by a teacher.
+              </p>
+            </div>
+            <button id="toggle-trust-state-btn" type="button" class="min-h-[48px] px-sm rounded bg-light-surface-container-low text-light-on-surface border-2 border-light-outline-variant font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px] shrink-0">
+              <span data-design-text-token="label-md">Switch to Teacher-confirmed</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <!-- Layer Tabs (keys 1, 2, 3) -->
+            <div role="tablist" aria-label="Explanation depth layers" class="inline-flex rounded bg-light-background border-2 border-light-outline p-xs gap-xs">
+              <button type="button" role="tab" data-layer-tab="1" aria-selected="true" tabindex="0" class="min-h-[48px] px-md rounded bg-light-primary text-light-on-primary font-body text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+                <span data-design-text-token="label-md">1 Big picture</span>
+              </button>
+              <button type="button" role="tab" data-layer-tab="2" aria-selected="false" tabindex="-1" class="min-h-[48px] px-md rounded bg-transparent text-light-on-surface font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+                <span data-design-text-token="label-md">2 Main blocks</span>
+              </button>
+              <button type="button" role="tab" data-layer-tab="3" aria-selected="false" tabindex="-1" class="min-h-[48px] px-md rounded bg-transparent text-light-on-surface font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+                <span data-design-text-token="label-md">3 Every part</span>
+              </button>
+            </div>
+
+            <!-- Guided Tour Stepper -->
+            <nav aria-label="Guided tour sequence" class="flex items-center gap-xs font-body text-label-md text-light-on-surface-variant">
+              <span>What it is for</span>
+              <span aria-hidden="true">&gt;</span>
+              <span>What is in it</span>
+              <span aria-hidden="true">&gt;</span>
+              <span aria-current="step" class="px-sm py-xs rounded bg-light-secondary text-light-on-secondary">Follow the current</span>
+              <span aria-hidden="true">&gt;</span>
+              <span>Check yourself</span>
+            </nav>
+          </div>
+        </div>
+
+        <!-- 2. CENTRE HERO: "Now speaking" -->
+        <section aria-label="Now speaking" aria-live="polite" class="flex-1 flex flex-col justify-center gap-md px-lg py-md">
+          <div class="flex items-center justify-between gap-md">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-primary uppercase tracking-wide">
+              Now speaking
+            </span>
+            <div class="flex items-center gap-md">
+              <span id="step-counter" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface">
+                Step 3 of 8
+              </span>
+              <div aria-label="Progress: 3 of 8 steps" class="flex items-center gap-xs">
+                <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" class="text-light-primary"><circle cx="4" cy="4" r="2" fill="currentColor"></circle><circle cx="10" cy="4" r="2" fill="currentColor"></circle><circle cx="4" cy="10" r="2" fill="currentColor"></circle><circle cx="10" cy="10" r="2" fill="currentColor"></circle><circle cx="4" cy="16" r="2" fill="currentColor"></circle><circle cx="10" cy="16" r="2" fill="currentColor"></circle></svg>
+                <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" class="text-light-primary"><circle cx="4" cy="4" r="2" fill="currentColor"></circle><circle cx="10" cy="4" r="2" fill="currentColor"></circle><circle cx="4" cy="10" r="2" fill="currentColor"></circle><circle cx="10" cy="10" r="2" fill="currentColor"></circle><circle cx="4" cy="16" r="2" fill="currentColor"></circle><circle cx="10" cy="16" r="2" fill="currentColor"></circle></svg>
+                <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" class="text-light-primary"><circle cx="4" cy="4" r="2" fill="currentColor"></circle><circle cx="10" cy="4" r="2" fill="currentColor"></circle><circle cx="4" cy="10" r="2" fill="currentColor"></circle><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="4" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle></svg>
+                <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" class="text-light-outline"><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="4" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="4" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle></svg>
+                <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" class="text-light-outline"><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="4" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="4" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle></svg>
+                <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" class="text-light-outline"><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="4" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="4" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle></svg>
+                <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" class="text-light-outline"><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="4" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="4" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle></svg>
+                <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" class="text-light-outline"><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="4" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="4" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="10" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.5"></circle></svg>
+              </div>
+            </div>
+          </div>
+
+          <p id="speaking-sentence" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-background max-w-prose">
+            Current flows from battery <span class="font-mono text-mono-md">B1</span> through switch <span class="font-mono text-mono-md">SW1</span> into
+            <span class="word-active bg-light-primary-container text-light-primary px-xs rounded">resistor R1</span>
+            and ammeter <span class="font-mono text-mono-md">A1</span>.
+          </p>
+        </section>
+
+        <!-- 3. FOLLOW THE WIRE SUB-PANEL -->
+        <section aria-label="Follow the wire" class="flex flex-col gap-sm px-lg py-md bg-light-surface-container/60 border-t-2 border-light-outline-variant">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-secondary">Follow the wire:</span>
+              <strong id="wire-part-name" data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface">
+                Resistor R1 (10 ohm)
+              </strong>
+            </div>
+            <div class="flex flex-wrap items-center gap-xs">
+              <button id="prev-part-btn" type="button" class="min-h-[48px] px-sm rounded bg-light-surface-container-low text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+                <span data-design-text-token="label-md">Previous part</span>
+              </button>
+              <button id="next-part-btn" type="button" class="min-h-[48px] px-sm rounded bg-light-secondary text-light-on-secondary border-2 border-light-secondary font-body text-label-md hover:bg-light-on-secondary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+                <span data-design-text-token="label-md">Next part</span>
+              </button>
+              <button id="follow-wire-btn" type="button" class="min-h-[48px] px-sm rounded bg-light-surface-container-low text-light-primary border-2 border-light-primary font-body text-label-md hover:bg-light-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+                <span data-design-text-token="label-md">Follow this wire</span>
+              </button>
+              <button id="where-am-i-btn" type="button" class="min-h-[48px] px-sm rounded bg-light-surface-container-low text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+                <span data-design-text-token="label-md">Where am I</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+            <div class="px-md py-sm rounded bg-light-background border-2 border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">From: </span>
+              <span id="wire-term-a" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                Switch <span class="font-mono text-mono-md">SW1</span> (output)
+              </span>
+            </div>
+            <div class="px-md py-sm rounded bg-light-background border-2 border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">To: </span>
+              <span id="wire-term-b" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                Ammeter <span class="font-mono text-mono-md">A1</span> (+) &amp; Voltmeter <span class="font-mono text-mono-md">V1</span>
+              </span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- RIGHT PANE: Collapsible & Expandable Circuit Diagram (5 cols for large circuits) -->
+      <aside id="diagram-pane" aria-label="Circuit diagram picture" class="lg:col-span-5 flex flex-col justify-between gap-sm p-md rounded bg-light-surface-container-low/95 backdrop-blur-md border-2 border-light-outline">
+        <div class="flex items-center justify-between gap-sm border-b-2 border-light-outline-variant pb-xs">
+          <h2 data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface">
+            Diagram
+          </h2>
+          <div class="flex items-center gap-xs">
+            <button id="expand-diagram-btn" type="button" class="min-h-[48px] px-sm rounded bg-light-surface-container-low text-light-primary border-2 border-light-primary font-body text-label-md hover:bg-light-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+              <span data-design-text-token="label-md">Larger view</span>
+            </button>
+            <button id="toggle-diagram-btn" type="button" aria-expanded="true" aria-controls="diagram-figure" class="min-h-[48px] px-sm rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+              <span data-design-text-token="label-md">Hide picture</span>
+            </button>
+          </div>
+        </div>
+
+        <figure id="diagram-figure" class="flex-1 flex flex-col justify-between gap-sm">
+          <!-- Crisp NCERT / IEC inline SVG circuit diagram filling available space -->
+          <div class="flex-1 flex items-center justify-center rounded bg-light-background border-2 border-light-outline-variant p-sm">
+            <svg viewBox="0 0 380 280" class="w-full h-full max-h-[360px]" role="img" aria-label="Ohm&#39;s law circuit with battery B1, switch SW1, resistor R1, ammeter A1 in series, and voltmeter V1 across R1. Switch SW1 is marked uncertain.">
+            <!-- Main loop wires -->
+            <path d="M70 70 H125 M175 70 H225 M285 70 H340 V215 H265 M215 215 H70 V70" fill="none" stroke="#1C1A17" stroke-width="2.5" stroke-linecap="square"></path>
+
+            <!-- Battery B1 (left vertical, label cleanly to the left) -->
+            <line x1="56" y1="132" x2="84" y2="132" stroke="#1C1A17" stroke-width="3.2"></line>
+            <line x1="63" y1="144" x2="77" y2="144" stroke="#1C1A17" stroke-width="3.2"></line>
+            <text x="8" y="142" font-family="Spline Sans Mono, monospace" font-size="14" font-weight="700" fill="#1C1A17">B1</text>
+            <text x="8" y="160" font-family="Spline Sans Mono, monospace" font-size="12" font-weight="500" fill="#4A453D">6V</text>
+
+            <!-- Switch SW1 (top left, marked Uncertain) -->
+            <rect x="118" y="44" width="64" height="42" rx="3" fill="#F9E6E1" stroke="#7A2513" stroke-width="2" stroke-dasharray="4 3"></rect>
+            <circle cx="129" cy="70" r="3.5" fill="#1C1A17"></circle>
+            <circle cx="171" cy="70" r="3.5" fill="#1C1A17"></circle>
+            <line x1="129" y1="70" x2="167" y2="54" stroke="#7A2513" stroke-width="2.5"></line>
+            <text x="122" y="34" font-family="Spline Sans Mono, monospace" font-size="13" font-weight="700" fill="#7A2513">SW1 ?</text>
+
+            <!-- Resistor R1 (top right, active highlight) -->
+            <rect x="219" y="54" width="72" height="32" rx="3" fill="#E2F3FF" stroke="#004D67" stroke-width="2.5"></rect>
+            <path d="M225 70 l6-8 8 16 8-16 8 16 8-16 6 8" fill="none" stroke="#004D67" stroke-width="2.2"></path>
+            <text x="228" y="42" font-family="Spline Sans Mono, monospace" font-size="14" font-weight="700" fill="#004D67">R1 (10Ω)</text>
+
+            <!-- Voltmeter V1 (in parallel across R1, label cleanly to the right) -->
+            <path d="M225 70 V135 H240 M270 135 H285 V70" fill="none" stroke="#1C1A17" stroke-width="2"></path>
+            <circle cx="255" cy="135" r="16" fill="#FAF6EE" stroke="#1C1A17" stroke-width="2.2"></circle>
+            <text x="249" y="140" font-family="Spline Sans Mono, monospace" font-size="15" font-weight="700" fill="#1C1A17">V</text>
+            <text x="294" y="140" font-family="Spline Sans Mono, monospace" font-size="13" font-weight="700" fill="#1C1A17">V1</text>
+
+            <!-- Ammeter A1 (bottom wire, in series) -->
+            <circle cx="240" cy="215" r="18" fill="#FAF6EE" stroke="#1C1A17" stroke-width="2.5"></circle>
+            <text x="234" y="220" font-family="Spline Sans Mono, monospace" font-size="15" font-weight="700" fill="#1C1A17">A</text>
+            <text x="228" y="252" font-family="Spline Sans Mono, monospace" font-size="14" font-weight="700" fill="#1C1A17">A1</text>
+          </svg>
+          </div>
+
+          <!-- Uncertain part marker legend -->
+          <figcaption id="uncertain-caption" class="flex items-center gap-sm px-md py-sm rounded bg-light-primary-container border-2 border-light-primary text-light-primary">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" class="shrink-0">
+              <path d="M12 4l9 16H3L12 4z"></path>
+              <path d="M12 10v4"></path>
+              <circle cx="12" cy="17" r="1" fill="currentColor"></circle>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">
+              Uncertain part: <strong class="font-mono">SW1</strong> (dashed box)
+            </span>
+          </figcaption>
+        </figure>
+      </aside>
+    </main>
+
+    <!-- BOTTOM AUDIO BAR: Unmistakable Play button + transport & speed controls -->
+    <footer aria-label="Audio controls" class="flex flex-wrap items-center justify-between gap-md px-lg py-sm rounded bg-light-surface-container-low/95 backdrop-blur-md border-2 border-light-outline">
+      <div class="flex flex-wrap items-center gap-sm">
+        <button id="audio-prev-btn" type="button" class="min-h-[48px] px-md rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+          <span data-design-text-token="label-md">Previous</span>
+        </button>
+
+        <!-- Dominant, unmistakable Play / Pause button -->
+        <button id="audio-play-btn" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-md min-h-[56px] px-2xl rounded bg-light-primary text-light-on-primary border-2 border-light-primary font-body text-label-lg hover:bg-light-on-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <span data-design-text-token="label-lg">Play audio</span>
+        </button>
+
+        <button id="audio-next-btn" type="button" class="min-h-[48px] px-md rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+          <span data-design-text-token="label-md">Next</span>
+        </button>
+
+        <button id="audio-repeat-btn" type="button" class="min-h-[48px] px-md rounded bg-light-surface-container-low text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+          <span data-design-text-token="label-md">Repeat sentence</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-sm">
+        <button id="slower-btn" type="button" class="min-h-[48px] min-w-[48px] px-sm rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+          <span data-design-text-token="label-md">Slower</span>
+        </button>
+
+        <span id="speed-readout" data-design-text-token="mono-md" aria-live="polite" class="font-mono text-mono-md tabular-nums px-sm py-xs rounded bg-light-background border border-light-outline-variant text-light-on-surface">
+          1.0x
+        </span>
+
+        <button id="faster-btn" type="button" class="min-h-[48px] min-w-[48px] px-sm rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+          <span data-design-text-token="label-md">Faster</span>
+        </button>
+
+        <button id="read-slowly-btn" type="button" aria-pressed="false" class="min-h-[48px] px-md rounded bg-light-surface-container-low text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+          <span data-design-text-token="label-md">Read slowly</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- "?" KEYBOARD SHORTCUTS DIALOG -->
+  <dialog id="shortcuts-dialog" aria-labelledby="shortcuts-title" class="p-lg rounded bg-light-surface-container-low text-light-on-surface border-2 border-light-outline max-w-lg w-full">
+    <div class="flex items-center justify-between gap-md border-b-2 border-light-outline-variant pb-sm mb-md">
+      <h2 id="shortcuts-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-background">
+        Keyboard shortcuts
+      </h2>
+      <button id="close-shortcuts-btn" type="button" class="min-h-[48px] min-w-[48px] px-sm rounded bg-light-primary text-light-on-primary font-body text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+        <span data-design-text-token="label-md">Close</span>
+      </button>
+    </div>
+    <table class="w-full text-left font-body text-body-md">
+      <tbody class="divide-y divide-light-outline-variant">
+        <tr><td class="py-xs font-mono text-mono-md">Space</td><td class="py-xs">Play or pause audio</td></tr>
+        <tr><td class="py-xs font-mono text-mono-md">1 / 2 / 3</td><td class="py-xs">Switch explanation layer</td></tr>
+        <tr><td class="py-xs font-mono text-mono-md">Left / Right</td><td class="py-xs">Previous or next sentence</td></tr>
+        <tr><td class="py-xs font-mono text-mono-md">R</td><td class="py-xs">Repeat current sentence</td></tr>
+        <tr><td class="py-xs font-mono text-mono-md">W</td><td class="py-xs">Where am I</td></tr>
+        <tr><td class="py-xs font-mono text-mono-md">?</td><td class="py-xs">Open or close this list</td></tr>
+      </tbody>
+    </table>
+  </dialog>
+
+  <!-- LARGER DIAGRAM VIEW MODAL (for big/complex circuits) -->
+  <dialog id="diagram-modal" aria-labelledby="diagram-modal-title" class="p-lg rounded bg-light-surface-container-low text-light-on-surface border-2 border-light-outline max-w-5xl w-full">
+    <div class="flex items-center justify-between gap-md border-b-2 border-light-outline-variant pb-sm mb-md">
+      <h2 id="diagram-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-background">
+        Ohm&#39;s Law Setup — Full Diagram
+      </h2>
+      <button id="close-diagram-modal-btn" type="button" class="min-h-[48px] px-md rounded bg-light-primary text-light-on-primary font-body text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+        <span data-design-text-token="label-md">Close</span>
+      </button>
+    </div>
+    <div id="diagram-modal-body" class="flex items-center justify-center rounded bg-light-background border-2 border-light-outline-variant p-lg">
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      let isConfirmed = false;
+      const toggleTrustBtn = document.getElementById('toggle-trust-state-btn');
+      const trustBannerText = document.getElementById('trust-banner-text');
+      const headerStamp = document.getElementById('header-trust-stamp');
+      const headerStampText = document.getElementById('header-stamp-text');
+      const iconMachine = document.getElementById('stamp-icon-machine');
+      const iconConfirmed = document.getElementById('stamp-icon-confirmed');
+      const uncertainCaption = document.getElementById('uncertain-caption');
+
+      toggleTrustBtn.addEventListener('click', () => {
+        isConfirmed = !isConfirmed;
+        if (isConfirmed) {
+          trustBannerText.textContent = 'Teacher-confirmed by Mrs. R. on 12 Dec.';
+          toggleTrustBtn.querySelector('span').textContent = 'Switch to Machine-read';
+          headerStamp.classList.remove('bg-light-primary-container', 'border-light-primary', 'text-light-primary');
+          headerStamp.classList.add('bg-success', 'border-success', 'text-on-success');
+          headerStampText.textContent = 'Teacher-confirmed';
+          iconMachine.hidden = true;
+          iconConfirmed.hidden = false;
+          uncertainCaption.hidden = true;
+        } else {
+          trustBannerText.textContent = 'Machine-read, not yet checked by a teacher.';
+          toggleTrustBtn.querySelector('span').textContent = 'Switch to Teacher-confirmed';
+          headerStamp.classList.add('bg-light-primary-container', 'border-light-primary', 'text-light-primary');
+          headerStamp.classList.remove('bg-success', 'border-success', 'text-on-success');
+          headerStampText.textContent = 'Machine-read';
+          iconMachine.hidden = false;
+          iconConfirmed.hidden = true;
+          uncertainCaption.hidden = false;
+        }
+      });
+
+      const toggleDiagBtn = document.getElementById('toggle-diagram-btn');
+      const diagFigure = document.getElementById('diagram-figure');
+      const diagPane = document.getElementById('diagram-pane');
+      const listenPane = document.getElementById('listening-pane');
+      toggleDiagBtn.addEventListener('click', () => {
+        const expanded = toggleDiagBtn.getAttribute('aria-expanded') === 'true';
+        toggleDiagBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        diagFigure.hidden = expanded;
+        toggleDiagBtn.querySelector('span').textContent = expanded ? 'Show picture' : 'Hide picture';
+        diagPane.classList.toggle('lg:col-span-5', !expanded);
+        diagPane.classList.toggle('lg:col-span-2', expanded);
+        listenPane.classList.toggle('lg:col-span-7', !expanded);
+        listenPane.classList.toggle('lg:col-span-10', expanded);
+      });
+
+      // Larger view modal for big circuits
+      const diagModal = document.getElementById('diagram-modal');
+      const diagModalBody = document.getElementById('diagram-modal-body');
+      document.getElementById('expand-diagram-btn').addEventListener('click', () => {
+        const svg = diagFigure.querySelector('svg');
+        if (svg) {
+          diagModalBody.innerHTML = '';
+          const clone = svg.cloneNode(true);
+          clone.classList.remove('max-h-[360px]');
+          clone.classList.add('max-h-[70vh]', 'w-full');
+          diagModalBody.appendChild(clone);
+        }
+        diagModal.showModal();
+      });
+      document.getElementById('close-diagram-modal-btn').addEventListener('click', () => diagModal.close());
+
+      const layerTabs = Array.from(document.querySelectorAll('[data-layer-tab]'));
+      function selectLayer(num) {
+        layerTabs.forEach((t) => {
+          const active = t.getAttribute('data-layer-tab') === String(num);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          t.classList.toggle('bg-light-primary', active);
+          t.classList.toggle('text-light-on-primary', active);
+          t.classList.toggle('bg-transparent', !active);
+          t.classList.toggle('text-light-on-surface', !active);
+        });
+      }
+      layerTabs.forEach((t) => t.addEventListener('click', () => selectLayer(t.getAttribute('data-layer-tab'))));
+
+      let speed = 1.0;
+      const speedReadout = document.getElementById('speed-readout');
+      const readSlowlyBtn = document.getElementById('read-slowly-btn');
+      document.getElementById('slower-btn').addEventListener('click', () => {
+        speed = Math.max(0.5, Math.round((speed - 0.1) * 10) / 10);
+        speedReadout.textContent = speed.toFixed(1) + 'x';
+      });
+      document.getElementById('faster-btn').addEventListener('click', () => {
+        speed = Math.min(2.0, Math.round((speed + 0.1) * 10) / 10);
+        speedReadout.textContent = speed.toFixed(1) + 'x';
+      });
+      readSlowlyBtn.addEventListener('click', () => {
+        const pressed = readSlowlyBtn.getAttribute('aria-pressed') === 'true';
+        readSlowlyBtn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+        readSlowlyBtn.classList.toggle('bg-light-primary', !pressed);
+        readSlowlyBtn.classList.toggle('text-light-on-primary', !pressed);
+        speed = !pressed ? 0.7 : 1.0;
+        speedReadout.textContent = speed.toFixed(1) + 'x';
+      });
+
+      const dialog = document.getElementById('shortcuts-dialog');
+      document.getElementById('open-shortcuts-btn').addEventListener('click', () => dialog.showModal());
+      document.getElementById('close-shortcuts-btn').addEventListener('click', () => dialog.close());
+
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (e.key === '1' || e.key === '2' || e.key === '3') selectLayer(e.key);
+        if (e.key === '?') {
+          if (dialog.open) dialog.close();
+          else dialog.showModal();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

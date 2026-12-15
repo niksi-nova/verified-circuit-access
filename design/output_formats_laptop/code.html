@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuit Reader — Output Formats</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#7A2513',
+        'on-accent': '#FFFFFF',
+        'teal-trace': '#004D67',
+        'on-teal-trace': '#FFFFFF',
+        'success': '#14574A',
+        'on-success': '#FFFFFF',
+        'warning': '#7A4B00',
+        'on-warning': '#FFFFFF',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'hc-bg': '#000000',
+        'hc-surface': '#0F0F0F',
+        'hc-text': '#FFFFFF',
+        'hc-accent': '#FFD400',
+        'hc-on-accent': '#000000',
+        'hc-secondary': '#7FDBFF',
+        'daylight-bg': '#FFFFFF',
+        'daylight-text': '#0A1F44',
+        'daylight-accent': '#0043CE',
+        'daylight-secondary': '#3E4D6B',
+        'cream-bg': '#FAF3DD',
+        'cream-text': '#2B2B2B',
+        'cream-accent': '#14574A',
+        'cream-secondary': '#54472F',
+        'light-primary': '#7A2513',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F9E6E1',
+        'light-on-primary-container': '#3D0600',
+        'light-secondary': '#004D67',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2F3FF',
+        'light-on-secondary-container': '#001E2B',
+        'light-background': '#F4EFE6',
+        'light-on-background': '#1C1A17',
+        'light-surface': '#F4EFE6',
+        'light-surface-container-low': '#FAF6EE',
+        'light-surface-container': '#EFE8DC',
+        'light-surface-container-high': '#E5DDD0',
+        'light-on-surface': '#1C1A17',
+        'light-on-surface-variant': '#4A453D',
+        'light-outline': '#5A554C',
+        'light-outline-variant': '#C9C0B3',
+        'dark-primary': '#E27D5F',
+        'dark-on-primary': '#14120F',
+        'dark-primary-container': '#4F241A',
+        'dark-on-primary-container': '#FFDAD3',
+        'dark-secondary': '#7FDBFF',
+        'dark-on-secondary': '#001E2B',
+        'dark-secondary-container': '#003548',
+        'dark-on-secondary-container': '#C2E8FF',
+        'dark-background': '#14120F',
+        'dark-on-background': '#F1EADB',
+        'dark-surface': '#14120F',
+        'dark-surface-container-low': '#1D1A15',
+        'dark-surface-container': '#26221C',
+        'dark-surface-container-high': '#322D25',
+        'dark-on-surface': '#F1EADB',
+        'dark-on-surface-variant': '#BDB5A5',
+        'dark-outline': '#969086',
+        'dark-outline-variant': '#4B463E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '4px',
+        'full': '4px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"STIX Two Text"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['22px', { lineHeight: '35px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['20px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;family=STIX+Two+Text:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .font-kannada { font-family: "Noto Sans Kannada", "Atkinson Hyperlegible", sans-serif; }
+    .circuit-bg {
+      background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%235A554C' stroke-width='1.5' stroke-opacity='0.12'%3E%3Cpath d='M0 40h48v40h64v-40h48'/%3E%3Cpath d='M48 120h64v40'/%3E%3Cpath d='M0 120h24v-24'/%3E%3Ccircle cx='48' cy='40' r='3' fill='%235A554C' fill-opacity='0.16'/%3E%3Ccircle cx='112' cy='80' r='3' fill='%235A554C' fill-opacity='0.16'/%3E%3Ccircle cx='48' cy='120' r='3' fill='%235A554C' fill-opacity='0.16'/%3E%3Ccircle cx='112' cy='120' r='3' fill='%235A554C' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body text-body-md antialiased circuit-bg">
+  <div class="min-h-[1024px] flex flex-col justify-between max-w-[1320px] mx-auto px-lg py-md gap-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-md focus:left-md focus:z-50 focus:min-h-[48px] focus:px-md focus:py-sm focus:rounded focus:bg-light-primary focus:text-light-on-primary focus:outline focus:outline-[3px] focus:outline-light-on-background focus:outline-offset-[3px] font-body text-label-lg">
+      Skip to main content
+    </a>
+
+    <!-- TOP HEADER -->
+    <header class="flex items-center justify-between gap-md px-lg py-sm rounded bg-light-surface-container-low/95 backdrop-blur-md border-2 border-light-outline">
+      <div class="flex items-center gap-md min-w-0">
+        <a href="../listener/Listener.html" class="inline-flex items-center gap-xs min-h-[48px] px-md rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px] shrink-0">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+            <path d="M15 6l-6 6 6 6"></path>
+          </svg>
+          <span data-design-text-token="label-md" data-i18n="backListener">Listener</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-background truncate" data-i18n="pageTitle">
+          Output formats
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <button id="open-shortcuts-dialog-btn" type="button" class="inline-flex items-center gap-xs min-h-[48px] px-md rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">?</span>
+          <span data-design-text-token="label-md" data-i18n="shortcutsBtn">Shortcuts dialog</span>
+        </button>
+
+        <div role="group" aria-label="Language" class="inline-flex rounded bg-light-surface-container border-2 border-light-outline p-xs gap-xs">
+          <button type="button" data-lang-btn="en" aria-pressed="true" class="min-h-[48px] min-w-[48px] px-sm rounded bg-light-primary text-light-on-primary font-body text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+            <span data-design-text-token="label-md">EN</span>
+          </button>
+          <button type="button" data-lang-btn="kn" aria-pressed="false" class="min-h-[48px] min-w-[48px] px-sm rounded bg-transparent text-light-on-surface font-kannada text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+            <span data-design-text-token="label-md">ಕನ್ನಡ</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT: LEFT OUTPUT FORMATS + RIGHT SHORTCUTS TABLE -->
+    <main id="main-content" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-md items-stretch">
+
+      <!-- LEFT: 4 OUTPUT FORMATS (7 cols) -->
+      <section aria-label="Available output formats" class="lg:col-span-7 flex flex-col justify-between rounded bg-light-surface-container-low/95 backdrop-blur-md border-2 border-light-outline p-lg gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-background" data-i18n="formatsHeading">
+            Series Bulb &amp; Resistors — Outputs
+          </h2>
+          <span id="format-status" aria-live="polite" data-design-text-token="label-md" class="font-body text-label-md text-light-secondary">
+            Preview ready
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md flex-1">
+          <!-- 1. TEXT -->
+          <article class="flex flex-col justify-between gap-sm p-md rounded bg-light-background border-2 border-light-outline">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <h3 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-background">Text</h3>
+                <span data-component-id="badge-confirmed" data-component-type="badge" data-component-variant="confirmed" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-light-secondary-container text-light-on-secondary-container border-2 border-light-secondary font-body text-label-md">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+                    <path d="M5 12l5 5L20 7"></path>
+                  </svg>
+                  <span data-design-text-token="label-md">Available</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Plain-language circuit summary, terminal map, and tour steps.
+              </p>
+            </div>
+            <button type="button" data-preview-fmt="text" class="min-h-[48px] px-md rounded bg-light-primary text-light-on-primary border-2 border-light-primary font-body text-label-md hover:bg-light-on-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+              <span data-design-text-token="label-md">Preview text</span>
+            </button>
+          </article>
+
+          <!-- 2. BRAILLE FILE (.brf) -->
+          <article class="flex flex-col justify-between gap-sm p-md rounded bg-light-background border-2 border-light-outline">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <h3 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-background">Braille file (.brf)</h3>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container border-2 border-light-primary font-body text-label-md shrink-0 whitespace-nowrap">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+                    <path d="M12 8v5M12 17h.01"></path>
+                  </svg>
+                  <span data-design-text-token="label-md">Not proofread</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                40-cell formatted text — not proofread by a braille reader.
+              </p>
+            </div>
+            <button type="button" data-preview-fmt="brf" class="min-h-[48px] px-md rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+              <span data-design-text-token="label-md">Preview .brf</span>
+            </button>
+          </article>
+
+          <!-- 3. RAISED DIAGRAM (SVG) -->
+          <article class="flex flex-col justify-between gap-sm p-md rounded bg-light-background border-2 border-light-outline">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <h3 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-background">Raised diagram (SVG)</h3>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container border-2 border-light-primary font-body text-label-md shrink-0 whitespace-nowrap">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+                    <path d="M12 8v5M12 17h.01"></path>
+                  </svg>
+                  <span data-design-text-token="label-md">Not checked</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Thick-line swell-paper SVG — not checked by a tactile-graphics expert.
+              </p>
+            </div>
+            <button type="button" data-preview-fmt="svg" class="min-h-[48px] px-md rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+              <span data-design-text-token="label-md">Preview SVG</span>
+            </button>
+          </article>
+
+          <!-- 4. CALCULATION -->
+          <article class="flex flex-col justify-between gap-sm p-md rounded bg-light-background border-2 border-light-outline">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <h3 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-background">Calculation</h3>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md shrink-0 whitespace-nowrap">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+                    <path d="M4 20h16M7 14l4-4 3 3 5-6"></path>
+                  </svg>
+                  <span data-design-text-token="label-md">Teacher values</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Step-by-step Ohm&#39;s law working using values entered by the teacher.
+              </p>
+            </div>
+            <button type="button" data-preview-fmt="calc" class="min-h-[48px] px-md rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+              <span data-design-text-token="label-md">Preview steps</span>
+            </button>
+          </article>
+        </div>
+
+        <!-- LIVE FORMAT PREVIEW STRIP -->
+        <div class="p-md rounded bg-light-surface-container border-2 border-light-outline-variant">
+          <p id="format-preview-label" data-design-text-token="label-md" class="font-body text-label-md text-light-primary">
+            Text preview (Available)
+          </p>
+          <p id="format-preview-body" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-background">
+            B1 (6V) + -&gt; SW1 -&gt; R1 (10 ohm) -&gt; A1 -&gt; B1 -. V1 across R1.
+          </p>
+        </div>
+      </section>
+
+      <!-- RIGHT: ACCESSIBLE KEYBOARD SHORTCUTS TABLE (5 cols) -->
+      <section aria-label="Keyboard shortcuts" class="lg:col-span-5 flex flex-col justify-between rounded bg-light-surface-container-low/95 backdrop-blur-md border-2 border-light-outline p-lg gap-md">
+        <div class="flex items-center justify-between gap-sm border-b-2 border-light-outline-variant pb-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-background" data-i18n="shortcutsHeading">
+            Keyboard shortcuts
+          </h2>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">
+            Accessible table
+          </span>
+        </div>
+
+        <table class="w-full text-left border-collapse">
+          <caption class="sr-only">Circuit Reader keyboard shortcuts</caption>
+          <thead>
+            <tr class="border-b-2 border-light-outline">
+              <th scope="col" class="py-sm pr-md font-body text-label-md text-light-on-surface">Key</th>
+              <th scope="col" class="py-sm font-body text-label-md text-light-on-surface">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y-2 divide-light-outline-variant">
+            <tr>
+              <td class="py-sm pr-md"><kbd class="px-sm py-xs rounded bg-light-background border-2 border-light-outline font-mono text-mono-md">Space</kbd></td>
+              <td class="py-sm font-body text-body-md text-light-on-background">Play or pause reading</td>
+            </tr>
+            <tr>
+              <td class="py-sm pr-md"><kbd class="px-sm py-xs rounded bg-light-background border-2 border-light-outline font-mono text-mono-md">1 / 2 / 3</kbd></td>
+              <td class="py-sm font-body text-body-md text-light-on-background">Switch layer (Big picture, Main blocks, Every part)</td>
+            </tr>
+            <tr>
+              <td class="py-sm pr-md"><kbd class="inline-block whitespace-nowrap px-sm py-xs rounded bg-light-background border-2 border-light-outline font-mono text-mono-md">Left / Right</kbd></td>
+              <td class="py-sm font-body text-body-md text-light-on-background">Previous or next sentence</td>
+            </tr>
+            <tr>
+              <td class="py-sm pr-md"><kbd class="px-sm py-xs rounded bg-light-background border-2 border-light-outline font-mono text-mono-md">R</kbd></td>
+              <td class="py-sm font-body text-body-md text-light-on-background">Repeat current sentence</td>
+            </tr>
+            <tr>
+              <td class="py-sm pr-md"><kbd class="px-sm py-xs rounded bg-light-background border-2 border-light-outline font-mono text-mono-md">[ / ]</kbd></td>
+              <td class="py-sm font-body text-body-md text-light-on-background">Slower or faster voice</td>
+            </tr>
+            <tr>
+              <td class="py-sm pr-md"><kbd class="px-sm py-xs rounded bg-light-background border-2 border-light-outline font-mono text-mono-md">W</kbd></td>
+              <td class="py-sm font-body text-body-md text-light-on-background">Follow this wire / Where am I</td>
+            </tr>
+            <tr>
+              <td class="py-sm pr-md"><kbd class="px-sm py-xs rounded bg-light-background border-2 border-light-outline font-mono text-mono-md">?</kbd></td>
+              <td class="py-sm font-body text-body-md text-light-on-background">Open shortcuts dialog</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Use the canvas Export toolbar for final file downloads.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- ACCESSIBLE KEYBOARD SHORTCUTS HELP DIALOG -->
+  <dialog id="shortcuts-dialog" aria-labelledby="shortcuts-dialog-title" class="p-lg rounded bg-light-surface-container-low text-light-on-background border-2 border-light-outline max-w-xl w-full backdrop:bg-light-on-background/60">
+    <div class="flex items-center justify-between gap-md pb-sm border-b-2 border-light-outline-variant mb-md">
+      <h2 id="shortcuts-dialog-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-background">
+        Keyboard shortcuts
+      </h2>
+      <button id="close-shortcuts-dialog-btn" type="button" class="min-h-[48px] px-md rounded bg-light-primary text-light-on-primary font-body text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+        <span data-design-text-token="label-md">Close</span>
+      </button>
+    </div>
+    <table class="w-full text-left border-collapse">
+      <caption class="sr-only">Keyboard shortcuts reference</caption>
+      <thead>
+        <tr class="border-b-2 border-light-outline">
+          <th scope="col" class="py-sm pr-md font-body text-label-md">Key</th>
+          <th scope="col" class="py-sm font-body text-label-md">Action</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y-2 divide-light-outline-variant">
+        <tr><td class="py-sm pr-md font-mono text-mono-md">Space</td><td class="py-sm font-body text-body-md">Play or pause reading</td></tr>
+        <tr><td class="py-sm pr-md font-mono text-mono-md">1 / 2 / 3</td><td class="py-sm font-body text-body-md">Switch circuit detail layer</td></tr>
+        <tr><td class="py-sm pr-md font-mono text-mono-md">Left / Right</td><td class="py-sm font-body text-body-md">Previous or next sentence</td></tr>
+        <tr><td class="py-sm pr-md font-mono text-mono-md">R</td><td class="py-sm font-body text-body-md">Repeat current sentence</td></tr>
+        <tr><td class="py-sm pr-md font-mono text-mono-md">[ / ]</td><td class="py-sm font-body text-body-md">Slower or faster voice</td></tr>
+        <tr><td class="py-sm pr-md font-mono text-mono-md">W</td><td class="py-sm font-body text-body-md">Follow this wire / Where am I</td></tr>
+        <tr><td class="py-sm pr-md font-mono text-mono-md">?</td><td class="py-sm font-body text-body-md">Open or close this dialog</td></tr>
+      </tbody>
+    </table>
+  </dialog>
+
+  <script>
+    (function () {
+      const previewLabel = document.getElementById('format-preview-label');
+      const previewBody = document.getElementById('format-preview-body');
+      const statusEl = document.getElementById('format-status');
+      const previews = {
+        text: ['Text preview (Available)', 'B1 (6V) + -> SW1 -> R1 (10 ohm) -> A1 -> B1 -. V1 across R1.'],
+        brf: ['Braille .brf preview (Not proofread by a braille reader)', ',SERIES ,BULB & ,RESISTORS #F,V + -> ,SW#A -> ,R#A #AJ OHM'],
+        svg: ['Raised diagram SVG preview (Not checked by a tactile-graphics expert)', '<svg viewBox="0 0 400 260" stroke-width="4"> ... B1, SW1, R1, A1, V1 ... </svg>'],
+        calc: ['Calculation preview (Values entered by the teacher)', 'V = 6 V, R1 = 10 ohm, R2 = 5 ohm -> R_total = 15 ohm, I = 6 / 15 = 0.4 A.']
+      };
+
+      document.querySelectorAll('[data-preview-fmt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = previews[btn.dataset.previewFmt];
+          if (item) {
+            previewLabel.textContent = item[0];
+            previewBody.textContent = item[1];
+            statusEl.textContent = 'Showing ' + btn.dataset.previewFmt.toUpperCase();
+          }
+        });
+      });
+
+      const dialog = document.getElementById('shortcuts-dialog');
+      document.getElementById('open-shortcuts-dialog-btn').addEventListener('click', () => dialog.showModal());
+      document.getElementById('close-shortcuts-dialog-btn').addEventListener('click', () => dialog.close());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '?' && !dialog.open) dialog.showModal();
+      });
+
+      const langBtns = document.querySelectorAll('[data-lang-btn]');
+      const i18n = {
+        en: { backListener: 'Listener', pageTitle: 'Output formats', shortcutsBtn: 'Shortcuts dialog', formatsHeading: 'Series Bulb & Resistors — Outputs', shortcutsHeading: 'Keyboard shortcuts' },
+        kn: { backListener: 'ಆಲಿಸುವ ಪರದೆ', pageTitle: 'ಔಟ್‌ಪುಟ್ ಸ್ವರೂಪಗಳು', shortcutsBtn: 'ಶಾರ್ಟ್‌ಕಟ್ ಸಂವಾದ', formatsHeading: 'ಸರಣಿ ಬಲ್ಬ್ ಮತ್ತು ರೆಸಿಸ್ಟರ್‌ಗಳು — ಔಟ್‌ಪುಟ್', shortcutsHeading: 'ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು' }
+      };
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (i18n[lang] && i18n[lang][k]) el.textContent = i18n[lang][k];
+        });
+        langBtns.forEach((b) => {
+          const active = b.dataset.langBtn === lang;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.className = active
+            ? 'min-h-[48px] min-w-[48px] px-sm rounded bg-light-primary text-light-on-primary font-body text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]'
+            : 'min-h-[48px] min-w-[48px] px-sm rounded bg-transparent text-light-on-surface font-kannada text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]';
+        });
+      }
+      langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.langBtn)));
+    })();
+  </script>
+
+
+</body></html>

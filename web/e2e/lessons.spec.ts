@@ -68,6 +68,10 @@ for (const theme of THEMES) {
           await expect(page.getByRole("tab", { name: "Main blocks" })).toHaveAttribute("data-state", "active");
           await page.getByRole("tab", { name: "Every part" }).click();
           await expect(page.getByRole("tab", { name: "Every part" })).toHaveAttribute("data-state", "active");
+          // Measure the settled tab colors, rather than an intermediate animation frame.
+          await page.getByRole("tablist", { name: "Explanation layer" }).evaluate(async (tabs) => {
+            await Promise.all(tabs.getAnimations({ subtree: true }).map((animation) => animation.finished));
+          });
           await expectAccessible(page);
         });
       }
@@ -92,4 +96,70 @@ test("the student lesson screen never shows figure_issues text", async ({ page }
   const text = await page.locator("body").innerText();
   expect(text).not.toContain("Current arrows and the ammeter's");
   expect(text).not.toContain("compilation item");
+});
+
+
+test("all 20 lessons display their extracted circuit diagrams", async ({ page }) => {
+  const { getAllLessons } = await import("../lib/lessons/data");
+  const lessons = getAllLessons();
+  expect(lessons).toHaveLength(20);
+  for (const lesson of lessons) {
+    await page.goto(`/lessons/${lesson.id}`);
+    const diagram = page.locator(`img[src="/figures/${lesson.id}.png"]`);
+    await expect(diagram).toBeVisible();
+    await expect(diagram).toHaveAttribute("src", `/figures/${lesson.id}.png`);
+    await expect.poll(() => diagram.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(1000);
+  }
+});
+
+
+test("lesson read aloud uses speech, advances, and pauses without loading media files", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.clock.install();
+  await page.addInitScript(() => {
+    // A missing/unsupported media source must never be used for lesson text.
+    Object.defineProperty(window, "Audio", { configurable: true, value: class {
+      constructor() { throw new DOMException("Unsupported media", "NotSupportedError"); }
+    } });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", { configurable: true, value: class {
+      text: string;
+      constructor(text: string) { this.text = text; }
+    } });
+    let current: SpeechSynthesisUtterance | null = null;
+    let paused = false;
+    const voice = { lang: "en-US", name: "English", default: true, localService: true, voiceURI: "test" };
+    Object.defineProperty(window, "speechSynthesis", { configurable: true, value: {
+      getVoices: () => [voice],
+      speak: (utterance: SpeechSynthesisUtterance) => {
+        current = utterance;
+        document.documentElement.dataset.narration = utterance.text;
+        utterance.onstart?.(new Event("start") as SpeechSynthesisEvent);
+      },
+      cancel: () => { current = null; },
+      pause: () => { paused = true; },
+      resume: () => { paused = false; },
+      get paused() { return paused; },
+    } });
+    window.addEventListener("finish-lesson-speech", () => {
+      current?.onend?.(new Event("end") as SpeechSynthesisEvent);
+    });
+  });
+  await page.goto("/lessons/easy-01-basic-closed-circuit");
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  const speaking = page.getByRole("region", { name: "Now speaking" }).getByRole("status");
+  const firstText = await speaking.innerText();
+  await expect(page.locator("html")).toHaveAttribute("data-narration", firstText);
+  await page.evaluate(() => window.dispatchEvent(new Event("finish-lesson-speech")));
+  await page.clock.runFor(2500);
+  await expect(speaking).not.toHaveText(firstText);
+  await expect(page.locator("html")).toHaveAttribute("data-narration", (await speaking.innerText()));
+  const secondText = await speaking.innerText();
+  await page.evaluate(() => window.dispatchEvent(new Event("finish-lesson-speech")));
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
+  await page.clock.runFor(5000);
+  await expect(speaking).toHaveText(secondText);
+  await page.getByRole("button", { name: "Resume", exact: true }).click();
+  await expect(speaking).not.toHaveText(secondText);
+  expect(errors).toEqual([]);
 });

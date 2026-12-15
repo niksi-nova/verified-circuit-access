@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuit Reader — Home (Braille Press)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#7A2513',
+        'on-accent': '#FFFFFF',
+        'teal-trace': '#004D67',
+        'on-teal-trace': '#FFFFFF',
+        'success': '#14574A',
+        'on-success': '#FFFFFF',
+        'warning': '#7A4B00',
+        'on-warning': '#FFFFFF',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'hc-bg': '#000000',
+        'hc-surface': '#0F0F0F',
+        'hc-text': '#FFFFFF',
+        'hc-accent': '#FFD400',
+        'hc-on-accent': '#000000',
+        'hc-secondary': '#7FDBFF',
+        'daylight-bg': '#FFFFFF',
+        'daylight-text': '#0A1F44',
+        'daylight-accent': '#0043CE',
+        'daylight-secondary': '#3E4D6B',
+        'cream-bg': '#FAF3DD',
+        'cream-text': '#2B2B2B',
+        'cream-accent': '#14574A',
+        'cream-secondary': '#54472F',
+        'light-primary': '#7A2513',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F9E6E1',
+        'light-on-primary-container': '#3D0600',
+        'light-secondary': '#004D67',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2F3FF',
+        'light-on-secondary-container': '#001E2B',
+        'light-background': '#F4EFE6',
+        'light-on-background': '#1C1A17',
+        'light-surface': '#F4EFE6',
+        'light-surface-container-low': '#FAF6EE',
+        'light-surface-container': '#EFE8DC',
+        'light-surface-container-high': '#E5DDD0',
+        'light-on-surface': '#1C1A17',
+        'light-on-surface-variant': '#4A453D',
+        'light-outline': '#5A554C',
+        'light-outline-variant': '#C9C0B3',
+        'dark-primary': '#E27D5F',
+        'dark-on-primary': '#14120F',
+        'dark-primary-container': '#4F241A',
+        'dark-on-primary-container': '#FFDAD3',
+        'dark-secondary': '#7FDBFF',
+        'dark-on-secondary': '#001E2B',
+        'dark-secondary-container': '#003548',
+        'dark-on-secondary-container': '#C2E8FF',
+        'dark-background': '#14120F',
+        'dark-on-background': '#F1EADB',
+        'dark-surface': '#14120F',
+        'dark-surface-container-low': '#1D1A15',
+        'dark-surface-container': '#26221C',
+        'dark-surface-container-high': '#322D25',
+        'dark-on-surface': '#F1EADB',
+        'dark-on-surface-variant': '#BDB5A5',
+        'dark-outline': '#969086',
+        'dark-outline-variant': '#4B463E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '4px',
+        'full': '4px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"STIX Two Text"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['22px', { lineHeight: '35px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['20px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;family=STIX+Two+Text:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .font-kannada { font-family: "Noto Sans Kannada", "Atkinson Hyperlegible", sans-serif; }
+    .circuit-bg {
+      background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%235A554C' stroke-width='1.5' stroke-opacity='0.14'%3E%3Cpath d='M0 40h48v40h64v-40h48'/%3E%3Cpath d='M48 120h64v40'/%3E%3Cpath d='M0 120h24v-24'/%3E%3Ccircle cx='48' cy='40' r='3' fill='%235A554C' fill-opacity='0.18'/%3E%3Ccircle cx='112' cy='80' r='3' fill='%235A554C' fill-opacity='0.18'/%3E%3Ccircle cx='48' cy='120' r='3' fill='%235A554C' fill-opacity='0.18'/%3E%3Ccircle cx='112' cy='120' r='3' fill='%235A554C' fill-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body text-body-md antialiased circuit-bg">
+  <div class="min-h-[1024px] flex flex-col justify-between max-w-6xl mx-auto px-xl py-lg gap-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-md focus:left-md focus:z-50 focus:min-h-[48px] focus:px-md focus:py-sm focus:rounded focus:bg-light-primary focus:text-light-on-primary focus:outline focus:outline-[3px] focus:outline-light-on-background focus:outline-offset-[3px] font-body text-label-lg">
+      Skip to main content
+    </a>
+
+    <!-- Top Header: Brand mark, Language switch, Theme switch -->
+    <header class="flex flex-wrap items-center justify-between gap-md px-lg py-md rounded bg-light-surface-container-low/90 backdrop-blur-md border-2 border-light-outline">
+      <div class="flex items-center gap-md">
+        <!-- Braille cell motif (2x3 dot grid) -->
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" class="text-light-primary shrink-0">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2"></rect>
+          <circle cx="11" cy="8.5" r="2.3" fill="currentColor"></circle>
+          <circle cx="21" cy="8.5" r="2.3" fill="currentColor"></circle>
+          <circle cx="11" cy="16" r="2.3" fill="currentColor"></circle>
+          <circle cx="21" cy="16" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          <circle cx="11" cy="23.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          <circle cx="21" cy="23.5" r="2.3" fill="currentColor"></circle>
+        </svg>
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface" data-i18n="brand">
+          Circuit Reader
+        </span>
+      </div>
+
+      <nav aria-label="Display preferences" class="flex flex-wrap items-center gap-md min-w-0 max-w-full">
+        <!-- Language switch -->
+        <div role="group" aria-label="Language" class="inline-flex rounded bg-light-surface-container border-2 border-light-outline p-xs gap-xs max-w-full">
+          <button type="button" data-lang-btn="en" aria-pressed="true" class="min-h-[48px] min-w-[48px] px-md rounded bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+            <span data-design-text-token="label-md">English</span>
+          </button>
+          <button type="button" data-lang-btn="kn" aria-pressed="false" class="min-h-[48px] min-w-[48px] px-md rounded bg-transparent text-light-on-surface font-kannada text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+            <span data-design-text-token="label-md">ಕನ್ನಡ</span>
+          </button>
+        </div>
+
+        <!-- Theme switch -->
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-sm min-w-0 max-w-full">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface" data-i18n="themeLabel">Theme</span>
+          <select id="theme-select" class="min-h-[48px] min-w-0 max-w-full px-md py-sm rounded bg-light-surface-container-low text-light-on-surface border-2 border-light-outline font-body text-body-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+            <option value="braille-press" selected>A. Braille Press</option>
+            <option value="night-press">B. Night Press</option>
+            <option value="yellow-black">C. Yellow on Black</option>
+            <option value="blue-daylight">D. Blue Daylight</option>
+            <option value="calm-cream">E. Calm Cream</option>
+          </select>
+        </label>
+      </nav>
+    </header>
+
+    <!-- Main single-viewport workspace -->
+    <main id="main-content" class="flex-1 flex flex-col justify-center gap-xl">
+      <section aria-labelledby="home-heading" class="flex flex-col gap-sm max-w-prose">
+        <h1 id="home-heading" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-background text-balance" data-i18n="title">
+          Circuit Reader
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-i18n="subtitle">
+          Understand textbook circuit diagrams through spoken audio, braille-ready text, and tactile guides.
+        </p>
+        <!-- Circuit-trace divider -->
+        <div aria-hidden="true" class="flex items-center gap-sm pt-xs text-light-outline">
+          <span class="w-sm h-sm rounded-sm bg-light-primary"></span>
+          <span class="border-t-2 border-light-outline w-24"></span>
+          <span class="w-sm h-sm rounded-sm border-2 border-light-outline"></span>
+          <span class="border-t-2 border-light-outline-variant flex-1 max-w-xs"></span>
+        </div>
+      </section>
+
+      <!-- Three primary destination buttons: 3 columns on laptop, stacked on phone -->
+      <nav aria-label="Primary destinations" class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+        <!-- 1. Listen to a circuit (Student) -->
+        <a href="#listen" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col justify-between gap-md h-full min-h-[48px] p-lg rounded bg-light-surface-container-low/90 backdrop-blur-md text-light-on-surface border-2 border-light-outline transition-colors duration-state-change ease-state-change hover:bg-light-surface-container hover:border-light-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex items-center justify-center w-2xl h-2xl rounded bg-light-primary text-light-on-primary border-2 border-light-primary shrink-0">
+              <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+                <path d="M4 13v-2a8 8 0 0 1 16 0v2"></path>
+                <rect x="3" y="13" width="4" height="7" rx="1"></rect>
+                <rect x="17" y="13" width="4" height="7" rx="1"></rect>
+              </svg>
+            </div>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-primary px-sm py-xs rounded border border-light-primary bg-light-primary-container" data-i18n="studentTag">
+              Student
+            </span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface" data-i18n="listenTitle">
+              Explain or draw a circuit
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" data-i18n="listenDesc">
+              Explore school and undergrad circuits with spoken layers and braille text.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant text-light-primary">
+            <span data-design-text-token="label-md" class="font-body text-label-md" data-i18n="openAction">Open</span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+              <path d="M5 12h13"></path>
+              <path d="M13 6l6 6-6 6"></path>
+            </svg>
+          </div>
+        </a>
+
+        <!-- 2. Teacher desk (Upload and review) -->
+        <a href="#teacher-desk" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col justify-between gap-md h-full min-h-[48px] p-lg rounded bg-light-surface-container-low/90 backdrop-blur-md text-light-on-surface border-2 border-light-outline transition-colors duration-state-change ease-state-change hover:bg-light-surface-container hover:border-light-secondary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-secondary focus-visible:outline-offset-[3px]">
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex items-center justify-center w-2xl h-2xl rounded bg-light-secondary text-light-on-secondary border-2 border-light-secondary shrink-0">
+              <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+                <rect x="4" y="4" width="16" height="16" rx="1"></rect>
+                <path d="M8 12l3 3 5-6"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-secondary px-sm py-xs rounded border border-light-secondary bg-light-secondary-container" data-i18n="teacherTag">
+              Teacher
+            </span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface" data-i18n="teacherTitle">
+              Teacher desk
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" data-i18n="teacherDesc">
+              Upload textbook figures, check flagged parts, and confirm.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant text-light-secondary">
+            <span data-design-text-token="label-md" class="font-body text-label-md" data-i18n="openAction">Open</span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+              <path d="M5 12h13"></path>
+              <path d="M13 6l6 6-6 6"></path>
+            </svg>
+          </div>
+        </a>
+
+        <!-- 3. Settings -->
+        <a href="#settings" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col justify-between gap-md h-full min-h-[48px] p-lg rounded bg-light-surface-container-low/90 backdrop-blur-md text-light-on-surface border-2 border-light-outline transition-colors duration-state-change ease-state-change hover:bg-light-surface-container hover:border-light-on-background focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex items-center justify-center w-2xl h-2xl rounded bg-light-surface-container-high text-light-on-surface border-2 border-light-outline shrink-0">
+              <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+                <path d="M4 7h16"></path>
+                <circle cx="9" cy="7" r="2.5" fill="currentColor"></circle>
+                <path d="M4 17h16"></path>
+                <circle cx="15" cy="17" r="2.5" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant px-sm py-xs rounded border border-light-outline bg-light-surface-container" data-i18n="settingsTag">
+              Preferences
+            </span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface" data-i18n="settingsTitle">
+              Settings
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" data-i18n="settingsDesc">
+              Adjust text size, spacing, Dyslexia mode, and colour theme.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant text-light-on-surface">
+            <span data-design-text-token="label-md" class="font-body text-label-md" data-i18n="openAction">Open</span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+              <path d="M5 12h13"></path>
+              <path d="M13 6l6 6-6 6"></path>
+            </svg>
+          </div>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const copy = {
+        en: {
+          brand: "Circuit Reader",
+          themeLabel: "Theme",
+          title: "Circuit Reader",
+          subtitle: "Understand textbook circuit diagrams through spoken audio, braille-ready text, and tactile guides.",
+          studentTag: "Student",
+          listenTitle: "Explain or draw a circuit",
+          listenDesc: "Explore school and undergrad circuits with spoken layers and braille text.",
+          teacherTag: "Teacher",
+          teacherTitle: "Teacher desk",
+          teacherDesc: "Upload textbook figures, check flagged parts, and confirm.",
+          settingsTag: "Preferences",
+          settingsTitle: "Settings",
+          settingsDesc: "Adjust text size, spacing, Dyslexia mode, and colour theme.",
+          openAction: "Open"
+        },
+        kn: {
+          brand: "ಸರ್ಕ್ಯೂಟ್ ರೀಡರ್",
+          themeLabel: "ಥೀಮ್",
+          title: "ಸರ್ಕ್ಯೂಟ್ ರೀಡರ್",
+          subtitle: "ಪಠ್ಯಪುಸ್ತಕದ ವಿದ್ಯುತ್ ಮಂಡಲ ಚಿತ್ರಗಳನ್ನು ಧ್ವನಿ, ಬ್ರೈಲ್ ಪಠ್ಯ ಮತ್ತು ಸ್ಪರ್ಶ ಮಾರ್ಗದರ್ಶಿಗಳ ಮೂಲಕ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ.",
+          studentTag: "ವಿದ್ಯಾರ್ಥಿ",
+          listenTitle: "ಮಂಡಲವನ್ನು ವಿವರಿಸಿ / ಚಿತ್ರಿಸಿ",
+          listenDesc: "ಶಾಲಾ ಮತ್ತು ಪದವಿ ಮಂಡಲಗಳನ್ನು ಧ್ವನಿ ಪದರಗಳು ಮತ್ತು ಬ್ರೈಲ್ ಪಠ್ಯದೊಂದಿಗೆ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ.",
+          teacherTag: "ಶಿಕ್ಷಕರು",
+          teacherTitle: "ಶಿಕ್ಷಕರ ಮೇಜು",
+          teacherDesc: "ಪಠ್ಯಪುಸ್ತಕದ ಚಿತ್ರಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ, ಗುರುತಿಸಿದ ಭಾಗಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ದೃಢೀಕರಿಸಿ.",
+          settingsTag: "ಆದ್ಯತೆಗಳು",
+          settingsTitle: "ಸಿದ್ಧತೆಗಳು",
+          settingsDesc: "ಅಕ್ಷರ ಗಾತ್ರ, ಅಂತರ, ಡಿಸ್ಲೆಕ್ಸಿಯಾ ಮೋಡ್ ಮತ್ತು ಬಣ್ಣದ ಥೀಮ್ ಬದಲಿಸಿ.",
+          openAction: "ತೆರೆಯಿರಿ"
+        }
+      };
+
+      const langButtons = document.querySelectorAll('[data-lang-btn]');
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-lang-btn');
+          document.documentElement.lang = lang;
+          document.body.classList.toggle('font-kannada', lang === 'kn');
+          langButtons.forEach((b) => {
+            const active = b.getAttribute('data-lang-btn') === lang;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-transparent', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+          });
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (copy[lang][key]) el.textContent = copy[lang][key];
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

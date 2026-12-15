@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuit Reader — Add a Circuit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#7A2513',
+        'on-accent': '#FFFFFF',
+        'teal-trace': '#004D67',
+        'on-teal-trace': '#FFFFFF',
+        'success': '#14574A',
+        'on-success': '#FFFFFF',
+        'warning': '#7A4B00',
+        'on-warning': '#FFFFFF',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'hc-bg': '#000000',
+        'hc-surface': '#0F0F0F',
+        'hc-text': '#FFFFFF',
+        'hc-accent': '#FFD400',
+        'hc-on-accent': '#000000',
+        'hc-secondary': '#7FDBFF',
+        'daylight-bg': '#FFFFFF',
+        'daylight-text': '#0A1F44',
+        'daylight-accent': '#0043CE',
+        'daylight-secondary': '#3E4D6B',
+        'cream-bg': '#FAF3DD',
+        'cream-text': '#2B2B2B',
+        'cream-accent': '#14574A',
+        'cream-secondary': '#54472F',
+        'light-primary': '#7A2513',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F9E6E1',
+        'light-on-primary-container': '#3D0600',
+        'light-secondary': '#004D67',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2F3FF',
+        'light-on-secondary-container': '#001E2B',
+        'light-background': '#F4EFE6',
+        'light-on-background': '#1C1A17',
+        'light-surface': '#F4EFE6',
+        'light-surface-container-low': '#FAF6EE',
+        'light-surface-container': '#EFE8DC',
+        'light-surface-container-high': '#E5DDD0',
+        'light-on-surface': '#1C1A17',
+        'light-on-surface-variant': '#4A453D',
+        'light-outline': '#5A554C',
+        'light-outline-variant': '#C9C0B3',
+        'dark-primary': '#E27D5F',
+        'dark-on-primary': '#14120F',
+        'dark-primary-container': '#4F241A',
+        'dark-on-primary-container': '#FFDAD3',
+        'dark-secondary': '#7FDBFF',
+        'dark-on-secondary': '#001E2B',
+        'dark-secondary-container': '#003548',
+        'dark-on-secondary-container': '#C2E8FF',
+        'dark-background': '#14120F',
+        'dark-on-background': '#F1EADB',
+        'dark-surface': '#14120F',
+        'dark-surface-container-low': '#1D1A15',
+        'dark-surface-container': '#26221C',
+        'dark-surface-container-high': '#322D25',
+        'dark-on-surface': '#F1EADB',
+        'dark-on-surface-variant': '#BDB5A5',
+        'dark-outline': '#969086',
+        'dark-outline-variant': '#4B463E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '4px',
+        'full': '4px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"STIX Two Text"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['22px', { lineHeight: '35px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['20px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;family=STIX+Two+Text:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .font-kannada { font-family: "Noto Sans Kannada", "Atkinson Hyperlegible", sans-serif; }
+    .circuit-bg {
+      background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%235A554C' stroke-width='1.5' stroke-opacity='0.12'%3E%3Cpath d='M0 40h48v40h64v-40h48'/%3E%3Cpath d='M48 120h64v40'/%3E%3Cpath d='M0 120h24v-24'/%3E%3Ccircle cx='48' cy='40' r='3' fill='%235A554C' fill-opacity='0.16'/%3E%3Ccircle cx='112' cy='80' r='3' fill='%235A554C' fill-opacity='0.16'/%3E%3Ccircle cx='48' cy='120' r='3' fill='%235A554C' fill-opacity='0.16'/%3E%3Ccircle cx='112' cy='120' r='3' fill='%235A554C' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body text-body-md antialiased circuit-bg">
+  <div class="min-h-[1024px] flex flex-col justify-between max-w-[1320px] mx-auto px-lg py-lg gap-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-md focus:left-md focus:z-50 focus:min-h-[48px] focus:px-md focus:py-sm focus:rounded focus:bg-light-primary focus:text-light-on-primary focus:outline focus:outline-[3px] focus:outline-light-on-background focus:outline-offset-[3px] font-body text-label-lg">
+      Skip to main content
+    </a>
+
+    <!-- TOP HEADER -->
+    <header class="flex items-center justify-between gap-md px-lg py-sm rounded bg-light-surface-container-low/95 backdrop-blur-md border-2 border-light-outline">
+      <div class="flex items-center gap-md min-w-0">
+        <a href="../home-braille-press/HomeBraillePress.html" class="inline-flex items-center gap-xs min-h-[48px] px-md rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px] shrink-0">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+            <path d="M15 6l-6 6 6 6"></path>
+          </svg>
+          <span data-design-text-token="label-md" data-i18n="backHome">Home</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-background truncate" data-i18n="pageTitle">
+          Add a circuit
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <div role="group" aria-label="Language" class="inline-flex rounded bg-light-surface-container border-2 border-light-outline p-xs gap-xs">
+          <button type="button" data-lang-btn="en" aria-pressed="true" class="min-h-[48px] min-w-[48px] px-sm rounded bg-light-primary text-light-on-primary font-body text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+            <span data-design-text-token="label-md">EN</span>
+          </button>
+          <button type="button" data-lang-btn="kn" aria-pressed="false" class="min-h-[48px] min-w-[48px] px-sm rounded bg-transparent text-light-on-surface font-kannada text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+            <span data-design-text-token="label-md">ಕನ್ನಡ</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- STEP INDICATOR (1 Choose picture, 2 Reading it, 3 Result) -->
+    <nav aria-label="Upload steps" class="grid grid-cols-3 gap-sm p-xs rounded bg-light-surface-container-low/95 backdrop-blur-md border-2 border-light-outline">
+      <button type="button" data-step-btn="1" aria-current="step" class="flex items-center justify-center gap-sm min-h-[48px] px-md rounded bg-light-primary text-light-on-primary font-body text-label-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md">1</span>
+        <span data-design-text-token="label-lg" data-i18n="step1">Choose picture</span>
+      </button>
+      <button type="button" data-step-btn="2" class="flex items-center justify-center gap-sm min-h-[48px] px-md rounded bg-transparent text-light-on-surface font-body text-label-lg hover:bg-light-surface-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md">2</span>
+        <span data-design-text-token="label-lg" data-i18n="step2">Reading it</span>
+      </button>
+      <button type="button" data-step-btn="3" class="flex items-center justify-center gap-sm min-h-[48px] px-md rounded bg-transparent text-light-on-surface font-body text-label-lg hover:bg-light-surface-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md">3</span>
+        <span data-design-text-token="label-lg" data-i18n="step3">Result</span>
+      </button>
+    </nav>
+
+    <!-- MAIN CONTENT (Single-viewport step panels) -->
+    <main id="main-content" class="flex-1 flex flex-col justify-between rounded bg-light-surface-container-low/95 backdrop-blur-md border-2 border-light-outline p-lg gap-md">
+
+      <!-- STEP 1 PANEL: Chapter selection + Choose a picture + Drop/Paste + 6 Example figures -->
+      <section id="panel-step-1" aria-label="Step 1: Choose picture" class="flex-1 flex flex-col justify-between gap-md">
+        <!-- Chapter selection + Add chapter option -->
+        <div class="flex flex-wrap items-end justify-between gap-md p-md rounded bg-light-surface-container/70 border-2 border-light-outline-variant">
+          <div class="flex flex-wrap items-end gap-md flex-1 min-w-0">
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs min-w-[280px] flex-1">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface" data-i18n="chapterLabel">Chapter</span>
+              <select id="chapter-select" class="min-h-[48px] w-full px-md py-xs rounded bg-light-background text-light-on-surface border-2 border-light-outline font-body text-body-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+                <option value="Class 10 · Science: Electricity" selected>Class 10 · Science: Electricity</option>
+                <option value="Class 12 · Current Electricity">Class 12 · Current Electricity</option>
+                <option value="Undergrad · Network Theory">Undergrad · Network Theory</option>
+                <option value="Undergrad · Basic Electrical">Undergrad · Basic Electrical</option>
+                <option value="Undergrad · Analog Circuits">Undergrad · Analog Circuits</option>
+              </select>
+            </label>
+
+            <button id="toggle-add-chapter-btn" type="button" class="min-h-[48px] px-md rounded bg-light-surface-container-low text-light-secondary border-2 border-light-secondary font-body text-label-md hover:bg-light-secondary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-secondary focus-visible:outline-offset-[3px]">
+              <span data-design-text-token="label-md" data-i18n="addChapterBtn">+ Add chapter</span>
+            </button>
+          </div>
+
+          <div id="new-chapter-row" hidden class="flex items-center gap-sm w-full lg:w-auto">
+            <input id="new-chapter-input" type="text" aria-label="New chapter name" placeholder="e.g. Class 11 · Electrostatics" class="min-h-[48px] px-md rounded bg-light-background text-light-on-background border-2 border-light-outline font-body text-body-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+            <button id="save-chapter-btn" type="button" class="min-h-[48px] px-md rounded bg-light-secondary text-light-on-secondary font-body text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+              <span data-design-text-token="label-md">Add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Big "Choose a picture" button + Drop zone + Paste -->
+        <div class="flex flex-col items-center justify-center gap-sm p-lg rounded bg-light-background border-2 border-dashed border-light-outline">
+          <div class="flex flex-wrap items-center justify-center gap-md">
+            <label for="circuit-file-input" class="inline-flex items-center gap-sm min-h-[56px] px-xl rounded bg-light-primary text-light-on-primary border-2 border-light-primary font-body text-label-lg cursor-pointer hover:bg-light-on-primary-container focus-within:outline focus-within:outline-[3px] focus-within:outline-light-on-background focus-within:outline-offset-[3px]">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+                <path d="M12 4v12"></path>
+                <path d="M7 9l5-5 5 5"></path>
+                <path d="M4 20h16"></path>
+              </svg>
+              <span data-design-text-token="label-lg" data-i18n="chooseBtn">Choose a picture</span>
+              <input id="circuit-file-input" type="file" accept="image/*" class="sr-only">
+            </label>
+
+            <button id="paste-btn" type="button" class="min-h-[56px] px-lg rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+              <span data-design-text-token="label-md" data-i18n="pasteBtn">Paste image (Ctrl+V)</span>
+            </button>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" data-i18n="dropHint">
+            Or drop a textbook photo or scan here (PNG, JPG).
+          </p>
+        </div>
+
+        <!-- Row of 6 example figures -->
+        <div class="flex flex-col gap-xs">
+          <h2 data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface" data-i18n="examplesHeading">
+            Or try one of 6 example figures:
+          </h2>
+          <div class="grid grid-cols-2 md:grid-cols-6 gap-sm">
+            <button type="button" class="example-fig-btn flex flex-col items-start justify-between gap-xs min-h-[72px] p-sm rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline text-left hover:border-light-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]" data-example="Series Bulb &amp; Resistors">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">Class 10</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Series Bulb &amp; Resistors</span>
+            </button>
+            <button type="button" class="example-fig-btn flex flex-col items-start justify-between gap-xs min-h-[72px] p-sm rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline text-left hover:border-light-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]" data-example="Ohm&#39;s Law (A1 &amp; V1)">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">Class 10</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Ohm&#39;s Law (A1 &amp; V1)</span>
+            </button>
+            <button type="button" class="example-fig-btn flex flex-col items-start justify-between gap-xs min-h-[72px] p-sm rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline text-left hover:border-light-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]" data-example="Parallel 6V Cell">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">Class 10</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Parallel 6V Cell</span>
+            </button>
+            <button type="button" class="example-fig-btn flex flex-col items-start justify-between gap-xs min-h-[72px] p-sm rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline text-left hover:border-light-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]" data-example="Wheatstone Bridge">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">Class 12</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Wheatstone Bridge</span>
+            </button>
+            <button type="button" class="example-fig-btn flex flex-col items-start justify-between gap-xs min-h-[72px] p-sm rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline text-left hover:border-light-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]" data-example="Kirchhoff Two-Loop">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">Undergrad</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Kirchhoff Two-Loop</span>
+            </button>
+            <button type="button" class="example-fig-btn flex flex-col items-start justify-between gap-xs min-h-[72px] p-sm rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline text-left hover:border-light-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]" data-example="RC Low-Pass Filter">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">Undergrad</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">RC Low-Pass Filter</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 PANEL: Real stage names with elapsed time + Cancel + Honest Error State -->
+      <section id="panel-step-2" hidden aria-label="Step 2: Reading it" class="flex-1 flex flex-col justify-between gap-md">
+        <div class="flex items-center justify-between gap-md border-b-2 border-light-outline-variant pb-sm">
+          <div class="flex items-center gap-md">
+            <!-- Braille dots filling in loader motif -->
+            <svg aria-hidden="true" width="28" height="36" viewBox="0 0 28 36" class="text-light-primary">
+              <circle cx="8" cy="7" r="3" fill="currentColor"></circle>
+              <circle cx="20" cy="7" r="3" fill="currentColor"></circle>
+              <circle cx="8" cy="18" r="3" fill="currentColor"></circle>
+              <circle cx="20" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <circle cx="8" cy="29" r="3" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <circle cx="20" cy="29" r="3" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            </svg>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Reading circuit figure
+              </h2>
+              <p id="reading-chapter-label" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">
+                Chapter: Class 10 · Science: Electricity
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <button id="simulate-error-btn" type="button" class="min-h-[48px] px-md rounded bg-light-surface-container text-light-primary border-2 border-light-primary font-body text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+              <span data-design-text-token="label-md">Preview error state</span>
+            </button>
+            <button id="cancel-read-btn" type="button" class="min-h-[48px] px-lg rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline font-body text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+              <span data-design-text-token="label-md">Cancel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Real stages with elapsed time (no fake percentages) -->
+        <ol id="stages-list" class="flex flex-col gap-sm">
+          <li class="flex items-center justify-between px-lg py-md rounded bg-light-background border-2 border-success">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">1. Detecting wires &amp; junctions</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-success">Done · 1.4s</span>
+          </li>
+          <li class="flex items-center justify-between px-lg py-md rounded bg-light-primary-container/40 border-2 border-light-primary">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary">2. Matching NCERT / IEC symbols</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary">Elapsed · 2.1s</span>
+          </li>
+          <li class="flex items-center justify-between px-lg py-md rounded bg-light-surface-container border-2 border-light-outline-variant">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant">3. Building connection list &amp; spoken layers</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant">Waiting</span>
+          </li>
+        </ol>
+
+        <!-- Honest Error State ("The reader is not running") -->
+        <div id="reader-error-box" hidden role="alert" class="flex flex-wrap items-center justify-between gap-md p-lg rounded bg-light-primary-container border-2 border-light-primary text-light-on-primary-container">
+          <div class="flex flex-col gap-xs">
+            <strong data-design-text-token="label-lg" class="font-headline text-label-lg text-light-primary">
+              The reader is not running.
+            </strong>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+              Start the local reader service and try again, or choose another example figure.
+            </p>
+          </div>
+          <button id="retry-read-btn" type="button" class="min-h-[48px] px-lg rounded bg-light-primary text-light-on-primary font-body text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+            <span data-design-text-token="label-md">Try again</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3 PANEL: Result & Handover to Listener or Teacher review -->
+      <section id="panel-step-3" hidden aria-label="Step 3: Result" class="flex-1 flex flex-col justify-between gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-md border-b-2 border-light-outline-variant pb-md">
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              Reading complete — ready for review or listening
+            </h2>
+            <p id="result-chapter-summary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Saved to: Class 10 · Science: Electricity · 5 parts detected (B1, SW1, R1, A1, V1)
+            </p>
+          </div>
+          <span data-component-id="badge-machine-read" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-primary-container border-2 border-light-primary text-light-primary font-body text-label-md">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="6" r="2.2"></circle><circle cx="16" cy="6" r="2.2"></circle><circle cx="8" cy="12" r="2.2"></circle><circle cx="16" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="8" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="16" cy="18" r="2.2"></circle>
+            </svg>
+            <span data-design-text-token="label-md">Machine-read</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <a href="../listener/Listener.html" class="flex flex-col justify-between gap-sm p-lg rounded bg-light-surface-container text-light-on-surface border-2 border-light-outline hover:border-light-primary focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-primary focus-visible:outline-offset-[3px]">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Open in Listener</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Hear the spoken layers, follow wires, and inspect braille steps.</span>
+          </a>
+          <a href="../teacher-review/TeacherReview.html" class="flex flex-col justify-between gap-sm p-lg rounded bg-light-primary text-light-on-primary border-2 border-light-primary hover:bg-light-on-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-light-on-background focus-visible:outline-offset-[3px]">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md">Open in Teacher review</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Check flagged parts, add notes, and sign off for students.</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const stepBtns = Array.from(document.querySelectorAll('[data-step-btn]'));
+      const panels = {
+        1: document.getElementById('panel-step-1'),
+        2: document.getElementById('panel-step-2'),
+        3: document.getElementById('panel-step-3')
+      };
+
+      function goToStep(stepNum) {
+        Object.keys(panels).forEach((k) => { panels[k].hidden = Number(k) !== Number(stepNum); });
+        stepBtns.forEach((btn) => {
+          const active = Number(btn.getAttribute('data-step-btn')) === Number(stepNum);
+          btn.setAttribute('aria-current', active ? 'step' : 'false');
+          btn.classList.toggle('bg-light-primary', active);
+          btn.classList.toggle('text-light-on-primary', active);
+          btn.classList.toggle('bg-transparent', !active);
+          btn.classList.toggle('text-light-on-surface', !active);
+        });
+      }
+
+      stepBtns.forEach((btn) => btn.addEventListener('click', () => goToStep(btn.getAttribute('data-step-btn'))));
+
+      // Add chapter toggle
+      const addChapterBtn = document.getElementById('toggle-add-chapter-btn');
+      const newChapterRow = document.getElementById('new-chapter-row');
+      const newChapterInput = document.getElementById('new-chapter-input');
+      const chapterSelect = document.getElementById('chapter-select');
+
+      addChapterBtn.addEventListener('click', () => {
+        newChapterRow.hidden = !newChapterRow.hidden;
+        if (!newChapterRow.hidden) newChapterInput.focus();
+      });
+
+      document.getElementById('save-chapter-btn').addEventListener('click', () => {
+        const val = newChapterInput.value.trim();
+        if (!val) return;
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = val;
+        opt.selected = true;
+        chapterSelect.appendChild(opt);
+        newChapterInput.value = '';
+        newChapterRow.hidden = true;
+      });
+
+      // Trigger Step 2 from file, paste, or example figures
+      function startReading() {
+        document.getElementById('reading-chapter-label').textContent = 'Chapter: ' + chapterSelect.value;
+        document.getElementById('result-chapter-summary').textContent = 'Saved to: ' + chapterSelect.value + ' · 5 parts detected (B1, SW1, R1, A1, V1)';
+        document.getElementById('reader-error-box').hidden = true;
+        goToStep(2);
+      }
+
+      document.getElementById('circuit-file-input').addEventListener('change', startReading);
+      document.getElementById('paste-btn').addEventListener('click', startReading);
+      document.querySelectorAll('.example-fig-btn').forEach((b) => b.addEventListener('click', startReading));
+      document.getElementById('cancel-read-btn').addEventListener('click', () => goToStep(1));
+      document.getElementById('simulate-error-btn').addEventListener('click', () => {
+        document.getElementById('reader-error-box').hidden = false;
+      });
+      document.getElementById('retry-read-btn').addEventListener('click', () => {
+        document.getElementById('reader-error-box').hidden = true;
+      });
+
+      const copy = {
+        en: {
+          backHome: "Home",
+          pageTitle: "Add a circuit",
+          step1: "Choose picture",
+          step2: "Reading it",
+          step3: "Result",
+          chapterLabel: "Chapter",
+          addChapterBtn: "+ Add chapter",
+          chooseBtn: "Choose a picture",
+          pasteBtn: "Paste image (Ctrl+V)",
+          dropHint: "Or drop a textbook photo or scan here (PNG, JPG).",
+          examplesHeading: "Or try one of 6 example figures:"
+        },
+        kn: {
+          backHome: "ಮುಖಪುಟ",
+          pageTitle: "ಹೊಸ ಮಂಡಲ ಸೇರಿಸಿ",
+          step1: "ಚಿತ್ರ ಆರಿಸಿ",
+          step2: "ಓದಲಾಗುತ್ತಿದೆ",
+          step3: "ಫಲಿತಾಂಶ",
+          chapterLabel: "ಅಧ್ಯಾಯ",
+          addChapterBtn: "+ ಅಧ್ಯಾಯ ಸೇರಿಸಿ",
+          chooseBtn: "ಚಿತ್ರವನ್ನು ಆರಿಸಿ",
+          pasteBtn: "ಚಿತ್ರ ಅಂಟಿಸಿ (Ctrl+V)",
+          dropHint: "ಅಥವಾ ಪಠ್ಯಪುಸ್ತಕದ ಚಿತ್ರವನ್ನು ಇಲ್ಲಿ ಹಾಕಿ (PNG, JPG).",
+          examplesHeading: "ಅಥವಾ 6 ಉದಾಹರಣೆ ಚಿತ್ರಗಳಲ್ಲಿ ಒಂದನ್ನು ಪ್ರಯತ್ನಿಸಿ:"
+        }
+      };
+
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-lang-btn');
+          document.documentElement.lang = lang;
+          document.body.classList.toggle('font-kannada', lang === 'kn');
+          document.querySelectorAll('[data-lang-btn]').forEach((b) => {
+            const active = b.getAttribute('data-lang-btn') === lang;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-transparent', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+          });
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (copy[lang][key]) el.textContent = copy[lang][key];
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

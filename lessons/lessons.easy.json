@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "lessons": [
+    {
+      "id": "easy-01-basic-closed-circuit",
+      "level": "easy",
+      "title": { "en": "Basic closed electric circuit", "kn": "ಮೂಲ ಮುಚ್ಚಿದ ವಿದ್ಯುತ್ ಪರಿಪಥ" },
+      "figure_ref": "compilation item 1",
+      "figure_issues": [
+        "Current arrows and the ammeter's + and - marks look reversed: by convention current leaves the cell's positive end. The spoken text follows the convention. Fix the drawing or check with the teacher.",
+        "The caption does not name the ammeter, although it is drawn."
+      ],
+      "parts": [
+        { "id": "cell", "name": { "en": "cell", "kn": "ಕೋಶ" } },
+        { "id": "bulb", "name": { "en": "bulb", "kn": "ಬಲ್ಬ್" } },
+        { "id": "key", "name": { "en": "key", "kn": "ಕೀ" } },
+        { "id": "ammeter", "name": { "en": "ammeter", "kn": "ಆಮ್ಮೀಟರ್" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This circuit shows the simplest complete path for electric current. A cell pushes current through a bulb, and an ammeter measures it.",
+            "kn": "ಈ ಪರಿಪಥವು ವಿದ್ಯುತ್ ಪ್ರವಾಹ ಹರಿಯಲು ಬೇಕಾದ ಅತ್ಯಂತ ಸರಳ ಪೂರ್ಣ ಮಾರ್ಗವನ್ನು ತೋರಿಸುತ್ತದೆ. ಕೋಶವು ಬಲ್ಬ್ ಮೂಲಕ ಪ್ರವಾಹವನ್ನು ಹರಿಸುತ್ತದೆ ಮತ್ತು ಆಮ್ಮೀಟರ್ ಅದನ್ನು ಅಳೆಯುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["cell", "bulb", "key", "ammeter"],
+          "text": {
+            "en": "There are four parts: a cell, a bulb, a key which is a switch, and an ammeter. The cell has a positive end and a negative end.",
+            "kn": "ಇದರಲ್ಲಿ ನಾಲ್ಕು ಭಾಗಗಳಿವೆ: ಕೋಶ, ಬಲ್ಬ್, ಸ್ವಿಚ್ ಆಗಿರುವ ಕೀ, ಮತ್ತು ಆಮ್ಮೀಟರ್. ಕೋಶಕ್ಕೆ ಒಂದು ಧನ ತುದಿ ಮತ್ತು ಒಂದು ಋಣ ತುದಿ ಇದೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["cell", "bulb", "key", "ammeter"],
+          "text": {
+            "en": "Start at the positive end of the cell. The current travels through the bulb, then the key, then the ammeter, and returns to the negative end of the cell. It is one closed loop.",
+            "kn": "ಕೋಶದ ಧನ ತುದಿಯಿಂದ ಪ್ರಾರಂಭಿಸಿ. ಪ್ರವಾಹವು ಬಲ್ಬ್, ನಂತರ ಕೀ, ನಂತರ ಆಮ್ಮೀಟರ್ ಮೂಲಕ ಹಾದು ಕೋಶದ ಋಣ ತುದಿಗೆ ಮರಳುತ್ತದೆ. ಇದು ಒಂದೇ ಮುಚ್ಚಿದ ಸುತ್ತು." } },
+        { "id": "key", "kind": "detail", "refs": ["key", "bulb", "ammeter"],
+          "text": {
+            "en": "When the key is closed, the loop is complete. Current flows, the bulb glows and the ammeter shows a reading. When the key is open, the loop is broken and nothing flows.",
+            "kn": "ಕೀ ಮುಚ್ಚಿದಾಗ ಸುತ್ತು ಪೂರ್ಣವಾಗಿ ಪ್ರವಾಹ ಹರಿಯುತ್ತದೆ; ಬಲ್ಬ್ ಉರಿಯುತ್ತದೆ ಮತ್ತು ಆಮ್ಮೀಟರ್ ಓದು ತೋರಿಸುತ್ತದೆ. ಕೀ ತೆರೆದಾಗ ಸುತ್ತು ಮುರಿದು ಏನೂ ಹರಿಯುವುದಿಲ್ಲ." } }
+      ],
+      "check": {
+        "q": { "en": "What does the ammeter show when the key is open?", "kn": "ಕೀ ತೆರೆದರೆ ಆಮ್ಮೀಟರ್ ಓದು ಏನಾಗುತ್ತದೆ?" },
+        "a": { "en": "Zero, because the loop is broken.", "kn": "ಸೊನ್ನೆ ತೋರಿಸುತ್ತದೆ, ಏಕೆಂದರೆ ಸುತ್ತು ಮುರಿದಿದೆ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "easy-02-ohms-law-circuit",
+      "level": "easy",
+      "title": { "en": "Ohm's law verification circuit", "kn": "ಓಂನ ನಿಯಮ ಪರಿಶೀಲನೆಯ ಪರಿಪಥ" },
+      "figure_ref": "compilation item 2",
+      "figure_issues": [],
+      "parts": [
+        { "id": "battery", "name": { "en": "battery", "kn": "ಬ್ಯಾಟರಿ" } },
+        { "id": "ammeter", "name": { "en": "ammeter", "kn": "ಆಮ್ಮೀಟರ್" } },
+        { "id": "resistor", "name": { "en": "nichrome wire R between X and Y", "kn": "X ಮತ್ತು Y ನಡುವಿನ ನಿಕ್ರೋಮ್ ತಂತಿ R" } },
+        { "id": "voltmeter", "name": { "en": "voltmeter", "kn": "ವೋಲ್ಟ್‌ಮೀಟರ್" } },
+        { "id": "rheostat", "name": { "en": "rheostat", "kn": "ರೀಯೋಸ್ಟ್ಯಾಟ್" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This circuit is used to check Ohm's law. For a fixed resistor, the current is proportional to the voltage across it.",
+            "kn": "ಓಂನ ನಿಯಮವನ್ನು ಪರಿಶೀಲಿಸಲು ಈ ಪರಿಪಥವನ್ನು ಬಳಸಲಾಗುತ್ತದೆ: ಒಂದು ನಿಶ್ಚಿತ ರೋಧಕದಲ್ಲಿ ಪ್ರವಾಹವು ಅದರ ಮೇಲಿನ ವಿಭವಾಂತರಕ್ಕೆ ಅನುಪಾತದಲ್ಲಿರುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["battery", "ammeter", "resistor", "voltmeter", "rheostat"],
+          "text": {
+            "en": "It has five parts: a battery, an ammeter, a nichrome wire called R between the points X and Y, a voltmeter, and a rheostat.",
+            "kn": "ಇದರಲ್ಲಿ ಐದು ಭಾಗಗಳಿವೆ: ಬ್ಯಾಟರಿ, ಆಮ್ಮೀಟರ್, X ಮತ್ತು Y ಬಿಂದುಗಳ ನಡುವಿನ ನಿಕ್ರೋಮ್ ತಂತಿ R, ವೋಲ್ಟ್‌ಮೀಟರ್ ಮತ್ತು ರೀಯೋಸ್ಟ್ಯಾಟ್." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "ammeter", "resistor", "rheostat"],
+          "text": {
+            "en": "Start at the positive end of the battery. The current goes through the ammeter, then through the nichrome wire from X to Y, then through the rheostat, and back to the negative end of the battery. All of these are in one loop, so they are in series.",
+            "kn": "ಬ್ಯಾಟರಿಯ ಧನ ತುದಿಯಿಂದ ಪ್ರಾರಂಭಿಸಿ. ಪ್ರವಾಹವು ಆಮ್ಮೀಟರ್ ಮೂಲಕ, ನಂತರ X ನಿಂದ Y ವರೆಗೆ ನಿಕ್ರೋಮ್ ತಂತಿಯ ಮೂಲಕ, ನಂತರ ರೀಯೋಸ್ಟ್ಯಾಟ್ ಮೂಲಕ ಹಾದು ಬ್ಯಾಟರಿಯ ಋಣ ತುದಿಗೆ ಮರಳುತ್ತದೆ. ಇವೆಲ್ಲವೂ ಒಂದೇ ಸುತ್ತಿನಲ್ಲಿವೆ, ಆದ್ದರಿಂದ ಶ್ರೇಣಿಯಲ್ಲಿವೆ." } },
+        { "id": "voltmeter", "kind": "detail", "refs": ["voltmeter", "resistor"],
+          "text": {
+            "en": "The voltmeter is connected across X and Y, the two ends of the nichrome wire. It is in parallel with the wire and measures the voltage across it.",
+            "kn": "ವೋಲ್ಟ್‌ಮೀಟರ್ ಅನ್ನು ನಿಕ್ರೋಮ್ ತಂತಿಯ ಎರಡು ತುದಿಗಳಾದ X ಮತ್ತು Y ಗೆ ಅಡ್ಡಲಾಗಿ ಜೋಡಿಸಲಾಗಿದೆ. ಅದು ತಂತಿಗೆ ಸಮಾನಾಂತರದಲ್ಲಿದ್ದು ಅದರ ಮೇಲಿನ ವಿಭವಾಂತರವನ್ನು ಅಳೆಯುತ್ತದೆ." } },
+        { "id": "rheostat", "kind": "detail", "refs": ["rheostat", "ammeter", "voltmeter"],
+          "text": {
+            "en": "Moving the rheostat changes the current. Note the ammeter and voltmeter readings each time. The voltage divided by the current always gives the same value. That value is the resistance of the wire.",
+            "kn": "ರೀಯೋಸ್ಟ್ಯಾಟ್ ಸರಿಸಿದಾಗ ಪ್ರವಾಹ ಬದಲಾಗುತ್ತದೆ. ಪ್ರತಿ ಬಾರಿಯೂ ಆಮ್ಮೀಟರ್ ಮತ್ತು ವೋಲ್ಟ್‌ಮೀಟರ್ ಓದುಗಳನ್ನು ಬರೆದುಕೊಳ್ಳಿ. ವಿಭವಾಂತರವನ್ನು ಪ್ರವಾಹದಿಂದ ಭಾಗಿಸಿದಾಗ ಯಾವಾಗಲೂ ಅದೇ ಬೆಲೆ ಬರುತ್ತದೆ. ಆ ಬೆಲೆಯೇ ತಂತಿಯ ರೋಧ." } }
+      ],
+      "check": {
+        "q": { "en": "If you slide the rheostat so the current doubles, what happens to the voltage across the wire?", "kn": "ರೀಯೋಸ್ಟ್ಯಾಟ್ ಸರಿಸಿ ಪ್ರವಾಹ ಎರಡರಷ್ಟಾದರೆ ತಂತಿಯ ಮೇಲಿನ ವಿಭವಾಂತರಕ್ಕೆ ಏನಾಗುತ್ತದೆ?" },
+        "a": { "en": "It also doubles, because for a fixed resistor the voltage is proportional to the current.", "kn": "ಅದೂ ಎರಡರಷ್ಟಾಗುತ್ತದೆ, ಏಕೆಂದರೆ ನಿಶ್ಚಿತ ರೋಧಕದಲ್ಲಿ ವಿಭವಾಂತರವು ಪ್ರವಾಹಕ್ಕೆ ಅನುಪಾತದಲ್ಲಿರುತ್ತದೆ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "easy-03-two-resistors-series",
+      "level": "easy",
+      "title": { "en": "Two resistors in series", "kn": "ಎರಡು ರೋಧಕಗಳ ಶ್ರೇಣಿ ಜೋಡಣೆ" },
+      "figure_ref": "compilation item 3",
+      "figure_issues": [],
+      "values": { "voltage_V": 6, "r1_ohm": 4, "r2_ohm": 8, "equivalent_ohm": 12, "current_A": 0.5, "v1_V": 2, "v2_V": 4 },
+      "parts": [
+        { "id": "battery", "name": { "en": "6 volt battery", "kn": "6 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ" } },
+        { "id": "r1", "name": { "en": "R1, 4 ohms", "kn": "R1, 4 ಓಮ್" } },
+        { "id": "r2", "name": { "en": "R2, 8 ohms", "kn": "R2, 8 ಓಮ್" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "In this circuit two resistors are joined one after the other. This is called a series connection.",
+            "kn": "ಈ ಪರಿಪಥದಲ್ಲಿ ಎರಡು ರೋಧಕಗಳನ್ನು ಒಂದರ ನಂತರ ಒಂದರಂತೆ ಜೋಡಿಸಲಾಗಿದೆ. ಇದನ್ನು ಶ್ರೇಣಿ ಜೋಡಣೆ ಎನ್ನುತ್ತಾರೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["battery", "r1", "r2"],
+          "text": {
+            "en": "It has a 6 volt battery and two resistors: R1 of 4 ohms and R2 of 8 ohms.",
+            "kn": "ಇದರಲ್ಲಿ 6 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ ಮತ್ತು ಎರಡು ರೋಧಕಗಳಿವೆ: 4 ಓಮ್‌ನ R1 ಮತ್ತು 8 ಓಮ್‌ನ R2." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "r1", "r2"],
+          "text": {
+            "en": "Start at the positive end of the battery. The current passes through R1, then through R2, and returns to the negative end. There is only one path, so the same current flows through both.",
+            "kn": "ಬ್ಯಾಟರಿಯ ಧನ ತುದಿಯಿಂದ ಪ್ರಾರಂಭಿಸಿ. ಪ್ರವಾಹವು R1 ಮೂಲಕ, ನಂತರ R2 ಮೂಲಕ ಹಾದು ಋಣ ತುದಿಗೆ ಮರಳುತ್ತದೆ. ದಾರಿ ಒಂದೇ ಆದ್ದರಿಂದ ಎರಡರ ಮೂಲಕವೂ ಒಂದೇ ಪ್ರವಾಹ ಹರಿಯುತ್ತದೆ." } },
+        { "id": "equivalent", "kind": "detail", "refs": ["r1", "r2", "battery"],
+          "text": {
+            "en": "In series, resistances add up. 4 plus 8 makes 12 ohms. The current is 6 volts divided by 12 ohms, which is 0.5 ampere.",
+            "kn": "ಶ್ರೇಣಿಯಲ್ಲಿ ರೋಧಗಳು ಕೂಡುತ್ತವೆ. 4 ಮತ್ತು 8 ಕೂಡಿದರೆ 12 ಓಮ್. ಪ್ರವಾಹ 6 ವೋಲ್ಟ್ ಭಾಗಿಸಿ 12 ಓಮ್, ಅಂದರೆ 0.5 ಆಂಪಿಯರ್." } },
+        { "id": "voltage", "kind": "detail", "refs": ["r1", "r2"],
+          "text": {
+            "en": "R1 has 2 volts across it and R2 has 4 volts. Together they make the battery's 6 volts.",
+            "kn": "R1 ಮೇಲೆ 2 ವೋಲ್ಟ್ ಮತ್ತು R2 ಮೇಲೆ 4 ವೋಲ್ಟ್ ಇರುತ್ತದೆ. ಇವೆರಡೂ ಕೂಡಿ ಬ್ಯಾಟರಿಯ 6 ವೋಲ್ಟ್ ಆಗುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "Why is the current the same in both resistors?", "kn": "ಎರಡೂ ರೋಧಕಗಳಲ್ಲಿ ಪ್ರವಾಹ ಏಕೆ ಒಂದೇ ಆಗಿರುತ್ತದೆ?" },
+        "a": { "en": "Because there is only one path for the current.", "kn": "ಏಕೆಂದರೆ ಪ್ರವಾಹಕ್ಕೆ ಇರುವುದು ಒಂದೇ ದಾರಿ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "easy-04-two-resistors-parallel",
+      "level": "easy",
+      "title": { "en": "Two resistors in parallel", "kn": "ಎರಡು ರೋಧಕಗಳ ಸಮಾನಾಂತರ ಜೋಡಣೆ" },
+      "figure_ref": "compilation item 4",
+      "figure_issues": ["Battery polarity is not marked; the text assumes the usual convention that current leaves the positive end."],
+      "values": { "voltage_V": 12, "r1_ohm": 6, "r2_ohm": 12, "equivalent_ohm": 4, "i1_A": 2, "i2_A": 1, "total_A": 3 },
+      "parts": [
+        { "id": "battery", "name": { "en": "12 volt battery", "kn": "12 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ" } },
+        { "id": "r1", "name": { "en": "R1, 6 ohms", "kn": "R1, 6 ಓಮ್" } },
+        { "id": "r2", "name": { "en": "R2, 12 ohms", "kn": "R2, 12 ಓಮ್" } },
+        { "id": "x", "name": { "en": "junction X", "kn": "ಸಂಧಿಬಿಂದು X" } },
+        { "id": "y", "name": { "en": "junction Y", "kn": "ಸಂಧಿಬಿಂದು Y" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "In this circuit two resistors are joined side by side. This is a parallel connection.",
+            "kn": "ಈ ಪರಿಪಥದಲ್ಲಿ ಎರಡು ರೋಧಕಗಳನ್ನು ಅಕ್ಕಪಕ್ಕದಲ್ಲಿ ಜೋಡಿಸಲಾಗಿದೆ. ಇದು ಸಮಾನಾಂತರ ಜೋಡಣೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["battery", "r1", "r2", "x", "y"],
+          "text": {
+            "en": "It has a 12 volt battery and two resistors side by side: R1 of 6 ohms and R2 of 12 ohms. Their meeting points are junction X and junction Y.",
+            "kn": "ಇದರಲ್ಲಿ 12 ವೋಲ್ಟ್ ಬ್ಯಾಟರಿ ಮತ್ತು ಅಕ್ಕಪಕ್ಕದ ಎರಡು ರೋಧಕಗಳಿವೆ: 6 ಓಮ್‌ನ R1 ಮತ್ತು 12 ಓಮ್‌ನ R2. ಅವುಗಳ ಸಂಧಿಬಿಂದುಗಳು X ಮತ್ತು Y." } },
+        { "id": "follow", "kind": "follow", "refs": ["battery", "x", "r1", "r2", "y"],
+          "text": {
+            "en": "Current leaves the positive end of the battery and reaches junction X. There it splits into two paths: one through R1 and one through R2. They meet again at junction Y, and the total current returns to the negative end.",
+            "kn": "ಬ್ಯಾಟರಿಯ ಧನ ತುದಿಯಿಂದ ಹೊರಟ ಪ್ರವಾಹವು ಸಂಧಿಬಿಂದು X ತಲುಪಿ ಎರಡು ದಾರಿಗಳಾಗಿ ಒಡೆಯುತ್ತದೆ: ಒಂದು R1 ಮೂಲಕ, ಇನ್ನೊಂದು R2 ಮೂಲಕ. ಅವು Y ನಲ್ಲಿ ಮತ್ತೆ ಸೇರಿ, ಒಟ್ಟು ಪ್ರವಾಹ ಋಣ ತುದಿಗೆ ಮರಳುತ್ತದೆ." } },
+        { "id": "voltage", "kind": "detail", "refs": ["r1", "r2"],
+          "text": {
+            "en": "Both resistors are between X and Y, so each has the full 12 volts across it.",
+            "kn": "ಎರಡೂ ರೋಧಕಗಳು X ಮತ್ತು Y ನಡುವೆ ಇವೆ, ಆದ್ದರಿಂದ ಪ್ರತಿಯೊಂದರ ಮೇಲೂ ಪೂರ್ಣ 12 ವೋಲ್ಟ್ ಇರುತ್ತದೆ." } },
+        { "id": "current", "kind": "detail", "refs": ["r1", "r2"],
+          "text": {
+            "en": "R1 carries 12 divided by 6, which is 2 amperes. R2 carries 12 divided by 12, which is 1 ampere. The total is 3 amperes. The smaller resistor carries more current.",
+            "kn": "R1 ಮೂಲಕ 12 ಭಾಗಿಸಿ 6, ಅಂದರೆ 2 ಆಂಪಿಯರ್. R2 ಮೂಲಕ 12 ಭಾಗಿಸಿ 12, ಅಂದರೆ 1 ಆಂಪಿಯರ್. ಒಟ್ಟು 3 ಆಂಪಿಯರ್. ಚಿಕ್ಕ ರೋಧಕದಲ್ಲಿ ಹೆಚ್ಚು ಪ್ರವಾಹ ಹರಿಯುತ್ತದೆ." } },
+        { "id": "equivalent", "kind": "detail", "refs": ["r1", "r2"],
+          "text": {
+            "en": "The combined resistance is 12 divided by 3, which is 4 ohms. This is smaller than both resistors.",
+            "kn": "ಸಮಾನ ರೋಧ 12 ಭಾಗಿಸಿ 3, ಅಂದರೆ 4 ಓಮ್. ಇದು ಎರಡೂ ರೋಧಕಗಳಿಗಿಂತ ಕಡಿಮೆ." } }
+      ],
+      "check": {
+        "q": { "en": "Which carries more current, the 6 ohm or the 12 ohm resistor?", "kn": "6 ಓಮ್ ಮತ್ತು 12 ಓಮ್ ರೋಧಕಗಳಲ್ಲಿ ಯಾವುದರಲ್ಲಿ ಹೆಚ್ಚು ಪ್ರವಾಹ ಹರಿಯುತ್ತದೆ?" },
+        "a": { "en": "The 6 ohm resistor. It carries 2 amperes.", "kn": "6 ಓಮ್‌ನಲ್ಲಿ; ಅದರಲ್ಲಿ 2 ಆಂಪಿಯರ್ ಹರಿಯುತ್ತದೆ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    },
+    {
+      "id": "easy-05-fuse-circuit",
+      "level": "easy",
+      "title": { "en": "A fuse protecting an appliance", "kn": "ಉಪಕರಣವನ್ನು ರಕ್ಷಿಸುವ ಫ್ಯೂಸ್" },
+      "figure_ref": "compilation item 5",
+      "figure_issues": ["Source polarity is not marked."],
+      "parts": [
+        { "id": "source", "name": { "en": "source", "kn": "ವಿದ್ಯುತ್ ಮೂಲ" } },
+        { "id": "fuse", "name": { "en": "fuse, 5 amperes", "kn": "5 ಆಂಪಿಯರ್‌ನ ಫ್ಯೂಸ್" } },
+        { "id": "load", "name": { "en": "appliance load", "kn": "ಉಪಕರಣ (ಲೋಡ್)" } }
+      ],
+      "steps": [
+        { "id": "purpose", "kind": "purpose", "refs": [],
+          "text": {
+            "en": "This circuit shows how a fuse protects an appliance and the wires from too much current.",
+            "kn": "ಫ್ಯೂಸ್ ಒಂದು ಉಪಕರಣವನ್ನು ಮತ್ತು ತಂತಿಗಳನ್ನು ಹೆಚ್ಚು ಪ್ರವಾಹದಿಂದ ಹೇಗೆ ರಕ್ಷಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ಈ ಪರಿಪಥ ತೋರಿಸುತ್ತದೆ." } },
+        { "id": "parts", "kind": "parts", "refs": ["source", "fuse", "load"],
+          "text": {
+            "en": "It has a source, a fuse rated 5 amperes, and an appliance shown as a load.",
+            "kn": "ಇದರಲ್ಲಿ ಒಂದು ವಿದ್ಯುತ್ ಮೂಲ, 5 ಆಂಪಿಯರ್‌ನ ಫ್ಯೂಸ್ ಮತ್ತು ಲೋಡ್ ಎಂದು ತೋರಿಸಿರುವ ಒಂದು ಉಪಕರಣ ಇವೆ." } },
+        { "id": "follow", "kind": "follow", "refs": ["source", "fuse", "load"],
+          "text": {
+            "en": "Current leaves the source, passes through the fuse, then through the appliance, and returns to the source. The fuse is in series, so all the current passes through it.",
+            "kn": "ಪ್ರವಾಹವು ಮೂಲದಿಂದ ಹೊರಟು ಫ್ಯೂಸ್ ಮೂಲಕ, ನಂತರ ಉಪಕರಣದ ಮೂಲಕ ಹಾದು ಮೂಲಕ್ಕೆ ಮರಳುತ್ತದೆ. ಫ್ಯೂಸ್ ಶ್ರೇಣಿಯಲ್ಲಿದೆ, ಆದ್ದರಿಂದ ಎಲ್ಲಾ ಪ್ರವಾಹ ಅದರ ಮೂಲಕ ಹಾದುಹೋಗುತ್ತದೆ." } },
+        { "id": "melt", "kind": "detail", "refs": ["fuse"],
+          "text": {
+            "en": "A fuse has a thin wire that melts when too much current flows. If the current goes above 5 amperes, the wire melts, the loop breaks, and the appliance is protected. It works because of the heating effect of current.",
+            "kn": "ಫ್ಯೂಸ್‌ನಲ್ಲಿ ತೆಳುವಾದ ತಂತಿ ಇರುತ್ತದೆ; ಹೆಚ್ಚು ಪ್ರವಾಹ ಹರಿದರೆ ಅದು ಕರಗುತ್ತದೆ. ಪ್ರವಾಹ 5 ಆಂಪಿಯರ್ ಮೀರಿದರೆ ತಂತಿ ಕರಗಿ ಸುತ್ತು ಮುರಿಯುತ್ತದೆ ಮತ್ತು ಉಪಕರಣ ಸುರಕ್ಷಿತವಾಗಿರುತ್ತದೆ. ಇದು ವಿದ್ಯುತ್ ಪ್ರವಾಹದ ಉಷ್ಣ ಪರಿಣಾಮದಿಂದ ಕೆಲಸ ಮಾಡುತ್ತದೆ." } }
+      ],
+      "check": {
+        "q": { "en": "Is a fuse connected in series or in parallel with the appliance?", "kn": "ಫ್ಯೂಸ್ ಅನ್ನು ಉಪಕರಣದೊಂದಿಗೆ ಶ್ರೇಣಿಯಲ್ಲಿ ಜೋಡಿಸುತ್ತಾರೋ ಅಥವಾ ಸಮಾನಾಂತರದಲ್ಲೋ?" },
+        "a": { "en": "In series.", "kn": "ಶ್ರೇಣಿಯಲ್ಲಿ." }
+      },
+      "review": { "english_reviewed_by": null, "kannada_reviewed_by": null, "figure_matched_by": null }
+    }
+  ]
+}
