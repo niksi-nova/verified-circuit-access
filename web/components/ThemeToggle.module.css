@@ -1,0 +1,17 @@
+.toggle {
+  display: inline-flex;
+}
+
+.select {
+  min-height: 48px;
+  max-width: 100%;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  cursor: pointer;
+}

@@ -1,0 +1,152 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Calculation, type SpiceResult } from "@/components/circuit/Calculation";
+import { Downloads } from "@/components/circuit/Downloads";
+import { ModeToggle, type Mode } from "@/components/circuit/ModeToggle";
+import { ReaderMode } from "@/components/circuit/ReaderMode";
+import { ReviewMode } from "@/components/circuit/ReviewMode";
+import { ShortcutsDialog } from "@/components/circuit/ShortcutsDialog";
+import { ScreenHeader, type ScreenBack } from "@/components/ScreenHeader";
+import { ScreenShell } from "@/components/ScreenShell";
+import { LISTENER_SHORTCUTS } from "@/components/circuit/shortcuts";
+import { StatusStamp } from "@/components/StatusStamp";
+import { Button } from "@/components/ui/Button";
+import { areShortcutsDisabled } from "@/lib/shortcuts";
+import { deriveStatus, loadReview } from "@/lib/reviewState";
+import type { Circuit } from "@/lib/types";
+import styles from "./CircuitClient.module.css";
+
+export function CircuitClient({
+  circuit,
+  textDownloads,
+  embedded = false,
+  verifierNote,
+}: {
+  circuit: Circuit;
+  textDownloads: Record<string, string>;
+  embedded?: boolean;
+  verifierNote: string;
+}) {
+  const [calculation, setCalculation] = useState<SpiceResult>();
+  const [mode, setMode] = useState<Mode>("reader");
+  const [shortcutsOff, setShortcutsOff] = useState(false);
+  const [shortcutsDialogOpen, setShortcutsDialogOpen] = useState(false);
+  const [status, setStatus] = useState<"unreviewed" | "needs-check" | "teacher-confirmed">(
+    "unreviewed",
+  );
+
+  useEffect(() => {
+    // localStorage is browser-only; sync once after mount.
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setShortcutsOff(areShortcutsDisabled(window.localStorage));
+    const review = loadReview(circuit.id, window.localStorage);
+    setStatus(deriveStatus(circuit.flagged_count, review));
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [circuit.id, circuit.flagged_count]);
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "?" && !shortcutsOff) {
+        setShortcutsDialogOpen(true);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [shortcutsOff]);
+
+  const content = (
+    <>
+      <ShortcutsDialog open={shortcutsDialogOpen} onOpenChange={setShortcutsDialogOpen} />
+      {mode === "reader" ? (
+        <ReaderMode
+          circuit={circuit}
+          status={status}
+          shortcutsDisabled={shortcutsOff}
+          showBanner={!embedded}
+        />
+      ) : mode === "review" ? (
+        <div className={styles.scrollBody}>
+          <Calculation circuit={circuit} result={calculation} onResult={setCalculation} />
+          <ReviewMode circuit={circuit} />
+        </div>
+      ) : (
+        <div className={styles.downloadsLayout}>
+          <div className={styles.downloadsMain}>
+            <Downloads
+              circuit={circuit}
+              textDownloads={textDownloads}
+              calculation={calculation}
+              onReview={() => setMode("review")}
+            />
+            <p className={styles.verifierNote}>{verifierNote}</p>
+          </div>
+          <aside className={styles.shortcutsPane} aria-label="Keyboard shortcuts">
+            <h2>Keyboard shortcuts</h2>
+            <table className={styles.shortcutsTable}>
+              <thead>
+                <tr>
+                  <th scope="col">Key</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LISTENER_SHORTCUTS.map(([key, desc]) => (
+                  <tr key={key}>
+                    <td>
+                      <kbd>{key}</kbd>
+                    </td>
+                    <td>{desc}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </aside>
+        </div>
+      )}
+    </>
+  );
+
+  if (embedded) {
+    return (
+      <div className={styles.embedded}>
+        <div className={styles.embeddedHead}>
+          <h3>
+            Circuit {circuit.id} <StatusStamp status={status} />
+          </h3>
+          <ModeToggle mode={mode} onChange={setMode} />
+        </div>
+        {content}
+      </div>
+    );
+  }
+
+  const back: ScreenBack =
+    mode === "reader"
+      ? { href: "/library", label: "Library" }
+      : { onClick: () => setMode("reader"), label: "Listener" };
+
+  const title = mode === "review" ? `Teacher review: Circuit ${circuit.id}` : mode === "downloads" ? "Output formats" : `Circuit ${circuit.id}`;
+
+  return (
+    <ScreenShell
+      header={
+        <ScreenHeader
+          back={back}
+          title={title}
+          stamp={<StatusStamp status={status} />}
+          extra={
+            <>
+              <ModeToggle mode={mode} onChange={setMode} />
+              <Button variant="secondary" onClick={() => setShortcutsDialogOpen(true)}>
+                Hear shortcuts
+              </Button>
+            </>
+          }
+        />
+      }
+    >
+      {content}
+    </ScreenShell>
+  );
+}

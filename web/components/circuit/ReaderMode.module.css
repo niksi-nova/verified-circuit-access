@@ -1,0 +1,149 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--space-sm);
+}
+
+.banner {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-accent-container);
+  color: var(--color-on-accent-container);
+  font-size: 0.9rem;
+}
+
+.columns {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--space-md);
+}
+
+.leftCol {
+  flex: 1 1 55%;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.rightCol {
+  flex: 1 1 45%;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.scrollPane {
+  padding: var(--space-sm) var(--space-md);
+}
+
+.tabs {
+  min-height: 140px;
+}
+
+.nowSpeaking,
+.follow {
+  flex: 0 0 auto;
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-surface-low);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.nowSpeaking h2,
+.follow h2 {
+  margin: 0 0 var(--space-xs);
+  font-size: 1.05rem;
+}
+
+.announcement {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+
+.followButtons {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.diagramHead {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.diagramHead h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.diagramActions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.diagramPane {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.diagramPane:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.sentence {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0;
+}
+
+.sourceButton {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  border: 1px solid var(--color-outline-variant);
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .columns {
+    flex-direction: column;
+  }
+
+  .leftCol {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .rightCol {
+    flex: 0 1 auto;
+    max-height: 42dvh;
+  }
+
+  .diagramPane {
+    max-height: 36dvh;
+  }
+}

@@ -1,0 +1,24 @@
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px solid currentColor;
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+.unreviewed,
+.needsCheck {
+  color: var(--color-accent);
+  background: var(--color-accent-container);
+}
+
+.confirmed {
+  color: var(--color-on-success);
+  background: var(--color-success);
+  border-color: var(--color-success);
+}

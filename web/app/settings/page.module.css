@@ -1,0 +1,225 @@
+.studio {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-md);
+}
+
+@media (max-width: 860px) {
+  .studio {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-height: 0;
+  padding: var(--space-lg);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-surface-low) 95%, transparent);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+}
+
+.radioGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-sm);
+}
+
+.radioCard {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  cursor: pointer;
+}
+
+.radioCard[data-checked="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-container);
+  color: var(--color-on-accent-container);
+}
+
+.radioCard input {
+  margin-top: 3px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.radioCard strong {
+  display: block;
+}
+
+.radioCard span {
+  font-size: 0.9rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1 1 12rem;
+}
+
+.field label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.select {
+  min-height: 48px;
+  padding: 0 var(--space-sm);
+  border: 2px solid var(--color-outline-variant);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+.sliderBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border: 2px solid var(--color-outline-variant);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  flex: 1 1 12rem;
+}
+
+.sliderHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.readout {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+}
+
+.themeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--space-sm);
+}
+
+.themeSwatch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  min-height: 48px;
+  padding: var(--space-sm);
+  border-radius: var(--radius);
+  border-width: 2px;
+  border-style: solid;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.themeSwatch[data-selected="true"] {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.toggleRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 2px solid var(--color-outline-variant);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+}
+
+.checkboxCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding: var(--space-sm);
+  border: 2px solid var(--color-outline-variant);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  cursor: pointer;
+  flex: 1 1 14rem;
+}
+
+.checkboxCard input {
+  width: 22px;
+  height: 22px;
+}
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 2px solid var(--color-outline-variant);
+}
+
+.statusText {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-height: 0;
+  padding: var(--space-lg);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-surface-low) 95%, transparent);
+}
+
+.previewHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--color-outline-variant);
+}
+
+.previewHead h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.previewBox {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-md);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-ink);
+}

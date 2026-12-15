@@ -20,6 +20,12 @@ venv/
 build/
 dist/
 
+# Model weights
+*.pt
+*.pth
+*.onnx
+*.keras
+
 # Results caches / heavy run artifacts (keep results/*.json, configs, logs — see PLAN.md)
 results/**/cache/
 results/**/*.ckpt
@@ -32,3 +38,8 @@ wandb/
 .DS_Store
 .vscode/
 .idea/
+
+# Local tooling
+.kiro/
+demo/data/
+demo/uploads/
