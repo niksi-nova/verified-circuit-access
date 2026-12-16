@@ -630,7 +630,14 @@ def extract_netlist(
                 else:
                     split.append(c)
             contacts = split
-            cost = np.array([anchor_cost(cx, cy) for cx, cy, _, _ in contacts])
+            # A wire reaching nothing else (often designator text) loses a
+            # terminal to one that does.
+            cost = np.array(
+                [
+                    np.add(anchor_cost(cx, cy), 1.0 * (anchor_hits[root] < 2))
+                    for cx, cy, root, _ in contacts
+                ]
+            )
             rows, cols = linear_sum_assignment(cost)
             for r, c in zip(rows, cols, strict=True):
                 terminal = names[c]

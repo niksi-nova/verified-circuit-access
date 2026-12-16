@@ -273,3 +273,19 @@ def test_wire_passing_a_ground_symbol_is_not_grounded():
     result = extract_netlist(image, [top, gnd, left, right])
     nets = {e.component_id: n.name for n in result.netlist.nets for e in n.endpoints}
     assert nets["C2"] == nets["C3"] != "GND"
+
+
+def test_designator_text_does_not_take_a_terminal_from_a_wire():
+    image, draw = canvas((400, 300))
+    box = (113, 88, 155, 131)
+    rail = resistor(draw, (300, 55, 340, 90))
+    wire(draw, (60, 73), (300, 73))  # supply rail along the top
+    wire(draw, (115, 73), (115, 88))  # source stub up to it
+    draw.rectangle((90, 90, 108, 104), fill="black")  # "M3" beside the box
+    gate = resistor(draw, (220, 95, 260, 125))
+    wire(draw, (155, 110), (220, 110))
+    drain = resistor(draw, (100, 200, 130, 240))
+    wire(draw, (115, 131), (115, 200))
+    mos = Detection("pmos", box, orientation="r")
+    result = extract_netlist(image, [mos, rail, gate, drain])
+    assert frozenset({("C1", "Source"), ("C2", "Pos")}) in nets_of(result)
