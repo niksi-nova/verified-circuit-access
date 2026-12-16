@@ -87,22 +87,27 @@ test("English and Kannada voice commands control lessons and stop listening expl
   await mockLessonVoices(page);
   await page.addInitScript(() => {
     type Result = { resultIndex: number; results: { isFinal: boolean; 0: { transcript: string } }[] };
-    let current: { onresult: ((event: Result) => void) | null } | null = null;
+    let current: { onresult: ((event: Result) => void) | null; onend: (() => void) | null } | null = null;
     Object.defineProperty(window, "SpeechRecognition", { configurable: true, value: class {
       onresult: ((event: Result) => void) | null = null;
       onend: (() => void) | null = null;
-      start() { current = { onresult: (event) => this.onresult?.(event) }; document.documentElement.dataset.lessonMic = "listening"; }
+      start() { current = { onresult: (event) => this.onresult?.(event), onend: () => this.onend?.() }; document.documentElement.dataset.lessonMic = "listening"; document.documentElement.dataset.micStarts = String(Number(document.documentElement.dataset.micStarts ?? 0) + 1); }
       abort() { document.documentElement.dataset.lessonMic = "off"; }
     } });
     window.addEventListener("lesson-command", (event) => {
       current?.onresult?.({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: (event as CustomEvent<string>).detail } }] });
+      current?.onend?.();
     });
   });
   await page.goto("/lessons/easy-01-basic-closed-circuit");
   await expect(page.getByRole("combobox", { name: "Reading voice" })).toBeEnabled();
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-lesson-mic", "listening");
-  const say = (text: string) => page.evaluate((detail) => window.dispatchEvent(new CustomEvent("lesson-command", { detail })), text);
+  const say = async (text: string) => {
+    const starts = Number(await page.locator("html").getAttribute("data-mic-starts"));
+    await page.evaluate((detail) => window.dispatchEvent(new CustomEvent("lesson-command", { detail })), text);
+    await expect.poll(async () => Number(await page.locator("html").getAttribute("data-mic-starts"))).toBeGreaterThan(starts);
+  };
   await say("pause");
   await expect(page.getByRole("button", { name: "Resume", exact: true })).toBeVisible();
   await say("ಮುಂದುವರಿಸಿ");
@@ -115,6 +120,48 @@ test("English and Kannada voice commands control lessons and stop listening expl
   await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Stop listening", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-lesson-mic", "off");
+});
+
+test("main lesson Play accepts interim pause and continue commands across recognition restarts", async ({ page }) => {
+  await mockLessonVoices(page);
+  await page.addInitScript(() => {
+    type Result = { resultIndex: number; results: { isFinal: boolean; 0: { transcript: string } }[] };
+    let current: { onresult: ((event: Result) => void) | null; onend: (() => void) | null };
+    Object.defineProperty(window, "SpeechRecognition", { configurable: true, value: class {
+      onresult: ((event: Result) => void) | null = null;
+      onend: (() => void) | null = null;
+      continuous = true;
+      interimResults = false;
+      start() {
+        current = { onresult: (event) => this.onresult?.(event), onend: () => this.onend?.() };
+        document.documentElement.dataset.shortSessions = String(!this.continuous && this.interimResults);
+        document.documentElement.dataset.commandStarts = String(Number(document.documentElement.dataset.commandStarts ?? 0) + 1);
+      }
+      abort() {}
+    } });
+    window.addEventListener("main-command", (event) => {
+      const { text, final, end } = (event as CustomEvent<{ text: string; final: boolean; end: boolean }>).detail;
+      current.onresult?.({ resultIndex: 0, results: [{ isFinal: final, 0: { transcript: text } }] });
+      if (end) current.onend?.();
+    });
+  });
+  await page.goto("/lessons/easy-01-basic-closed-circuit");
+  await expect(page.getByRole("combobox", { name: "Reading voice" })).toBeEnabled();
+  await page.getByRole("group", { name: "Audio controls" }).getByRole("button", { name: "Resume", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-short-sessions", "true");
+  const say = (text: string, final = false, end = false) => page.evaluate((detail) => window.dispatchEvent(new CustomEvent("main-command", { detail })), { text, final, end });
+  await say("pause");
+  await expect(page.getByRole("button", { name: "Resume", exact: true })).toBeVisible();
+  await say("pause", true, true);
+  await expect(page.locator("html")).toHaveAttribute("data-command-starts", "2");
+  await say("ಮುಂದುವರಿಸಿ", false);
+  await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
+  await say("ಮುಂದುವರಿಸಿ", true, true);
+  await expect(page.locator("html")).toHaveAttribute("data-command-starts", "3");
+  await say("faster");
+  await say("faster", true, true);
+  await expect(page.getByRole("combobox", { name: "Speed", exact: true })).toHaveValue("1.25");
+  await page.getByRole("button", { name: "Stop listening", exact: true }).click();
 });
 
 test("the lesson chatbot accepts a spoken question, uses current context and reads its answer", async ({ page }) => {

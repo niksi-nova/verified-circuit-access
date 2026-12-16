@@ -12,12 +12,14 @@ type Recognition = {
 type SpeechWindow = Window & { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
 
 /** User-initiated microphone input. Every exit path releases the microphone and stale results are discarded. */
-export function useSpeechInput(locale: "en" | "kn", onTranscript: (text: string) => void, continuous = true) {
+export function useSpeechInput(locale: "en" | "kn", onTranscript: (text: string) => void, continuous = true, acceptInterim?: (text: string) => boolean) {
   const [listening, setListening] = useState(false);
   const [error, setError] = useState("");
   const [usingSarvam, setUsingSarvam] = useState(false);
   const handler = useRef(onTranscript);
   useEffect(() => { handler.current = onTranscript; }, [onTranscript]);
+  const interimFilter = useRef(acceptInterim);
+  useEffect(() => { interimFilter.current = acceptInterim; }, [acceptInterim]);
   const active = useRef(false);
   const generation = useRef(0);
   const recognition = useRef<Recognition | null>(null);
@@ -57,16 +59,21 @@ export function useSpeechInput(locale: "en" | "kn", onTranscript: (text: string)
       const current = new Speech();
       recognition.current = current;
       current.lang = locale === "kn" ? "kn-IN" : "en-IN";
-      current.continuous = continuous;
-      current.interimResults = false;
+      // Keep command mode alive by restarting short recognition sessions. Some
+      // browsers never finalize continuous results while narration is audible.
+      current.continuous = false;
+      current.interimResults = continuous;
+      const delivered = new Set<number>();
       current.onresult = (event) => {
         if (!active.current || token !== generation.current) return;
         for (let i = event.resultIndex; i < event.results.length; i++) {
-          if (event.results[i].isFinal) {
-            const transcript = event.results[i][0].transcript.trim();
+          const result = event.results[i];
+          const transcript = result[0].transcript.trim();
+          if (!delivered.has(i) && transcript && (result.isFinal || continuous && interimFilter.current?.(transcript))) {
+            delivered.add(i);
             if (!continuous) stop();
-            if (transcript) handler.current(transcript);
-            if (!continuous) return;
+            handler.current(transcript);
+            if (!continuous || !active.current || token !== generation.current) return;
           }
         }
       };
@@ -83,7 +90,11 @@ export function useSpeechInput(locale: "en" | "kn", onTranscript: (text: string)
       };
       current.onend = () => {
         if (!active.current || token !== generation.current) return;
-        if (continuous) timer.current = setTimeout(() => { try { current.start(); } catch { stop(); } }, 250);
+        if (continuous) timer.current = setTimeout(() => {
+          if (!active.current || token !== generation.current) return;
+          delivered.clear();
+          try { current.start(); } catch { stop(); setError("Microphone listening could not start. Check browser microphone permission, or use the controls."); }
+        }, 250);
         else stop();
       };
       try { current.start(); setListening(true); } catch { stop(); setError("Microphone listening could not start. Check browser microphone permission, or use the controls."); }

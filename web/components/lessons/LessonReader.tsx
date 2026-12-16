@@ -49,7 +49,7 @@ export function LessonReader({
   const answerActive = useRef(false);
   const [voiceCommandsEnabled, setVoiceCommandsEnabled] = useState(true);
   const [lastCommand, setLastCommand] = useState("");
-  const voiceInput = useSpeechInput(locale, handleVoiceCommand);
+  const voiceInput = useSpeechInput(locale, handleVoiceCommand, true, (text) => parseLessonCommand(text) !== null);
 
   function handleVoiceCommand(transcript: string) {
     const command = parseLessonCommand(transcript);
