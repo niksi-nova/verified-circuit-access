@@ -28,6 +28,7 @@ export function LessonReader({
 }) {
   const { locale, text: translate } = useI18n();
   const voiceSelectId = useId();
+  const rateSelectId = useId();
   const [tab, setTab] = useState<LayerTab>("overview");
   const [index, setIndex] = useState<number | null>(null);
   const [highlightIds, setHighlightIds] = useState<string[]>([]);
@@ -205,6 +206,15 @@ export function LessonReader({
               ))}
             </select>
             <Button variant="secondary" onClick={testVoice}>Test voice</Button>
+          </div>
+          <div className={styles.speedField}>
+            <label htmlFor={rateSelectId}>Speed</label>
+            <select id={rateSelectId} value={audio.rate}
+              onChange={(event) => audio.changeRate(Number(event.target.value) - audio.rate)}>
+              {[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((rate) => (
+                <option key={rate} value={rate}>{rate}×</option>
+              ))}
+            </select>
           </div>
           <Tabs
             className={styles.tabs}

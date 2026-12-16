@@ -31,3 +31,24 @@ test("lessons preview and retain the selected reading voice", async ({ page }) =
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-lesson-voice", "Rishi");
 });
+
+
+test("lesson speed selection and faster/slower buttons control narration", async ({ page }) => {
+  await mockLessonVoices(page);
+  await page.goto("/lessons/easy-01-basic-closed-circuit");
+  await expect(page.getByRole("combobox", { name: "Reading voice" })).toBeEnabled();
+  const speed = page.getByRole("combobox", { name: "Speed", exact: true });
+  await speed.selectOption("1.5");
+  await expect(speed).toHaveValue("1.5");
+  await page.getByRole("button", { name: "Test voice", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-lesson-rate", "1.5");
+  await page.getByRole("button", { name: "Slower", exact: true }).click();
+  await expect(speed).toHaveValue("1.25");
+  await expect(page.locator("html")).toHaveAttribute("data-lesson-rate", "1.25");
+  await speed.selectOption("2");
+  await page.getByRole("button", { name: "Faster", exact: true }).click();
+  await expect(speed).toHaveValue("2");
+  await speed.selectOption("0.5");
+  await page.getByRole("button", { name: "Slower", exact: true }).click();
+  await expect(speed).toHaveValue("0.5");
+});

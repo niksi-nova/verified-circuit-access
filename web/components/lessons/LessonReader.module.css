@@ -103,7 +103,8 @@
   gap: var(--space-xs);
   flex: 0 0 auto;
 }
-.voiceField select {
+.voiceField select,
+.speedField select {
   min-width: 0;
   width: 100%;
   min-height: 48px;
@@ -118,3 +119,11 @@
   .voiceField { grid-template-columns: minmax(0, 1fr) max-content; }
   .voiceField label { grid-column: 1 / -1; }
 }
+
+.speedField {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 0 0 auto;
+}
+.speedField select { width: auto; }
