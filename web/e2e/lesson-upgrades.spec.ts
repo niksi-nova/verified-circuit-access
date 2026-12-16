@@ -68,3 +68,17 @@ test("prepared lessons download braille in English and Kannada", async ({ page }
     expect([...bytes].every((value) => value >= 32 && value <= 95 || [10, 12, 13].includes(value))).toBe(true);
   }
 });
+
+test("lessons download a tactile diagram bundle for the selected paper size", async ({ page }) => {
+  await mockLessonVoices(page);
+  await page.goto("/lessons/easy-03-two-resistors-series");
+  await expect(page.getByRole("combobox", { name: "Reading voice" })).toBeEnabled();
+  await page.getByRole("combobox", { name: "Page size", exact: true }).selectOption("Letter");
+  const ready = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download tactile diagram (.zip)", exact: true }).click();
+  const download = await ready;
+  expect(download.suggestedFilename()).toBe("easy-03-two-resistors-series-en-Letter-tactile.zip");
+  const fs = await import("node:fs/promises");
+  const bytes = await fs.readFile((await download.path())!);
+  expect(bytes.subarray(0, 2).toString()).toBe("PK");
+});

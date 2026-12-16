@@ -417,3 +417,32 @@ def lesson_braille(lesson_id: str, lang: Literal["en", "kn"] = "en"):
             "Content-Disposition": f'attachment; filename="{lesson_id}-{lang}.brf"',
         },
     )
+
+
+@app.get("/api/lessons/{lesson_id}/tactile")
+def lesson_tactile(
+    lesson_id: str,
+    lang: Literal["en", "kn"] = "en",
+    page_size: Literal["A4", "Letter"] = "A4",
+):
+    from vca.outputs.lesson_tactile import tactile_bundle
+
+    try:
+        lesson = get_lesson(lesson_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Unknown lesson.") from None
+    try:
+        bundle = tactile_bundle(lesson, lang, page_size)
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        raise HTTPException(
+            status_code=503, detail="The tactile lesson diagram is unavailable."
+        ) from None
+    return Response(
+        bundle,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": (
+                f'attachment; filename="{lesson_id}-{lang}-{page_size}-tactile.zip"'
+            ),
+        },
+    )

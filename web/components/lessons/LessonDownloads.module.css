@@ -7,3 +7,13 @@
 }
 .downloads p { margin: 0; font-size: .85rem; color: var(--color-ink-muted); }
 .downloads [role="alert"] { color: var(--color-error); }
+
+.downloads select {
+  min-height: 48px;
+  padding: var(--space-xs);
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+}

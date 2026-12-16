@@ -25,6 +25,7 @@
 
 .rightCol {
   flex: 1 1 45%;
+  overflow-y: auto;
   min-height: 0;
   min-width: 0;
   display: flex;

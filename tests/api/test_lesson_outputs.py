@@ -50,3 +50,56 @@ def test_lesson_output_rejects_unknown_ids_and_languages():
         ).status_code
         == 422
     )
+
+
+def test_all_tactile_bundles_have_braille_dots_and_complete_parts():
+    import io
+    import xml.etree.ElementTree as ET
+    import zipfile
+
+    from vca.outputs.lesson_tactile import tactile_bundle
+
+    if not shutil.which("lou_translate"):
+        pytest.skip("Liblouis is not installed")
+    for lesson in all_lessons().values():
+        for lang in ("en", "kn"):
+            for size in ("A4", "Letter"):
+                with zipfile.ZipFile(
+                    io.BytesIO(tactile_bundle(lesson, lang, size))
+                ) as bundle:
+                    root = ET.fromstring(bundle.read("01-diagram.svg"))
+                    assert root.attrib["width"].endswith("mm")
+                    assert {
+                        node.attrib["data-part"]
+                        for node in root.iter()
+                        if "data-part" in node.attrib
+                    } == {part["id"] for part in lesson["parts"]}
+                    keys = [name for name in bundle.namelist() if "braille-key" in name]
+                    assert keys
+                    for name in keys:
+                        key = ET.fromstring(bundle.read(name))
+                        circles = [n for n in key.iter() if n.tag.endswith("circle")]
+                        assert circles
+                        assert all(n.attrib["r"] == "0.75" for n in circles)
+                        assert all(
+                            float(n.attrib["cx"]) < 210 and float(n.attrib["cy"]) < 279
+                            for n in circles
+                        )
+
+
+def test_tactile_endpoint_downloads_a_zip_and_validates_page_size():
+    client = TestClient(app)
+    if not shutil.which("lou_translate"):
+        pytest.skip("Liblouis is not installed")
+    response = client.get(
+        "/api/lessons/easy-01-basic-closed-circuit/tactile?lang=kn&page_size=Letter"
+    )
+    assert response.status_code == 200
+    assert response.content.startswith(b"PK")
+    assert "kn-Letter-tactile.zip" in response.headers["content-disposition"]
+    assert (
+        client.get(
+            "/api/lessons/easy-01-basic-closed-circuit/tactile?page_size=bad"
+        ).status_code
+        == 422
+    )

@@ -822,5 +822,9 @@
   "Lesson downloads": "ಪಾಠದ ಡೌನ್‌ಲೋಡ್‌ಗಳು",
   "Preparing braille…": "ಬ್ರೈಲ್ ಸಿದ್ಧಪಡಿಸುತ್ತಿದೆ…",
   "Includes the complete lesson, question and answer in the selected language.": "ಆಯ್ದ ಭಾಷೆಯಲ್ಲಿ ಸಂಪೂರ್ಣ ಪಾಠ, ಪ್ರಶ್ನೆ ಮತ್ತು ಉತ್ತರವನ್ನು ಒಳಗೊಂಡಿದೆ.",
-  "Braille download is unavailable. Check that the local engine and Liblouis are running.": "ಬ್ರೈಲ್ ಡೌನ್‌ಲೋಡ್ ಲಭ್ಯವಿಲ್ಲ. ಸ್ಥಳೀಯ ವ್ಯವಸ್ಥೆ ಮತ್ತು Liblouis ಚಾಲನೆಯಲ್ಲಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ."
+  "Braille download is unavailable. Check that the local engine and Liblouis are running.": "ಬ್ರೈಲ್ ಡೌನ್‌ಲೋಡ್ ಲಭ್ಯವಿಲ್ಲ. ಸ್ಥಳೀಯ ವ್ಯವಸ್ಥೆ ಮತ್ತು Liblouis ಚಾಲನೆಯಲ್ಲಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",
+  "Preparing diagram…": "ಚಿತ್ರ ಸಿದ್ಧಪಡಿಸುತ್ತಿದೆ…",
+  "Download tactile diagram (.zip)": "ಸ್ಪರ್ಶಚಿತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (.zip)",
+  "Diagram bundle includes a tactile SVG and braille parts key. Print at 100% scale.": "ಚಿತ್ರದ ಕಟ್ಟು ಸ್ಪರ್ಶ SVG ಮತ್ತು ಬ್ರೈಲ್ ಭಾಗಗಳ ಪಟ್ಟಿಯನ್ನು ಒಳಗೊಂಡಿದೆ. 100% ಪ್ರಮಾಣದಲ್ಲಿ ಮುದ್ರಿಸಿ.",
+  "Lesson download is unavailable. Check that the local engine and Liblouis are running.": "ಪಾಠದ ಡೌನ್‌ಲೋಡ್ ಲಭ್ಯವಿಲ್ಲ. ಸ್ಥಳೀಯ ವ್ಯವಸ್ಥೆ ಮತ್ತು Liblouis ಚಾಲನೆಯಲ್ಲಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ."
 }
