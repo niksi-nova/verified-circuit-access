@@ -377,7 +377,14 @@ def _side_labels(labels: np.ndarray, box: Box, reach: int) -> dict[str, set[int]
         "top": labels[max(0, y1 - reach) : y1, x1:x2],
         "bottom": labels[y2 : min(h, y2 + reach), x1:x2],
     }
-    return {side: set(np.unique(s)) - {0} for side, s in strips.items()}
+    sides = {side: set(np.unique(s)) - {0} for side, s in strips.items()}
+    # A wire alone on one side that also shows on another (text or an arrow
+    # touching it just past the box) belongs to the side it is alone on.
+    alone = {next(iter(v)): k for k, v in sides.items() if len(v) == 1}
+    return {
+        k: v if len(v) == 1 else {x for x in v if alone.get(x, k) == k}
+        for k, v in sides.items()
+    }
 
 
 def extract_netlist(

@@ -289,3 +289,14 @@ def test_designator_text_does_not_take_a_terminal_from_a_wire():
     mos = Detection("pmos", box, orientation="r")
     result = extract_netlist(image, [mos, rail, gate, drain])
     assert frozenset({("C1", "Source"), ("C2", "Pos")}) in nets_of(result)
+
+
+def test_wire_grazing_a_hop_corner_stays_on_its_own_side():
+    from vca.netting.extract import _side_labels
+
+    labels = np.zeros((40, 40), int)
+    labels[18:22, 0:10] = 1  # left wire, its end grazes the bottom strip
+    labels[20:23, 10:12] = 1
+    labels[20:40, 18:22] = 2  # wire leaving the bottom
+    sides = _side_labels(labels, (10, 10, 30, 20), 5)
+    assert sides["left"] == {1} and sides["bottom"] == {2}
