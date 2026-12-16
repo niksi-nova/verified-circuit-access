@@ -491,26 +491,40 @@ def extract_netlist(
                     uf.union(la, lb)
 
     def ring_contacts(box: Box) -> list[tuple[float, float, int, int]]:
-        """(x, y, root label, size) of each wire end touching a box's ring."""
+        """(x, y, root label, points where it meets the box) of each wire
+        end touching a box's ring."""
         ox1, oy1, ox2, oy2 = _clip(box, pad + reach, ink.shape)
         ix1, iy1, ix2, iy2 = _clip(box, pad, ink.shape)
         ring = np.zeros_like(wires[oy1:oy2, ox1:ox2])
         ring[:] = wires[oy1:oy2, ox1:ox2]
         ring[iy1 - oy1 : iy2 - oy1, ix1 - ox1 : ix2 - ox1] = False
         parts, m = ndimage.label(ring, structure=_EIGHT)
+        # Where wires meet the box: a wire that loops round the symbol from
+        # one terminal to another (a diode-connected gate) meets it twice.
+        edge = np.zeros_like(ring)
+        edge[
+            max(0, iy1 - oy1 - 2) : iy2 - oy1 + 2, max(0, ix1 - ox1 - 2) : ix2 - ox1 + 2
+        ] = True
+        entries, _ = ndimage.label(ring & edge, structure=_EIGHT)
         found = []
         for k in range(1, m + 1):
             ys, xs = np.nonzero(parts == k)
             roots = Counter(uf.find(int(v)) for v in labels[oy1 + ys, ox1 + xs] if v)
-            if roots:
-                found.append(
-                    (
-                        float(xs.mean() + ox1),
-                        float(ys.mean() + oy1),
-                        roots.most_common(1)[0][0],
-                        len(xs),
-                    )
+            if not roots:
+                continue
+            meets = []
+            for e in np.unique(entries[ys, xs]):
+                if e:
+                    ey, ex = np.nonzero(entries == e)
+                    meets.append((float(ex.mean() + ox1), float(ey.mean() + oy1)))
+            found.append(
+                (
+                    float(xs.mean() + ox1),
+                    float(ys.mean() + oy1),
+                    roots.most_common(1)[0][0],
+                    meets,
                 )
+            )
         return found
 
     # Rails merge every net that touches them.
@@ -526,7 +540,7 @@ def extract_netlist(
     # A net matters if it reaches two anchors (terminals / rails / ports);
     # isolated ink near a box (designator text such as "M1") is ignored.
     contacts_by_component = [
-        ring_contacts(d.box) + [(x, y, uf.find(r), 1) for x, y, r in seams.get(i, [])]
+        ring_contacts(d.box) + [(x, y, uf.find(r), []) for x, y, r in seams.get(i, [])]
         for i, d in enumerate(components)
     ]
     anchor_hits: Counter[int] = Counter()
@@ -595,6 +609,18 @@ def extract_netlist(
                 if len({c[2] for c in on_line}) == 1 and len(on_line) > 1:
                     keep = min(on_line, key=lambda c: min(anchor_cost(c[0], c[1])))
                     contacts = [c for c in contacts if c not in on_line or c is keep]
+            # A wire that loops round the symbol from one terminal to another
+            # (a diode-connected gate) meets the box once at each.
+            split = []
+            for c in contacts:
+                nearest = {}
+                for ex, ey in c[3]:
+                    nearest.setdefault(int(np.argmin(anchor_cost(ex, ey))), (ex, ey))
+                if len(nearest) > 1:
+                    split += [(ex, ey, c[2], [(ex, ey)]) for ex, ey in nearest.values()]
+                else:
+                    split.append(c)
+            contacts = split
             cost = np.array([anchor_cost(cx, cy) for cx, cy, _, _ in contacts])
             rows, cols = linear_sum_assignment(cost)
             for r, c in zip(rows, cols, strict=True):

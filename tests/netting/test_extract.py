@@ -244,3 +244,18 @@ def test_tall_capacitor_wired_left_right_takes_the_wire_axis():
     assert report.layout.orientation_source == "contacts"
     assert not report.unconnected_terminals
     assert len(result.netlist.nets) == 2
+
+
+def test_diode_loop_hugging_the_symbol_feeds_gate_and_drain():
+    image, draw = canvas((300, 300))
+    box = (120, 110, 170, 190)
+    draw.rectangle(box, outline="black", width=W)
+    # Gate tied to drain by a loop that runs just outside the box.
+    wire(draw, (120, 150), (112, 150), (112, 102), (178, 102), (178, 112), (170, 112))
+    wire(draw, (170, 188), (260, 188))  # source
+    left = resistor(draw, (230, 60, 260, 90))
+    wire(draw, (245, 90), (245, 102), (178, 102))  # the loop's net goes on
+    result = extract_netlist(image, [Detection("nmos", box), left])
+    report = result.components[0]
+    assert report.terminal_nets["Gate"] == report.terminal_nets["Drain"]
+    assert not report.unconnected_terminals
