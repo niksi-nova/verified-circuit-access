@@ -82,3 +82,37 @@ test("lessons download a tactile diagram bundle for the selected paper size", as
   const bytes = await fs.readFile((await download.path())!);
   expect(bytes.subarray(0, 2).toString()).toBe("PK");
 });
+
+test("English and Kannada voice commands control lessons and stop listening explicitly", async ({ page }) => {
+  await mockLessonVoices(page);
+  await page.addInitScript(() => {
+    type Result = { resultIndex: number; results: { isFinal: boolean; 0: { transcript: string } }[] };
+    let current: { onresult: ((event: Result) => void) | null } | null = null;
+    Object.defineProperty(window, "SpeechRecognition", { configurable: true, value: class {
+      onresult: ((event: Result) => void) | null = null;
+      onend: (() => void) | null = null;
+      start() { current = { onresult: (event) => this.onresult?.(event) }; document.documentElement.dataset.lessonMic = "listening"; }
+      abort() { document.documentElement.dataset.lessonMic = "off"; }
+    } });
+    window.addEventListener("lesson-command", (event) => {
+      current?.onresult?.({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: (event as CustomEvent<string>).detail } }] });
+    });
+  });
+  await page.goto("/lessons/easy-01-basic-closed-circuit");
+  await expect(page.getByRole("combobox", { name: "Reading voice" })).toBeEnabled();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-lesson-mic", "listening");
+  const say = (text: string) => page.evaluate((detail) => window.dispatchEvent(new CustomEvent("lesson-command", { detail })), text);
+  await say("pause");
+  await expect(page.getByRole("button", { name: "Resume", exact: true })).toBeVisible();
+  await say("ಮುಂದುವರಿಸಿ");
+  await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
+  await say("ನಿಧಾನವಾಗಿ");
+  await expect(page.getByRole("combobox", { name: "Speed", exact: true })).toHaveValue("0.75");
+  await say("faster");
+  await expect(page.getByRole("combobox", { name: "Speed", exact: true })).toHaveValue("1");
+  await say("What happens if I pause here?");
+  await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Stop listening", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-lesson-mic", "off");
+});

@@ -826,5 +826,15 @@
   "Preparing diagram…": "ಚಿತ್ರ ಸಿದ್ಧಪಡಿಸುತ್ತಿದೆ…",
   "Download tactile diagram (.zip)": "ಸ್ಪರ್ಶಚಿತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (.zip)",
   "Diagram bundle includes a tactile SVG and braille parts key. Print at 100% scale.": "ಚಿತ್ರದ ಕಟ್ಟು ಸ್ಪರ್ಶ SVG ಮತ್ತು ಬ್ರೈಲ್ ಭಾಗಗಳ ಪಟ್ಟಿಯನ್ನು ಒಳಗೊಂಡಿದೆ. 100% ಪ್ರಮಾಣದಲ್ಲಿ ಮುದ್ರಿಸಿ.",
-  "Lesson download is unavailable. Check that the local engine and Liblouis are running.": "ಪಾಠದ ಡೌನ್‌ಲೋಡ್ ಲಭ್ಯವಿಲ್ಲ. ಸ್ಥಳೀಯ ವ್ಯವಸ್ಥೆ ಮತ್ತು Liblouis ಚಾಲನೆಯಲ್ಲಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ."
+  "Lesson download is unavailable. Check that the local engine and Liblouis are running.": "ಪಾಠದ ಡೌನ್‌ಲೋಡ್ ಲಭ್ಯವಿಲ್ಲ. ಸ್ಥಳೀಯ ವ್ಯವಸ್ಥೆ ಮತ್ತು Liblouis ಚಾಲನೆಯಲ್ಲಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",
+  "Voice commands": "ಧ್ವನಿ ಸೂಚನೆಗಳು",
+  "Listen when I play the lesson": "ಪಾಠವನ್ನು ಓದುವಾಗ ಧ್ವನಿ ಸೂಚನೆಗಳನ್ನು ಕೇಳಿ",
+  "Say play, pause, continue, slow, faster, next or repeat in English or Kannada. The command language follows the lesson language.": "ಓದಿ, ವಿರಾಮ ನೀಡಿ, ಮುಂದುವರಿಸಿ, ನಿಧಾನವಾಗಿ, ವೇಗವಾಗಿ, ಮುಂದಿನ ಭಾಗ ಅಥವಾ ಮತ್ತೆ ಓದಿ ಎಂದು ಹೇಳಿ. ಸೂಚನೆಯ ಭಾಷೆಯು ಪಾಠದ ಭಾಷೆಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ.",
+  "Microphone audio uses browser speech recognition, or Sarvam transcription when browser recognition is unavailable.": "ಮೈಕ್ರೋಫೋನ್ ಧ್ವನಿಗೆ ಬ್ರೌಸರ್‌ನ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಬಳಸಲಾಗುತ್ತದೆ. ಅದು ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ Sarvam ಬಳಸಲಾಗುತ್ತದೆ.",
+  "Listening for voice commands": "ಧ್ವನಿ ಸೂಚನೆಗಳಿಗಾಗಿ ಕೇಳುತ್ತಿದೆ",
+  "Microphone is off": "ಮೈಕ್ರೋಫೋನ್ ನಿಷ್ಕ್ರಿಯವಾಗಿದೆ",
+  "Last command:": "ಕೊನೆಯ ಸೂಚನೆ:",
+  "Stop listening": "ಕೇಳುವುದನ್ನು ನಿಲ್ಲಿಸಿ",
+  "Microphone listening could not start. Check browser microphone permission, or use the controls.": "ಮೈಕ್ರೋಫೋನ್ ಪ್ರಾರಂಭಿಸಲಾಗಲಿಲ್ಲ. ಬ್ರೌಸರ್‌ನ ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿ ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಬಟನ್‌ಗಳನ್ನು ಬಳಸಿ.",
+  "Speech transcription is unavailable. Use the controls or type your question.": "ಧ್ವನಿಯನ್ನು ಪಠ್ಯಕ್ಕೆ ಬದಲಾಯಿಸುವುದು ಲಭ್ಯವಿಲ್ಲ. ಬಟನ್‌ಗಳನ್ನು ಬಳಸಿ ಅಥವಾ ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ."
 }

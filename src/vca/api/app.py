@@ -446,3 +446,31 @@ def lesson_tactile(
             ),
         },
     )
+
+
+@app.post("/api/lessons/speech/transcribe")
+async def lesson_transcription(
+    file: UploadFile = File(...), lang: Literal["en", "kn"] = Form("en")
+):
+    from starlette.concurrency import run_in_threadpool
+
+    from vca.outputs.lesson_speech import transcribe
+
+    audio = await file.read(2 * 1024 * 1024 + 1)
+    await file.close()
+    mime = (file.content_type or "").split(";")[0]
+    if len(audio) > 2 * 1024 * 1024 or not audio:
+        raise HTTPException(
+            status_code=413, detail="Microphone clip is empty or too large."
+        )
+    try:
+        text = await run_in_threadpool(transcribe, audio, mime, lang)
+    except (OSError, ValueError, RuntimeError, KeyError):
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Speech transcription is unavailable. "
+                "Use the lesson controls or type your question."
+            ),
+        ) from None
+    return {"transcript": text}
