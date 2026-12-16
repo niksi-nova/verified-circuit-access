@@ -46,12 +46,12 @@ export function useSpeechInput(locale: "en" | "kn", onTranscript: (text: string)
     setListening(false);
   }, []);
 
-  const start = useCallback(async () => {
+  const start = useCallback(async function begin(forceRecording = false) {
     if (active.current) return;
     active.current = true;
     const token = ++generation.current;
     setError("");
-    const Speech = (window as SpeechWindow).SpeechRecognition ?? (window as SpeechWindow).webkitSpeechRecognition;
+    const Speech = forceRecording ? undefined : (window as SpeechWindow).SpeechRecognition ?? (window as SpeechWindow).webkitSpeechRecognition;
     if (Speech) {
       setUsingSarvam(false);
       const current = new Speech();
@@ -71,6 +71,12 @@ export function useSpeechInput(locale: "en" | "kn", onTranscript: (text: string)
         }
       };
       current.onerror = (event) => {
+        if (!active.current || token !== generation.current) return;
+        if (["network", "language-not-supported", "service-not-allowed"].includes(event.error)) {
+          stop();
+          void begin(true);
+          return;
+        }
         if (event.error === "no-speech" || event.error === "aborted") return;
         stop();
         setError("Microphone listening could not start. Check browser microphone permission, or use the controls.");

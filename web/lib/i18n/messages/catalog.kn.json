@@ -836,5 +836,19 @@
   "Last command:": "ಕೊನೆಯ ಸೂಚನೆ:",
   "Stop listening": "ಕೇಳುವುದನ್ನು ನಿಲ್ಲಿಸಿ",
   "Microphone listening could not start. Check browser microphone permission, or use the controls.": "ಮೈಕ್ರೋಫೋನ್ ಪ್ರಾರಂಭಿಸಲಾಗಲಿಲ್ಲ. ಬ್ರೌಸರ್‌ನ ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿ ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಬಟನ್‌ಗಳನ್ನು ಬಳಸಿ.",
-  "Speech transcription is unavailable. Use the controls or type your question.": "ಧ್ವನಿಯನ್ನು ಪಠ್ಯಕ್ಕೆ ಬದಲಾಯಿಸುವುದು ಲಭ್ಯವಿಲ್ಲ. ಬಟನ್‌ಗಳನ್ನು ಬಳಸಿ ಅಥವಾ ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ."
+  "Speech transcription is unavailable. Use the controls or type your question.": "ಧ್ವನಿಯನ್ನು ಪಠ್ಯಕ್ಕೆ ಬದಲಾಯಿಸುವುದು ಲಭ್ಯವಿಲ್ಲ. ಬಟನ್‌ಗಳನ್ನು ಬಳಸಿ ಅಥವಾ ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ.",
+  "Ask about this lesson": "ಈ ಪಾಠದ ಬಗ್ಗೆ ಕೇಳಿ",
+  "Lesson tutor": "ಪಾಠದ ಸಹಾಯಕ",
+  "Lesson conversation": "ಪಾಠದ ಸಂಭಾಷಣೆ",
+  "Questions use this lesson’s diagram and explanation and are sent to Gemini.": "ಪ್ರಶ್ನೆಗಳಿಗಾಗಿ ಈ ಪಾಠದ ಚಿತ್ರ ಮತ್ತು ವಿವರಣೆಯನ್ನು ಬಳಸಲಾಗುತ್ತದೆ ಮತ್ತು ಅವನ್ನು Geminiಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
+  "Your question": "ನಿಮ್ಮ ಪ್ರಶ್ನೆ",
+  "Thinking…": "ಉತ್ತರ ಸಿದ್ಧಪಡಿಸುತ್ತಿದೆ…",
+  "Ask question": "ಪ್ರಶ್ನೆ ಕೇಳಿ",
+  "Ask by voice": "ಮಾತಿನ ಮೂಲಕ ಕೇಳಿ",
+  "Listening for your question…": "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳುತ್ತಿದೆ…",
+  "Pause answer": "ಉತ್ತರ ಓದುವುದಕ್ಕೆ ವಿರಾಮ ನೀಡಿ",
+  "Read answer": "ಉತ್ತರ ಓದಿ",
+  "You": "ನೀವು",
+  "Tutor": "ಸಹಾಯಕ",
+  "The lesson tutor is unavailable. Please try again or ask your teacher.": "ಪಾಠದ ಸಹಾಯಕ ಲಭ್ಯವಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ನಿಮ್ಮ ಶಿಕ್ಷಕರನ್ನು ಕೇಳಿ."
 }

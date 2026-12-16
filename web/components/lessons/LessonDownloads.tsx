@@ -22,7 +22,10 @@ export function LessonDownloads({ lessonId }: { lessonId: string }) {
       const link = document.createElement("a");
       link.href = url;
       link.download = format === "braille" ? `${lessonId}-${locale}.brf` : `${lessonId}-${locale}-${pageSize}-tactile.zip`;
+      link.hidden = true;
+      document.body.appendChild(link);
       link.click();
+      link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch {
       setError("Lesson download is unavailable. Check that the local engine and Liblouis are running.");

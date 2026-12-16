@@ -116,3 +116,94 @@ test("English and Kannada voice commands control lessons and stop listening expl
   await page.getByRole("button", { name: "Stop listening", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-lesson-mic", "off");
 });
+
+test("the lesson chatbot accepts a spoken question, uses current context and reads its answer", async ({ page }) => {
+  await mockLessonVoices(page);
+  await page.addInitScript(() => {
+    type Result = { resultIndex: number; results: { isFinal: boolean; 0: { transcript: string } }[] };
+    let deliver: ((event: Result) => void) | null = null;
+    Object.defineProperty(window, "SpeechRecognition", { configurable: true, value: class {
+      onresult: ((event: Result) => void) | null = null;
+      onend: (() => void) | null = null;
+      start() { deliver = (event) => this.onresult?.(event); document.documentElement.dataset.chatMic = "listening"; }
+      abort() { document.documentElement.dataset.chatMic = "off"; }
+    } });
+    window.addEventListener("ask-lesson", (event) => deliver?.({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: (event as CustomEvent<string>).detail } }] }));
+  });
+  const answer = "R1 and R2 lie on one path. Their resistances add to 12 ohms.";
+  await page.route("**/api/lessons/easy-03-two-resistors-series/chat", async (route) => {
+    const payload = route.request().postDataJSON();
+    expect(payload.lang).toBe("en");
+    expect(payload.current_text.length).toBeGreaterThan(20);
+    expect(payload.question).toBe("Why are these resistors in series?");
+    await route.fulfill({ json: { answer, lesson_id: "easy-03-two-resistors-series", part_ids: ["r1", "r2"] } });
+  });
+  await page.goto("/lessons/easy-03-two-resistors-series");
+  await expect(page.getByRole("combobox", { name: "Reading voice" })).toBeEnabled();
+  await page.getByRole("button", { name: "Ask about this lesson", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Lesson tutor" });
+  await expect(dialog).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-chat-mic", "listening");
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("ask-lesson", { detail: "Why are these resistors in series?" })));
+  await expect(dialog.getByRole("log")).toContainText(answer);
+  await expect(page.locator("html")).toHaveAttribute("data-lesson-speech", answer);
+  await expect(page.locator("html")).toHaveAttribute("data-chat-mic", "off");
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+});
+
+for (const speechMode of ["missing", "unsupported"] as const) {
+test(`lesson voice input falls back to Sarvam clips and releases the microphone (${speechMode})`, async ({ page }) => {
+  await mockLessonVoices(page);
+  await page.addInitScript((mode) => {
+    Object.defineProperty(window, "SpeechRecognition", { configurable: true, value: mode === "missing" ? undefined : class {
+      onerror: ((event: { error: string }) => void) | null = null;
+      start() { queueMicrotask(() => this.onerror?.({ error: "language-not-supported" })); }
+      abort() {}
+    } });
+    Object.defineProperty(window, "webkitSpeechRecognition", { configurable: true, value: undefined });
+    Object.defineProperty(navigator.mediaDevices, "getUserMedia", { configurable: true, value: async () => {
+      const context = new AudioContext();
+      await context.resume();
+      const oscillator = context.createOscillator();
+      const destination = context.createMediaStreamDestination();
+      oscillator.connect(destination);
+      oscillator.start();
+      setTimeout(() => oscillator.stop(), 1000);
+      Object.defineProperty(window, "lessonTestTrack", { configurable: true, value: destination.stream.getAudioTracks()[0] });
+      return destination.stream;
+    } });
+  }, speechMode);
+  await page.route("**/api/lessons/speech/transcribe", async (route) => {
+    const body = route.request().postDataBuffer()!;
+    expect(body.length).toBeGreaterThan(500);
+    expect(body.toString()).toContain("audio/webm");
+    await route.fulfill({ json: { transcript: "pause" } });
+  });
+  await page.goto("/lessons/easy-01-basic-closed-circuit");
+  await expect(page.getByRole("combobox", { name: "Reading voice" })).toBeEnabled();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Stop listening", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Resume", exact: true })).toBeVisible({ timeout: 10000 });
+  await page.getByRole("button", { name: "Stop listening", exact: true }).click();
+  expect(await page.evaluate(() => (Reflect.get(window, "lessonTestTrack") as MediaStreamTrack).readyState)).toBe("ended");
+});
+}
+
+test("lesson upgrades and the tutor fit a small screen", async ({ page }, testInfo) => {
+  await mockLessonVoices(page);
+  await page.addInitScript(() => Object.defineProperty(window, "SpeechRecognition", { configurable: true, value: class {
+    start() {} abort() {}
+  } }));
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/lessons/easy-01-basic-closed-circuit");
+  await expect(page.getByRole("combobox", { name: "Reading voice" })).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.getByRole("button", { name: "Ask about this lesson", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Lesson tutor" });
+  await expect(dialog.getByRole("textbox", { name: "Your question" })).toBeVisible();
+  const box = (await dialog.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(320);
+  await page.screenshot({ path: testInfo.outputPath("lesson-tutor-mobile.png") });
+});

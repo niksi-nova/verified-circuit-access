@@ -63,6 +63,32 @@ the server. Translation responses that change protected IDs or values are
 rejected and the source text remains visible. No Gemini calls are used for
 translation. This does not replace a Kannada-speaking teacher's review.
 
+## Prepared lesson controls
+
+Prepared lessons offer saved voice selection, voice preview, a 0.5×–2× speed
+selector, and slower/faster buttons. Starting lesson playback also starts voice
+commands after browser microphone permission. Say play, continue, pause, slow,
+faster, next, previous or repeat; Kannada commands follow the selected language.
+Use **Stop listening** or turn off the voice-command checkbox to stop microphone
+capture. Browser recognition is used where available; otherwise short speech
+clips go to Sarvam using `SARVAM_API_KEY` and `SARVAM_STT_MODEL` (default `saaras:v4`).
+Recordings are not saved by this application.
+
+Each lesson downloads complete English/Kannada braille text as BRF. The tactile
+ZIP contains print-sized A4 or Letter SVG pages: a raised circuit schematic
+with braille part numbers and separate braille key pages. Print at 100% scale
+with appropriate tactile production equipment. Layouts are authored from the
+prepared lessons, with all 20 covered; they need teacher and tactile-specialist
+review before student use.
+
+**Ask about this lesson** opens a spoken or typed conversation. The server sends
+that lesson's original diagram, explanation, current passage and limited chat
+history to Gemini, using the existing `GEMINI_API_KEY` and `GEMINI_MODEL`. Answers
+use the selected language and may be read aloud. Opening the tutor pauses lesson
+playback and command listening; question listening stops before the answer is
+spoken. Closing the tutor stops its microphone/audio and cancels the pending
+request. This feature is available only in prepared lessons.
+
 ## System architecture
 
 ```mermaid

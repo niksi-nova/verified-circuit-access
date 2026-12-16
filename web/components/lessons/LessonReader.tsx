@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useId } from "react"
 import { AudioBar } from "@/components/ui/AudioBar";
 import { Button } from "@/components/ui/Button";
 import { Tabs } from "@/components/ui/Tabs";
+import { LessonChatbot } from "./LessonChatbot";
 import { LessonDownloads } from "./LessonDownloads";
 import { FigurePane } from "./FigurePane";
 import { localize } from "@/lib/lessons/localize";
@@ -357,10 +358,17 @@ export function LessonReader({
         <div className={styles.rightCol}>
           {figureSrc && <FigurePane src={figureSrc} alt={figureAlt ?? lesson.title.en} />}
           <LessonDownloads lessonId={lesson.id} />
+          <LessonChatbot key={`${lesson.id}:${locale}`} lessonId={lesson.id} title={localize(lesson.title, locale).text}
+            currentText={announcement || localize(lesson.steps[0].text, locale).text}
+            rate={audio.rate} onOpen={() => {
+              voiceInput.stop(); clearAdvance();
+              pausedSpeech.current = audio.playing; audio.pause();
+            }} />
         </div>
       </div>
 
       <AudioBar
+        className={styles.lessonAudio}
         playing={audio.playing || waiting}
         caption={announcement || "Nothing is playing."}
         onPlayPause={playPause}

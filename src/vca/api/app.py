@@ -474,3 +474,47 @@ async def lesson_transcription(
             ),
         ) from None
     return {"transcript": text}
+
+
+class LessonChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    text: str = Field(min_length=1, max_length=10000)
+
+
+class LessonChatRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+    lang: Literal["en", "kn"] = "en"
+    history: list[LessonChatMessage] = Field(default_factory=list, max_length=8)
+    current_text: str = Field(default="", max_length=5000)
+
+    @field_validator("question")
+    @classmethod
+    def question_not_blank(cls, question: str) -> str:
+        if not question.strip():
+            raise ValueError("Question cannot be blank")
+        return question.strip()
+
+
+@app.post("/api/lessons/{lesson_id}/chat")
+def lesson_chat(lesson_id: str, payload: LessonChatRequest):
+    from vca.outputs.lesson_chat import answer_question
+
+    try:
+        get_lesson(lesson_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Unknown lesson.") from None
+    try:
+        return answer_question(
+            lesson_id,
+            payload.question.strip(),
+            payload.lang,
+            [message.model_dump() for message in payload.history],
+            payload.current_text,
+        )
+    except (OSError, ValueError, RuntimeError, KeyError, IndexError, TypeError):
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "The lesson tutor is unavailable. Please try again or ask your teacher."
+            ),
+        ) from None
