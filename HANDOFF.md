@@ -3,7 +3,7 @@
 Status as of 2026-12-16: M2 is done. Wiring fixes on branch
 `feat/wiring-accuracy` lift the
 full pipeline to NED 0.054, 49 % isomorphic, component wiring accuracy
-0.896 (run `20261216T103445Z`); detector retrain running on Kaggle since 2026-12-16 (notebook `vca-detector-retrain` v1, ~8 h; then download `results_detector_v2.zip` into `results/detector_v2` and re-run `scripts/eval_pipeline.py`). Read `CLAUDE.md` first (commit identity and attribution rules).
+0.896 (run `20261216T103445Z`); detector retrain running on Kaggle since 2026-12-16 (notebook `vca-detector-retrain` v2 started 17:20 IST, ~8.5 h; v1 failed: /kaggle/working ran out of its 20 GB; then download `results_detector_v2.zip` into `results/detector_v2` and re-run `scripts/eval_pipeline.py`). Read `CLAUDE.md` first (commit identity and attribution rules).
 
 ## Working rules (agreed with the user)
 
