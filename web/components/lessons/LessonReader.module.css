@@ -15,6 +15,7 @@
 
 .leftCol {
   flex: 1 1 55%;
+  overflow-y: auto;
   min-height: 0;
   min-width: 0;
   display: flex;
@@ -93,4 +94,27 @@
   .rightCol {
     flex: 0 0 auto;
   }
+}
+
+.voiceField {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: var(--space-xs);
+  flex: 0 0 auto;
+}
+.voiceField select {
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  padding: var(--space-xs);
+}
+@media (max-width: 600px) {
+  .voiceField { grid-template-columns: minmax(0, 1fr) max-content; }
+  .voiceField label { grid-column: 1 / -1; }
 }

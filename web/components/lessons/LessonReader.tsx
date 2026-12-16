@@ -2,7 +2,7 @@
 
 import { Localized } from "@/lib/i18n/Localized";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useId } from "react";
 import { AudioBar } from "@/components/ui/AudioBar";
 import { Button } from "@/components/ui/Button";
 import { Tabs } from "@/components/ui/Tabs";
@@ -10,6 +10,7 @@ import { FigurePane } from "./FigurePane";
 import { localize } from "@/lib/lessons/localize";
 import { buildPlaybackQueue, firstIndexForTab, tabForItem, type LayerTab } from "@/lib/lessons/playback";
 import { useLessonAudio } from "@/lib/lessons/useLessonAudio";
+import { voiceId } from "@/lib/narrationVoices";
 import { useI18n } from "@/lib/i18n";
 import type { Lesson } from "@/lib/lessons/schema";
 import styles from "./LessonReader.module.css";
@@ -25,7 +26,8 @@ export function LessonReader({
   figureSrc?: string;
   figureAlt?: string;
 }) {
-  const { locale } = useI18n();
+  const { locale, text: translate } = useI18n();
+  const voiceSelectId = useId();
   const [tab, setTab] = useState<LayerTab>("overview");
   const [index, setIndex] = useState<number | null>(null);
   const [highlightIds, setHighlightIds] = useState<string[]>([]);
@@ -33,7 +35,7 @@ export function LessonReader({
   const [announcementFallback, setAnnouncementFallback] = useState(false);
   const [checkRevealed, setCheckRevealed] = useState(false);
   const [answerRevealed, setAnswerRevealed] = useState(false);
-  const audio = useLessonAudio(locale);
+  const audio = useLessonAudio(locale, locale === "en");
   const { play, stop } = audio;
   const [waiting, setWaiting] = useState(false);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -125,6 +127,17 @@ export function LessonReader({
     else goTo(index ?? 0, { andPlay: true });
   }
 
+  function testVoice() {
+    clearAdvance();
+    pendingIndex.current = null;
+    pausedSpeech.current = false;
+    answerActive.current = false;
+    const sample = translate("This is the selected reading voice. I will read your circuit explanation clearly.");
+    setAnnouncement(sample);
+    setAnnouncementFallback(false);
+    play({ text: sample, lang: locale });
+  }
+
   function revealAnswer() {
     clearAdvance();
     pendingIndex.current = null;
@@ -181,6 +194,18 @@ export function LessonReader({
     <div className={styles.layout}>
       <div className={styles.columns}>
         <div className={styles.leftCol}>
+          <div className={styles.voiceField}>
+            <label htmlFor={voiceSelectId}>Reading voice</label>
+            <select id={voiceSelectId} value={audio.selectedVoiceId}
+              onChange={(event) => audio.changeVoice(event.target.value)}
+              disabled={audio.availableVoices.length === 0}>
+              {audio.availableVoices.length === 0 && <option value="">Browser default</option>}
+              {audio.availableVoices.map((voice) => (
+                <option key={voiceId(voice)} value={voiceId(voice)}>{voice.name} ({voice.lang})</option>
+              ))}
+            </select>
+            <Button variant="secondary" onClick={testVoice}>Test voice</Button>
+          </div>
           <Tabs
             className={styles.tabs}
             label="Explanation layer"
