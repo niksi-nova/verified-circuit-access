@@ -199,3 +199,35 @@ def test_lower_bound_and_descent_bracket_the_exact_ged():
         assert descend(g1, g2, start)[1] >= exact
         optimum = {u: v for u, v in path if u is not None}
         assert descend(g1, g2, optimum)[1] == exact  # cannot improve on it
+
+
+def test_mip_mapping_matches_exact_ged_on_small_netlists():
+    import random
+
+    import networkx as nx
+
+    from vca.metrics.alignment import _edge_subst_cost, _node_subst_cost, _unit
+    from vca.metrics.assignment_ged import mapping_cost, mip_mapping
+    from vca.metrics.canonical import build_graph
+
+    rng = random.Random(0)
+    for _ in range(8):
+        rows = []
+        for k in range(4):
+            category = rng.choice(["nmos", "pmos", "resistor"])
+            names = MOS if category != "resistor" else ("Pos", "Neg")
+            rows.append((f"C{k}", category, {t: rng.choice("ABCD") for t in names}))
+        moved = [(c, cat, dict(p)) for c, cat, p in rows]
+        moved[0][2][next(iter(moved[0][2]))] = rng.choice("ABCDE")
+        g1, g2 = build_graph(build(moved)), build_graph(build(rows))
+        exact = nx.graph_edit_distance(
+            g1,
+            g2,
+            node_subst_cost=_node_subst_cost,
+            node_del_cost=_unit,
+            node_ins_cost=_unit,
+            edge_subst_cost=_edge_subst_cost,
+            edge_del_cost=_unit,
+            edge_ins_cost=_unit,
+        )
+        assert mapping_cost(g1, g2, mip_mapping(g1, g2)) == exact

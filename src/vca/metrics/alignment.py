@@ -19,7 +19,12 @@ from typing import Literal
 import networkx as nx
 from networkx.algorithms import isomorphism
 
-from vca.metrics.assignment_ged import descend, heuristic_mapping, lower_bound
+from vca.metrics.assignment_ged import (
+    descend,
+    heuristic_mapping,
+    lower_bound,
+    mip_mapping,
+)
 from vca.metrics.canonical import (
     SYMMETRIC_CATEGORIES,
     build_graph,
@@ -153,6 +158,9 @@ def align(
         # Local search from it and from an assignment-based mapping is often
         # much closer: keep the cheapest real edit path.
         starts = [heuristic_mapping(pred_graph, gt_graph)]
+        exact_map = mip_mapping(pred_graph, gt_graph)
+        if exact_map is not None:
+            starts.append(descend(pred_graph, gt_graph, exact_map))
         if best_pairs is not None:
             starts.append(
                 descend(

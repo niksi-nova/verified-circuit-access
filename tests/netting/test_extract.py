@@ -156,6 +156,22 @@ def test_t_junction_call_does_not_join_a_four_way_crossing():
     assert len(result.netlist.nets) == 2
 
 
+def test_slanted_wires_crossing_at_a_t_call_stay_apart():
+    image, draw = canvas((420, 420))
+    dets = [
+        resistor(draw, (20, 100, 80, 140)),
+        resistor(draw, (340, 280, 400, 320)),
+        resistor(draw, (20, 280, 80, 320)),
+        resistor(draw, (340, 100, 400, 140)),
+    ]
+    wire(draw, (80, 120), (340, 300))
+    wire(draw, (80, 300), (340, 120))
+    result = extract_netlist(
+        image, dets, [Crossing("t_junction", (198, 198, 222, 222))]
+    )
+    assert len(result.netlist.nets) == 2
+
+
 def test_crossing_on_a_box_edge_is_cut():
     # R3's box reaches down to the crossing: its lead crosses the R1-R2
     # wire right at the box edge, with no dot.

@@ -83,8 +83,12 @@ class NetExtraction:
     rail_conflicts: int = 0  # nets touching both a GND and a VDD symbol
 
 
-def binarize(image: Image.Image) -> np.ndarray:
-    """Ink mask (True = dark) by Otsu's threshold on the grey image."""
+def binarize(image: Image.Image, *, faint: int = 0) -> np.ndarray:
+    """Ink mask (True = dark) by Otsu's threshold on the grey image.
+
+    With ``faint``, also strokes that many grey levels darker than their
+    local background: light-grey wires that Otsu drops.
+    """
     grey = np.asarray(image.convert("L"), dtype=np.uint8)
     hist = np.bincount(grey.ravel(), minlength=256).astype(float)
     total = hist.sum()
@@ -94,7 +98,11 @@ def binarize(image: Image.Image) -> np.ndarray:
     with np.errstate(divide="ignore", invalid="ignore"):
         between = (mean[-1] * weight - mean * total) ** 2 / (weight * (total - weight))
     threshold = int(np.nanargmax(between))
-    return grey <= threshold
+    ink = grey <= threshold
+    if faint:
+        background = ndimage.maximum_filter(grey, size=15).astype(int)
+        ink |= grey.astype(int) <= background - faint
+    return ink
 
 
 def line_width(ink: np.ndarray) -> float:
@@ -193,6 +201,108 @@ def find_plain_crossings(ink: np.ndarray, lw: float, keep: list[Box]) -> list[Bo
     return boxes
 
 
+def _arms(mask: np.ndarray, box: Box, width: float) -> list[tuple]:
+    """Strokes leaving a box, as (value, x, y, direction in degrees mod 180):
+    ``mask`` is either ink (value = piece index) or wire labels."""
+    x1, y1, x2, y2 = box
+    cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+    r_in = max(x2 - x1, y2 - y1) / 2
+    r_out = r_in + width
+    ox1, oy1, ox2, oy2 = _clip(
+        (cx - r_out, cy - r_out, cx + r_out, cy + r_out), 0, mask.shape
+    )
+    ys, xs = np.mgrid[oy1:oy2, ox1:ox2]
+    dist = np.maximum(abs(xs + 0.5 - cx), abs(ys + 0.5 - cy))
+    ring = np.where((dist > r_in) & (dist <= r_out), mask[oy1:oy2, ox1:ox2], 0)
+    if mask.dtype == bool:
+        ring, _ = ndimage.label(ring, structure=_EIGHT)
+    arms = []
+    for value in np.unique(ring[ring > 0]):
+        py, px = np.nonzero(ring == value)
+        if len(px) < 3:
+            continue
+        px, py = px + ox1 + 0.5, py + oy1 + 0.5
+        cov = np.cov(np.stack([px, py]))
+        _, vectors = np.linalg.eigh(cov)
+        vx, vy = vectors[:, -1]
+        arms.append(
+            (int(value), px.mean(), py.mean(), np.degrees(np.arctan2(vy, vx)) % 180)
+        )
+    return arms
+
+
+def _straight_pairs(
+    arms: list[tuple], lw: float, tolerance: float = 15
+) -> list[tuple[int, int]]:
+    """Pairs of arms that are one straight wire through the box."""
+
+    def joins(a, b) -> bool:
+        turn = abs(a[3] - b[3]) % 180
+        if min(turn, 180 - turn) > tolerance:
+            return False
+        # b's centre lies on a's line, on the far side of the box
+        t = np.radians(
+            (a[3] + b[3]) / 2 if abs(a[3] - b[3]) < 90 else (a[3] + b[3] + 180) / 2
+        )
+        dx, dy = b[1] - a[1], b[2] - a[2]
+        off = abs(dx * np.sin(t) - dy * np.cos(t))
+        return off <= 2 * lw + 2
+
+    pairs = []
+    for i, a in enumerate(arms):
+        partners = [j for j, b in enumerate(arms) if j != i and joins(a, b)]
+        if len(partners) == 1 and i < partners[0]:
+            j = partners[0]
+            if [k for k, c in enumerate(arms) if k != j and joins(arms[j], c)] == [i]:
+                pairs.append((a[0], arms[j][0]))
+    return pairs
+
+
+def find_diagonal_crossings(
+    ink: np.ndarray, lw: float, candidates: list[Box]
+) -> list[Box]:
+    """Candidate junctions where two straight wires cross, at least one of
+    them slanted (``find_plain_crossings`` sees only level ones)."""
+    # Two wires crossing a third close together: one box around both.
+    boxes = [list(b) for b in candidates]
+    merged = True
+    while merged:
+        merged = False
+        for i, a in enumerate(boxes):
+            for b in boxes[i + 1 :]:
+                gap = 3 * lw + 2
+                if (
+                    a[0] <= b[2] + gap
+                    and b[0] <= a[2] + gap
+                    and a[1] <= b[3] + gap
+                    and b[1] <= a[3] + gap
+                ):
+                    a[:] = [
+                        min(a[0], b[0]),
+                        min(a[1], b[1]),
+                        max(a[2], b[2]),
+                        max(a[3], b[3]),
+                    ]
+                    boxes.remove(b)
+                    merged = True
+                    break
+            if merged:
+                break
+    crossings = []
+    for box in map(tuple, boxes):
+        arms = _arms(ink, box, max(3 * lw, 8))
+        pairs = _straight_pairs(arms, lw)
+        angles = {a[0]: a[3] for a in arms}
+
+        def off_axis(v: int) -> bool:
+            return min(angles[v] % 90, 90 - angles[v] % 90) > 8
+
+        slanted = any(off_axis(a) and off_axis(b) for a, b in pairs)
+        if len(arms) >= 4 and 2 * len(pairs) == len(arms) and slanted:
+            crossings.append(box)
+    return crossings
+
+
 def find_through_lines(
     ink: np.ndarray, box: tuple[int, int, int, int], lw: float
 ) -> list[tuple[str, int]]:
@@ -277,8 +387,9 @@ def extract_netlist(
     *,
     detect_plain_crossings: bool = True,
 ) -> NetExtraction:
-    ink = binarize(image)
-    lw = line_width(ink)
+    # Faint grey wires count as ink; the stroke width comes from the dark ones.
+    ink = binarize(image, faint=40)
+    lw = line_width(binarize(image))
     pad = max(1.0, lw)
     reach = int(round(3 * lw)) + 2
 
@@ -311,11 +422,41 @@ def extract_netlist(
             x1, y1, x2, y2 = _clip(box, 0, ink.shape)
             open_ink[y1:y2, x1:x2] = False
         hops += find_plain_crossings(open_ink, lw, keep=joins + cores)
+        slanted = find_diagonal_crossings(
+            open_ink, lw, [c.box for c in crossings if c.kind == "t_junction"]
+        )
+        hops += slanted
     for box in hops:
         x1, y1, x2, y2 = _clip(box, 0, ink.shape)
         wires[y1:y2, x1:x2] = False
 
     labels, n = ndimage.label(wires, structure=_EIGHT)
+    # Stacked transistors whose boxes touch share a drain-source wire that the
+    # blanking hides: give each stroke across the seam its own net label.
+    seams: dict[int, list[tuple[float, float, int]]] = {}
+    stacked = [
+        i
+        for i, d in enumerate(components)
+        if d.detector_class.startswith(_THROUGH_CLASSES)
+    ]
+    for i in stacked:
+        for j in stacked:
+            ax1, _, ax2, ay2 = components[i].box
+            bx1, by1, bx2, _ = components[j].box
+            lo, hi = max(ax1, bx1), min(ax2, bx2)
+            if hi - lo <= 0 or not 0 <= by1 - ay2 < 2 * pad + 1:
+                continue
+            ya, yb = int(np.floor(ay2)) - 1, int(np.ceil(by1)) + 2
+            band = ink[ya:yb, int(lo) : int(hi)].all(axis=0)
+            runs, m = ndimage.label(band)
+            for k in range(1, m + 1):
+                xs = np.nonzero(runs == k)[0]
+                if len(xs) > 3 * lw:
+                    continue
+                n += 1
+                point = (float(lo + xs.mean()), (ay2 + by1) / 2, n)
+                seams.setdefault(i, []).append(point)
+                seams.setdefault(j, []).append(point)
     uf = _UnionFind(n + 1)
     # Wires drawn straight through a transistor symbol are one wire.
     # component index -> (axis, coordinate) of each line drawn through it
@@ -339,6 +480,10 @@ def extract_netlist(
             if ends[0] and ends[1]:
                 through.setdefault(index, []).append((axis, c))
     for box in hops:
+        if detect_plain_crossings and box in slanted:
+            for a, b in _straight_pairs(_arms(labels, box, max(reach, 8)), lw):
+                uf.union(a, b)
+            continue
         sides = _side_labels(labels, box, reach)
         for a, b in (("left", "right"), ("top", "bottom")):
             for la in sides[a]:
@@ -380,7 +525,10 @@ def extract_netlist(
 
     # A net matters if it reaches two anchors (terminals / rails / ports);
     # isolated ink near a box (designator text such as "M1") is ignored.
-    contacts_by_component = [ring_contacts(d.box) for d in components]
+    contacts_by_component = [
+        ring_contacts(d.box) + [(x, y, uf.find(r), 1) for x, y, r in seams.get(i, [])]
+        for i, d in enumerate(components)
+    ]
     anchor_hits: Counter[int] = Counter()
     for contacts in contacts_by_component:
         for root in {c[2] for c in contacts}:
@@ -480,6 +628,22 @@ def extract_netlist(
                 bbox=BoundingBox(x=x1, y=y1, width=x2 - x1, height=y2 - y1),
             )
         )
+
+    # A bulk symbol whose body reaches no other terminal is tied to its source.
+    for report in reports:
+        body, source = (report.terminal_nets.get(t) for t in ("Body", "Source"))
+        if "Body" not in report.layout.anchors or source is None:
+            continue
+        if body is not None and len(endpoints[body]) > 1:
+            continue
+        if body is not None:
+            del endpoints[body]
+        report.terminal_nets["Body"] = source
+        endpoints[source].append(
+            NetEndpoint(component_id=report.component_id, terminal_name="Body")
+        )
+        if "Body" in report.unconnected_terminals:
+            report.unconnected_terminals.remove("Body")
 
     nets = [Net(name=k, endpoints=v) for k, v in endpoints.items()]
     return NetExtraction(

@@ -152,6 +152,95 @@ def heuristic_mapping(g1: nx.MultiGraph, g2: nx.MultiGraph) -> tuple[Mapping, fl
     return descend(g1, g2, comp_map | net_map)
 
 
+def mip_mapping(
+    g1: nx.MultiGraph, g2: nx.MultiGraph, time_limit: float = 20.0
+) -> Mapping | None:
+    """Optimal node mapping (nodes only paired within their type) as a MILP.
+
+    x[i, j] pairs node i of g1 with node j of g2; y[e, f] pairs edge e with
+    edge f and needs both endpoint pairs (one row per edge and target node).
+    Minimises the unit-cost edit path of ``mapping_cost``. Returns the best
+    mapping found within ``time_limit`` seconds, or None if none was.
+    """
+    from scipy.optimize import Bounds, LinearConstraint, milp
+    from scipy.sparse import coo_matrix
+
+    pairs, sub = [], []
+    for kind in ("component", "net"):
+        for u in _nodes(g1, kind):
+            for v in _nodes(g2, kind):
+                pairs.append((u, v))
+                sub.append(float(g1.nodes[u]["category"] != g2.nodes[v]["category"]))
+    xi = {p: k for k, p in enumerate(pairs)}
+
+    def edge_list(graph):
+        out = []
+        for u, v, d in graph.edges(data=True):
+            if graph.nodes[u]["node_type"] != "component":
+                u, v = v, u
+            out.append((u, v, d["terminal"]))
+        return out
+
+    e1, e2 = edge_list(g1), edge_list(g2)
+    nx_, ny = len(pairs), len(e1) * len(e2)
+    cost = np.concatenate(
+        [
+            np.array(sub) - 2,
+            np.array([float(a[2] != b[2]) - 2 for a in e1 for b in e2]),
+        ]
+    )
+    rows, cols, vals, row = [], [], [], 0
+
+    def add(entries):
+        nonlocal row
+        for col, val in entries:
+            rows.append(row)
+            cols.append(col)
+            vals.append(val)
+        row += 1
+
+    by_node: dict[str, list[int]] = defaultdict(list)
+    for (u, _), k in xi.items():
+        by_node["1" + u].append(k)
+    for (_, v), k in xi.items():
+        by_node["2" + v].append(k)
+    for ks in by_node.values():
+        add((k, 1.0) for k in ks)
+    n_assign = row
+    # Edge e of g1 matched into edges at node w of g2 needs x[end of e, w].
+    for i, (c, n, _) in enumerate(e1):
+        for end, pos in ((c, 0), (n, 1)):
+            groups: dict[str, list[int]] = defaultdict(list)
+            for j, f in enumerate(e2):
+                groups[f[pos]].append(nx_ + i * len(e2) + j)
+            for w, ys in groups.items():
+                add([(y, 1.0) for y in ys] + [(xi[(end, w)], -1.0)])
+    for j, (c, n, _) in enumerate(e2):
+        for end, pos in ((c, 0), (n, 1)):
+            groups = defaultdict(list)
+            for i, e in enumerate(e1):
+                groups[e[pos]].append(nx_ + i * len(e2) + j)
+            for u, ys in groups.items():
+                add([(y, 1.0) for y in ys] + [(xi[(u, end)], -1.0)])
+    a = coo_matrix((vals, (rows, cols)), shape=(row, nx_ + ny)).tocsr()
+    upper = np.zeros(row)
+    upper[:n_assign] = 1
+    res = milp(
+        cost,
+        constraints=LinearConstraint(a, -np.inf, upper),
+        integrality=np.ones(nx_ + ny),
+        bounds=Bounds(0, 1),
+        options={"time_limit": time_limit, "disp": False},
+    )
+    if res.x is None:
+        return None
+    mapping: Mapping = {u: None for u in g1}
+    for (u, v), k in xi.items():
+        if res.x[k] > 0.5:
+            mapping[u] = v
+    return mapping
+
+
 def descend(
     g1: nx.MultiGraph, g2: nx.MultiGraph, mapping: Mapping, rounds: int = 20
 ) -> tuple[Mapping, float]:
