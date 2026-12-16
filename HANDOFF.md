@@ -3,7 +3,7 @@
 Status as of 2026-12-16: M2 is done. Wiring fixes on branch
 `feat/wiring-accuracy` lift the
 full pipeline to NED 0.054, 49 % isomorphic, component wiring accuracy
-0.896 (run `20261216T103445Z`). Detector retrain (Kaggle `vca-detector-retrain` v2, 2026-12-17) done: yolo26s@1280 lifts wiring accuracy to **0.905** (run `20261216T195203Z`, pass `--imgsz 1280`). Next: netting errors, which detection alone won't fix (target 0.95). Local AMD GPU: `.venv-rocm` (see below). Read `CLAUDE.md` first (commit identity and attribution rules).
+0.896 (run `20261216T103445Z`). Detector retrain (Kaggle `vca-detector-retrain` v2, 2026-12-17) done: yolo26s@1280 lifts wiring accuracy to **0.905** (run `20261216T195203Z`, pass `--imgsz 1280`). Next: netting errors, which detection alone won't fix (target 0.95). Local AMD GPU: `.venv-rocm` = `uv venv .venv-rocm --python 3.11` then `uv pip install --python .venv-rocm/Scripts/python.exe --index https://stable.repo.amd.com/rocm/whl-next/ --index-strategy unsafe-best-match "torch[device-gfx1201]==2.15.0+rocm10.2.0" "torchvision[device-gfx1201]==0.29.2+rocm10.2.0" -e ".[train]"`; run with `--device cuda` (RX 9070 XT seen, same NED as CPU; first run slower than CPU, 186 s vs 90 s on 10 circuits, likely kernel warm-up). Read `CLAUDE.md` first (commit identity and attribution rules).
 
 ## Working rules (agreed with the user)
 

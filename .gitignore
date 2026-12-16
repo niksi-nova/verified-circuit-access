@@ -32,3 +32,4 @@ results/
 
 # Local tooling
 .kiro/
+.venv-rocm/
