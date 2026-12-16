@@ -1,0 +1,20 @@
+{
+  "task": "detect",
+  "name": "detector_m1024",
+  "run_id": "20261216T115913Z",
+  "data": "/tmp/datasets/detector_i2n_cghd/data.yaml",
+  "model": "yolo26m.pt",
+  "epochs": 50,
+  "imgsz": 1024,
+  "batch": 8,
+  "patience": 30,
+  "cache": "disk",
+  "seed": 42,
+  "device": "0",
+  "device_name": "Tesla T4",
+  "code_commit": "4cc26105fe5f325f66dbf7411b7f1116d1eace09",
+  "python": "3.13.16",
+  "ultralytics": "8.4.192",
+  "torch": "2.11.0+cu130",
+  "best_weights": "detector_m1024/20261216T115913Z/weights/best.pt"
+}

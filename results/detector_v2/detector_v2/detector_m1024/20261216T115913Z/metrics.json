@@ -1,0 +1,137 @@
+{
+  "map50": 0.91261,
+  "map50_95": 0.72623,
+  "precision": 0.89324,
+  "recall": 0.88216,
+  "per_class": {
+    "nmos": {
+      "precision": 0.969,
+      "recall": 0.95633,
+      "ap50": 0.98566,
+      "ap50_95": 0.85462
+    },
+    "nmos-bulk": {
+      "precision": 0.76008,
+      "recall": 0.76,
+      "ap50": 0.84019,
+      "ap50_95": 0.70299
+    },
+    "pmos": {
+      "precision": 0.92982,
+      "recall": 0.96341,
+      "ap50": 0.97639,
+      "ap50_95": 0.84961
+    },
+    "pmos-bulk": {
+      "precision": 0.7544,
+      "recall": 0.86111,
+      "ap50": 0.92795,
+      "ap50_95": 0.77176
+    },
+    "npn": {
+      "precision": 0.94841,
+      "recall": 0.92623,
+      "ap50": 0.97321,
+      "ap50_95": 0.79496
+    },
+    "pnp": {
+      "precision": 0.8275,
+      "recall": 0.96364,
+      "ap50": 0.93588,
+      "ap50_95": 0.75948
+    },
+    "resistor": {
+      "precision": 0.98242,
+      "recall": 0.99825,
+      "ap50": 0.9934,
+      "ap50_95": 0.82256
+    },
+    "capacitor": {
+      "precision": 0.97076,
+      "recall": 0.98431,
+      "ap50": 0.98936,
+      "ap50_95": 0.78714
+    },
+    "inductor": {
+      "precision": 0.97679,
+      "recall": 0.98734,
+      "ap50": 0.99475,
+      "ap50_95": 0.78279
+    },
+    "diode": {
+      "precision": 0.84548,
+      "recall": 0.95062,
+      "ap50": 0.94611,
+      "ap50_95": 0.70906
+    },
+    "current": {
+      "precision": 0.92374,
+      "recall": 0.90995,
+      "ap50": 0.94148,
+      "ap50_95": 0.8265
+    },
+    "voltage": {
+      "precision": 0.87453,
+      "recall": 0.9708,
+      "ap50": 0.95598,
+      "ap50_95": 0.85158
+    },
+    "voltage-lines": {
+      "precision": 0.74601,
+      "recall": 0.89655,
+      "ap50": 0.92075,
+      "ap50_95": 0.79577
+    },
+    "switch": {
+      "precision": 0.99717,
+      "recall": 0.99167,
+      "ap50": 0.995,
+      "ap50_95": 0.78699
+    },
+    "single-end-amp": {
+      "precision": 0.98734,
+      "recall": 0.93944,
+      "ap50": 0.96451,
+      "ap50_95": 0.85206
+    },
+    "single-input-single-end-amp": {
+      "precision": 0.70678,
+      "recall": 0.96587,
+      "ap50": 0.83916,
+      "ap50_95": 0.75308
+    },
+    "port": {
+      "precision": 0.8493,
+      "recall": 0.82092,
+      "ap50": 0.8481,
+      "ap50_95": 0.52752
+    },
+    "gnd": {
+      "precision": 0.98192,
+      "recall": 0.97342,
+      "ap50": 0.98687,
+      "ap50_95": 0.76834
+    },
+    "vdd": {
+      "precision": 0.74837,
+      "recall": 0.73171,
+      "ap50": 0.77701,
+      "ap50_95": 0.35435
+    },
+    "cross-line-curved": {
+      "precision": 0.97829,
+      "recall": 0.97382,
+      "ap50": 0.98268,
+      "ap50_95": 0.62647
+    },
+    "antenna": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "ap50": 0.39036,
+      "ap50_95": 0.27325
+    }
+  },
+  "classes_without_val_instances": [
+    "diff-amp"
+  ]
+}

@@ -3,7 +3,7 @@
 Status as of 2026-12-16: M2 is done. Wiring fixes on branch
 `feat/wiring-accuracy` lift the
 full pipeline to NED 0.054, 49 % isomorphic, component wiring accuracy
-0.896 (run `20261216T103445Z`); detector retrain running on Kaggle since 2026-12-16 (notebook `vca-detector-retrain` v2 started 17:20 IST, ~8.5 h; v1 failed: /kaggle/working ran out of its 20 GB; then download `results_detector_v2.zip` into `results/detector_v2` and re-run `scripts/eval_pipeline.py`). Read `CLAUDE.md` first (commit identity and attribution rules).
+0.896 (run `20261216T103445Z`). Detector retrain (Kaggle `vca-detector-retrain` v2, 2026-12-17) done: yolo26s@1280 lifts wiring accuracy to **0.905** (run `20261216T195203Z`, pass `--imgsz 1280`). Next: netting errors, which detection alone won't fix (target 0.95). Local AMD GPU: `.venv-rocm` (see below). Read `CLAUDE.md` first (commit identity and attribution rules).
 
 ## Working rules (agreed with the user)
 
@@ -47,6 +47,8 @@ Trained models (`results/m2/`, unpacked from Kaggle `results_m2*.zip`):
 |---|---|---|
 | Detector, Image2Net only | `detector_i2n/20261111T084059Z` | mAP50 0.923, mAP50-95 0.724 (early stop, best epoch 30) |
 | Detector, Image2Net + CGHD (**use this one**) | `detector_i2n_cghd/20261111T084059Z` | mAP50 0.930, mAP50-95 0.743, P 0.84, R 0.94 |
+| Detector v2, yolo26m @1024 | `results/detector_v2/detector_v2/detector_m1024/20261216T115913Z` | mAP50 0.913, mAP50-95 0.726, P 0.89, R 0.88 |
+| Detector v2, yolo26s @1280 (**best pipeline**) | `results/detector_v2/detector_v2/detector_s1280/20261216T115913Z` | mAP50 0.933, mAP50-95 0.735, P 0.91, R 0.86 |
 | Crossing (hop / dot / T, OBB) | `crossing/20261111T101421Z` | mAP50 0.968, mAP50-95 0.795 |
 | Orientation, 8 tasks (`--fliplr 0`) | `orientation_<task>/2026…` | top-1 100 % on 5 tasks; bjt_m 98.5, switch 98.6, voltagelines 90.6 |
 
@@ -67,6 +69,8 @@ Netlist quality (NED: lower is better; isomorphic = exactly right):
 | + capacitor axis from wires (step 2) | final | 0.197 | 24.6 % | 0.72 / 0.72 |
 | + crossing fix (step 3), run `20261111T171400Z` | final | 0.131 (median 0.097, lower bound 0.070) | 32.0 % | 0.74 / 0.77 |
 | + exact MILP start, wiring fixes, run `20261216T103445Z` at `5b6ac0a` | final | **0.054** (lower bound 0.037) | **49.2 %** | 0.88 / 0.89 |
+| + detector v2 yolo26m@1024, run `20261216T195245Z` at `cf40161` | final | 0.049 (lower bound 0.036) | 49.2 % | 0.89 / 0.90 |
+| + detector v2 yolo26s@1280, run `20261216T195203Z` at `cf40161` | final | **0.044** (lower bound 0.031) | **51.6 %** | 0.89 / 0.90 |
 | Oracle, 37 circuits, after step 3 | final | 0.146 | 27.0 % | 0.71 / 0.77 |
 
 "final" = descent + BRANCH lower bound (step 1). Step 2–3 rows before the
