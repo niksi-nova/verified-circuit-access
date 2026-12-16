@@ -1,9 +1,9 @@
-# HANDOFF — verified-circuit-access, M2
+# HANDOFF — verified-circuit-access, wiring accuracy (after M2)
 
-Status as of 2026-12-16: wiring fixes on branch `feat/m2-wiring` lift the
+Status as of 2026-12-16: M2 is done. Wiring fixes on branch
+`feat/wiring-accuracy` lift the
 full pipeline to NED 0.054, 49 % isomorphic, component wiring accuracy
-0.896 (run `20261216T103445Z`); 95 % needs detector work (retrain needs the
-user's OK). Read `CLAUDE.md` first (commit identity and attribution rules).
+0.896 (run `20261216T103445Z`); next: detector retrain (approved 2026-12-16). Read `CLAUDE.md` first (commit identity and attribution rules).
 
 ## Working rules (agreed with the user)
 
