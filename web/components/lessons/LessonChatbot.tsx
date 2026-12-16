@@ -81,7 +81,7 @@ export function LessonChatbot({ lessonId, title, currentText, rate, onOpen }: {
   return <Localized>
     <Button variant="secondary" onClick={openChat}>Ask about this lesson</Button>
     <Dialog open={open} onOpenChange={changeOpen} title="Lesson tutor" describedBy="lesson-tutor-context">
-      <p id="lesson-tutor-context">Questions use this lesson’s diagram and explanation and are sent to Gemini.</p>
+      <p id="lesson-tutor-context">Questions use this lesson’s diagram and explanation.</p>
       <p className={styles.notice}>Microphone audio uses browser speech recognition, or Sarvam transcription when browser recognition is unavailable.</p>
       <h3>{title}</h3>
       <div className={styles.messages} role="log" aria-label="Lesson conversation" aria-live="polite">
