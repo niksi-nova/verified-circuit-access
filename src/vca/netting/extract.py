@@ -537,7 +537,10 @@ def extract_netlist(
     rail_root: dict[int, str] = {}
     rails_touched: dict[int, set[str]] = {}
     for d in rails:
-        for _, _, root, _ in ring_contacts(d.box):
+        # A rail's stem meets its box; a wire merely passing nearby does not.
+        contacts = ring_contacts(d.box)
+        contacts = [c for c in contacts if c[3]] or contacts
+        for _, _, root, _ in contacts:
             rail_root.setdefault(root, RAILS[d.detector_class])
             rails_touched.setdefault(root, set()).add(RAILS[d.detector_class])
     # One wire touching both a GND and a VDD symbol: a short or a misread.

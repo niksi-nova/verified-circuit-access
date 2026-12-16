@@ -258,3 +258,18 @@ def test_diode_loop_hugging_the_symbol_feeds_gate_and_drain():
     report = result.components[0]
     assert report.terminal_nets["Gate"] == report.terminal_nets["Drain"]
     assert not report.unconnected_terminals
+
+
+def test_wire_passing_a_ground_symbol_is_not_grounded():
+    image, draw = canvas((400, 300))
+    top = resistor(draw, (185, 40, 215, 90))
+    wire(draw, (200, 90), (200, 140))  # stem down to the ground symbol
+    for half, y in ((25, 140), (15, 148), (5, 156)):
+        wire(draw, (200 - half, y), (200 + half, y))
+    gnd = Detection("gnd", (172, 135, 228, 160))
+    left = resistor(draw, (20, 150, 60, 180))
+    right = resistor(draw, (340, 150, 380, 180))
+    wire(draw, (60, 168), (340, 168))  # passes 8 px below the symbol
+    result = extract_netlist(image, [top, gnd, left, right])
+    nets = {e.component_id: n.name for n in result.netlist.nets for e in n.endpoints}
+    assert nets["C2"] == nets["C3"] != "GND"
