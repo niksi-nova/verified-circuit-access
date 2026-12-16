@@ -156,7 +156,8 @@ def test_t_junction_call_does_not_join_a_four_way_crossing():
     assert len(result.netlist.nets) == 2
 
 
-def test_slanted_wires_crossing_at_a_t_call_stay_apart():
+@pytest.mark.parametrize("kind", ["t_junction", "hop"])
+def test_slanted_wires_crossing_stay_apart(kind):
     image, draw = canvas((420, 420))
     dets = [
         resistor(draw, (20, 100, 80, 140)),
@@ -166,9 +167,7 @@ def test_slanted_wires_crossing_at_a_t_call_stay_apart():
     ]
     wire(draw, (80, 120), (340, 300))
     wire(draw, (80, 300), (340, 120))
-    result = extract_netlist(
-        image, dets, [Crossing("t_junction", (198, 198, 222, 222))]
-    )
+    result = extract_netlist(image, dets, [Crossing(kind, (198, 198, 222, 222))])
     assert len(result.netlist.nets) == 2
 
 

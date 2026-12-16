@@ -480,8 +480,14 @@ def extract_netlist(
             if ends[0] and ends[1]:
                 through.setdefault(index, []).append((axis, c))
     for box in hops:
-        if detect_plain_crossings and box in slanted:
-            for a, b in _straight_pairs(_arms(labels, box, max(reach, 8)), lw):
+        # Slanted wires through a crossing join along each wire, not by side.
+        arms = _arms(labels, box, max(reach, 8))
+        pairs = _straight_pairs(arms, lw)
+        tilted = [min(a[3] % 90, 90 - a[3] % 90) > 8 for a in arms]
+        if (detect_plain_crossings and box in slanted) or (
+            len(arms) >= 4 and 2 * len(pairs) == len(arms) and any(tilted)
+        ):
+            for a, b in pairs:
                 uf.union(a, b)
             continue
         sides = _side_labels(labels, box, reach)
