@@ -1,9 +1,9 @@
 # HANDOFF — verified-circuit-access, M2
 
-Status as of 2026-11-11: plan steps 1–7 done (pipeline NED 0.131, verifier
-trained); next is improving the verifier and a detector retrain (needs the
-user's OK). Branch `feat/m2-training`. Read `CLAUDE.md` first (commit
-identity and attribution rules).
+Status as of 2026-12-16: wiring fixes on branch `feat/m2-wiring` lift the
+full pipeline to NED 0.054, 49 % isomorphic, component wiring accuracy
+0.896 (run `20261216T103445Z`); 95 % needs detector work (retrain needs the
+user's OK). Read `CLAUDE.md` first (commit identity and attribution rules).
 
 ## Working rules (agreed with the user)
 
@@ -65,7 +65,8 @@ Netlist quality (NED: lower is better; isomorphic = exactly right):
 | Full pipeline, 122 circuits | **new bound** | 0.234 (median 0.202) | 15.6 % | 0.64 / 0.66 |
 | + descent in scorer, lower bound 0.118 | final | 0.230 | 15.6 % | 0.64 / 0.66 |
 | + capacitor axis from wires (step 2) | final | 0.197 | 24.6 % | 0.72 / 0.72 |
-| + crossing fix (step 3), run `20261111T171400Z` | final | **0.131** (median 0.097, lower bound 0.070) | **32.0 %** | 0.74 / 0.77 |
+| + crossing fix (step 3), run `20261111T171400Z` | final | 0.131 (median 0.097, lower bound 0.070) | 32.0 % | 0.74 / 0.77 |
+| + exact MILP start, wiring fixes, run `20261216T103445Z` at `5b6ac0a` | final | **0.054** (lower bound 0.037) | **49.2 %** | 0.88 / 0.89 |
 | Oracle, 37 circuits, after step 3 | final | 0.146 | 27.0 % | 0.71 / 0.77 |
 
 "final" = descent + BRANCH lower bound (step 1). Step 2–3 rows before the
