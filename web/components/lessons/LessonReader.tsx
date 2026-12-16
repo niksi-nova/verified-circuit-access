@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useId } from "react"
 import { AudioBar } from "@/components/ui/AudioBar";
 import { Button } from "@/components/ui/Button";
 import { Tabs } from "@/components/ui/Tabs";
+import { LessonDownloads } from "./LessonDownloads";
 import { FigurePane } from "./FigurePane";
 import { localize } from "@/lib/lessons/localize";
 import { buildPlaybackQueue, firstIndexForTab, tabForItem, type LayerTab } from "@/lib/lessons/playback";
@@ -317,6 +318,7 @@ export function LessonReader({
 
         <div className={styles.rightCol}>
           {figureSrc && <FigurePane src={figureSrc} alt={figureAlt ?? lesson.title.en} />}
+          <LessonDownloads lessonId={lesson.id} />
         </div>
       </div>
 

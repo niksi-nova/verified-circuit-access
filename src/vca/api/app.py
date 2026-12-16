@@ -13,6 +13,7 @@ from contextlib import asynccontextmanager
 from functools import lru_cache
 from importlib.metadata import version
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
@@ -24,6 +25,7 @@ from vca.api.storage import MAX_UPLOAD_BYTES, RunStore, UploadError, validate_up
 from vca.explain.build import text_layers
 from vca.explain.student import VERSION, explain_record
 from vca.outputs.braille import braille_output
+from vca.outputs.lessons import get_lesson, lesson_text
 from vca.outputs.localization import translate_text
 from vca.outputs.narration import render_narration, system_voices
 from vca.outputs.spice import SpiceRequest, available, simulate
@@ -390,3 +392,28 @@ def kannada_braille(payload: LocalizedBrailleRequest):
             status_code=503,
             detail="Kannada braille is unavailable on this installation.",
         ) from None
+
+
+@app.get("/api/lessons/{lesson_id}/braille")
+def lesson_braille(lesson_id: str, lang: Literal["en", "kn"] = "en"):
+    try:
+        lesson = get_lesson(lesson_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Unknown lesson.") from None
+    try:
+        from vca.outputs.braille import translate
+
+        result = translate(
+            lesson_text(lesson, lang), "kn.tbl" if lang == "kn" else None
+        )
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        raise HTTPException(
+            status_code=503, detail="Braille is unavailable on this installation."
+        ) from None
+    return Response(
+        result["brf"],
+        media_type="application/octet-stream",
+        headers={
+            "Content-Disposition": f'attachment; filename="{lesson_id}-{lang}.brf"',
+        },
+    )

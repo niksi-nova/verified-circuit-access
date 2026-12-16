@@ -52,3 +52,19 @@ test("lesson speed selection and faster/slower buttons control narration", async
   await page.getByRole("button", { name: "Slower", exact: true }).click();
   await expect(speed).toHaveValue("0.5");
 });
+
+test("prepared lessons download braille in English and Kannada", async ({ page }) => {
+  for (const locale of ["en", "kn"]) {
+    await page.addInitScript((lang) => localStorage.setItem("braille-press:locale", lang), locale);
+    await page.goto("/lessons/easy-01-basic-closed-circuit");
+    const button = page.getByRole("button", { name: locale === "en" ? "Download braille (.brf)" : "ಬ್ರೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (.brf)", exact: true });
+    const downloadReady = page.waitForEvent("download");
+    await button.click();
+    const download = await downloadReady;
+    expect(download.suggestedFilename()).toBe(`easy-01-basic-closed-circuit-${locale}.brf`);
+    const file = await import("node:fs/promises");
+    const bytes = await file.readFile((await download.path())!);
+    expect(bytes.length).toBeGreaterThan(100);
+    expect([...bytes].every((value) => value >= 32 && value <= 95 || [10, 12, 13].includes(value))).toBe(true);
+  }
+});

@@ -818,5 +818,9 @@
   "Battery polarity is not marked; the text assumes the usual convention that current leaves the positive end.": "ಬ್ಯಾಟರಿಯ ಧ್ರುವತೆ ಗುರುತಿಸಿಲ್ಲ. ಪ್ರವಾಹ ಧನ ತುದಿಯಿಂದ ಹೊರಡುತ್ತದೆ ಎಂಬ ಸಾಮಾನ್ಯ ರೂಢಿಯನ್ನು ಪಠ್ಯ ಪರಿಗಣಿಸುತ್ತದೆ.",
   "Source polarity is not marked.": "ಮೂಲದ ಧ್ರುವತೆ ಗುರುತಿಸಿಲ್ಲ.",
   "The key symbol is cut off at the right edge of the primary circuit in the drawing.": "ಚಿತ್ರದ ಪ್ರಾಥಮಿಕ ಪರಿಪಥದ ಬಲ ಅಂಚಿನಲ್ಲಿ ಕೀ ಸಂಕೇತದ ಒಂದು ಭಾಗ ಕತ್ತರಿಸಿದೆ.",
-  "The drawing does not show clearly how each of the four wires is connected into the gap one at a time. The text describes the activity (one wire at a time) rather than the exact drawn wiring.": "ನಾಲ್ಕು ತಂತಿಗಳಲ್ಲಿ ಪ್ರತಿಯೊಂದನ್ನು ಅಂತರದಲ್ಲಿ ಒಂದೊಂದಾಗಿ ಹೇಗೆ ಸಂಪರ್ಕಿಸಲಾಗಿದೆ ಎಂಬುದು ಚಿತ್ರದಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ. ಪಠ್ಯವು ನಿಖರವಾಗಿ ಚಿತ್ರಿಸಿದ ಸಂಪರ್ಕದ ಬದಲು ಚಟುವಟಿಕೆಯನ್ನು (ಒಮ್ಮೆಗೆ ಒಂದು ತಂತಿ) ವಿವರಿಸುತ್ತದೆ."
+  "The drawing does not show clearly how each of the four wires is connected into the gap one at a time. The text describes the activity (one wire at a time) rather than the exact drawn wiring.": "ನಾಲ್ಕು ತಂತಿಗಳಲ್ಲಿ ಪ್ರತಿಯೊಂದನ್ನು ಅಂತರದಲ್ಲಿ ಒಂದೊಂದಾಗಿ ಹೇಗೆ ಸಂಪರ್ಕಿಸಲಾಗಿದೆ ಎಂಬುದು ಚಿತ್ರದಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ. ಪಠ್ಯವು ನಿಖರವಾಗಿ ಚಿತ್ರಿಸಿದ ಸಂಪರ್ಕದ ಬದಲು ಚಟುವಟಿಕೆಯನ್ನು (ಒಮ್ಮೆಗೆ ಒಂದು ತಂತಿ) ವಿವರಿಸುತ್ತದೆ.",
+  "Lesson downloads": "ಪಾಠದ ಡೌನ್‌ಲೋಡ್‌ಗಳು",
+  "Preparing braille…": "ಬ್ರೈಲ್ ಸಿದ್ಧಪಡಿಸುತ್ತಿದೆ…",
+  "Includes the complete lesson, question and answer in the selected language.": "ಆಯ್ದ ಭಾಷೆಯಲ್ಲಿ ಸಂಪೂರ್ಣ ಪಾಠ, ಪ್ರಶ್ನೆ ಮತ್ತು ಉತ್ತರವನ್ನು ಒಳಗೊಂಡಿದೆ.",
+  "Braille download is unavailable. Check that the local engine and Liblouis are running.": "ಬ್ರೈಲ್ ಡೌನ್‌ಲೋಡ್ ಲಭ್ಯವಿಲ್ಲ. ಸ್ಥಳೀಯ ವ್ಯವಸ್ಥೆ ಮತ್ತು Liblouis ಚಾಲನೆಯಲ್ಲಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ."
 }
