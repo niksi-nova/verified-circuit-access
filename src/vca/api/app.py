@@ -105,6 +105,19 @@ def health():
     return body
 
 
+@app.post("/api/lessons/match")
+async def match_uploaded_lesson(file: UploadFile = File(...)):
+    from vca.outputs.lesson_match import match_lesson
+
+    data = await file.read(MAX_UPLOAD_BYTES + 1)
+    try:
+        validate_upload(data)
+        lesson_id = match_lesson(data)
+    except UploadError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+    return {"lesson_id": lesson_id}
+
+
 @app.post("/api/analyze")
 async def analyze(
     file: UploadFile = File(...),

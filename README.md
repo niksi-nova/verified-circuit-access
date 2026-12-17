@@ -30,6 +30,11 @@ bash scripts/start_demo.sh
 
 Open [the production demo](http://127.0.0.1:3017). Use `PORT=3018` before the
 launcher if 3017 is occupied. Ctrl-C stops the frontend and engine.
+Use `uv run python scripts/prepare_demo_images.py` to collect the local circuit
+images in `data/demo`, grouped into easy, medium, hard and higher-level folders.
+Drag these PNGs onto **Upload a circuit** during the demo. The home page links
+to upload and the unified library; the navbar keeps upload, library and settings
+within reach while reading. Dataset images remain local and are not committed.
 For development, run `uv run --extra train --extra api python scripts/serve_api.py`
 and `npm --prefix web run dev -- --hostname 127.0.0.1 --port 3017` in separate
 terminals. The Next.js proxy forwards API requests to the engine at
