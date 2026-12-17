@@ -857,5 +857,10 @@
   "Questions use this circuit’s diagram and explanation.": "ಪ್ರಶ್ನೆಗಳಿಗಾಗಿ ಈ ಸರ್ಕ್ಯೂಟ್‌ನ ಚಿತ್ರ ಮತ್ತು ವಿವರಣೆಯನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.",
   "The circuit tutor is unavailable. Please try again or ask your teacher.": "ಸರ್ಕ್ಯೂಟ್ ಶಿಕ್ಷಕ ಈಗ ಲಭ್ಯವಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ನಿಮ್ಮ ಶಿಕ್ಷಕರನ್ನು ಕೇಳಿ.",
   "Listen when I play the explanation": "ವಿವರಣೆಯನ್ನು ಓದುವಾಗ ಧ್ವನಿ ಆಜ್ಞೆಗಳನ್ನು ಆಲಿಸಿ",
-  "Say play, pause, continue, slow, faster, next or repeat in English or Kannada. The command language follows the reading language.": "ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಓದಿ, ನಿಲ್ಲಿಸಿ, ಮುಂದುವರಿಸಿ, ನಿಧಾನವಾಗಿ, ವೇಗವಾಗಿ, ಮುಂದಿನ ಭಾಗ ಅಥವಾ ಮತ್ತೆ ಓದಿ ಎಂದು ಹೇಳಿ. ಆಜ್ಞೆಯ ಭಾಷೆಯು ಓದುವ ಭಾಷೆಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ."
+  "Say play, pause, continue, slow, faster, next or repeat in English or Kannada. The command language follows the reading language.": "ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಓದಿ, ನಿಲ್ಲಿಸಿ, ಮುಂದುವರಿಸಿ, ನಿಧಾನವಾಗಿ, ವೇಗವಾಗಿ, ಮುಂದಿನ ಭಾಗ ಅಥವಾ ಮತ್ತೆ ಓದಿ ಎಂದು ಹೇಳಿ. ಆಜ್ಞೆಯ ಭಾಷೆಯು ಓದುವ ಭಾಷೆಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ.",
+  "Upload a circuit": "ಸರ್ಕ್ಯೂಟ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+  "Circuit navigation": "ಸರ್ಕ್ಯೂಟ್ ನ್ಯಾವಿಗೇಷನ್",
+  "Higher-level circuits": "ಉನ್ನತ ಮಟ್ಟದ ಸರ್ಕ್ಯೂಟ್‌ಗಳು",
+  "Higher-level circuits {0}": "ಉನ್ನತ ಮಟ್ಟದ ಸರ್ಕ್ಯೂಟ್‌ಗಳು {0}",
+  "Explore circuits by difficulty, from simple connections to higher-level circuits.": "ಸರಳ ಸಂಪರ್ಕಗಳಿಂದ ಉನ್ನತ ಮಟ್ಟದ ಸರ್ಕ್ಯೂಟ್‌ಗಳವರೆಗೆ ಕಠಿಣತೆಯ ಪ್ರಕಾರ ಸರ್ಕ್ಯೂಟ್‌ಗಳನ್ನು ಅನ್ವೇಷಿಸಿ."
 }

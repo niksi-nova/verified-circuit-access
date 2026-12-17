@@ -147,7 +147,7 @@ export function CircuitClient({
 
   const back: ScreenBack =
     mode === "reader"
-      ? { href: "/library", label: "Library" }
+      ? { href: "/library?level=higher", label: "Library" }
       : { onClick: () => setMode("reader"), label: "Listener" };
 
   const title = mode === "review" ? `Teacher review: Circuit ${circuit.id}` : mode === "downloads" ? "Output formats" : `Circuit ${circuit.id}`;

@@ -11,6 +11,7 @@ test("language selection translates pages and survives navigation and reload", a
   await expect(page.getByRole("heading", { name: "ಪರಿಪಥ ಚಿತ್ರವನ್ನು ಓದಿ" })).toBeVisible();
   await page.getByRole("link").filter({ has: page.getByRole("heading", { name: "ಗ್ರಂಥಾಲಯ ನೋಡಿ" }) }).click();
   await expect(page.getByRole("heading", { name: "ಗ್ರಂಥಾಲಯ", exact: true })).toBeVisible();
+  await page.getByRole("tab", { name: /ಉನ್ನತ ಮಟ್ಟದ ಸರ್ಕ್ಯೂಟ್‌ಗಳು/ }).click();
   await page.reload();
   await expect(page.getByRole("searchbox", { name: "ಪಟ್ಟಿಯಲ್ಲಿ ಹುಡುಕಿ" })).toBeVisible();
   await page.getByRole("button", { name: "English", exact: true }).click();

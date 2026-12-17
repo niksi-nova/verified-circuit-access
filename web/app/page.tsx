@@ -3,7 +3,7 @@ import { Localized } from "@/lib/i18n/Localized";
 import Link from "next/link";
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { ScreenShell } from "@/components/ScreenShell";
-import { DocumentIcon, LibraryIcon, SettingsIcon, UploadIcon, ChevronRightIcon } from "@/components/ui/icons";
+import { LibraryIcon, UploadIcon, ChevronRightIcon } from "@/components/ui/icons";
 import styles from "./page.module.css";
 
 const CARDS = [
@@ -12,7 +12,7 @@ const CARDS = [
     icon: UploadIcon,
     tone: "accent" as const,
     tag: "Student",
-    title: "Add a circuit",
+    title: "Upload a circuit",
     description: "Upload or drag in a circuit image and read the machine-read explanation.",
   },
   {
@@ -21,24 +21,9 @@ const CARDS = [
     tone: "secondary" as const,
     tag: "Library",
     title: "Browse the library",
-    description: "Every circuit read so far, filterable by review status.",
+    description: "Explore circuits by difficulty, from simple connections to higher-level circuits.",
   },
-  {
-    href: "/lessons",
-    icon: DocumentIcon,
-    tone: "success" as const,
-    tag: "Lessons",
-    title: "Lessons",
-    description: "Prepared physics lessons with spoken layers, grouped by level.",
-  },
-  {
-    href: "/settings",
-    icon: SettingsIcon,
-    tone: "neutral" as const,
-    tag: "Preferences",
-    title: "Settings",
-    description: "Adjust theme, text size, spacing, voice and reading support.",
-  },
+
 ];
 
 export default function HomePage() {

@@ -108,3 +108,8 @@
 .preferences summary::after { content: "⌄"; margin-left: .5em; }
 .preferences[open] { flex-basis: 100%; }
 .preferences .right { padding-block: var(--space-sm); }
+
+.tools, .navigation { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-sm); min-width: 0; }
+.settingsLink { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; color: var(--color-ink); border: 2px solid var(--color-outline); border-radius: var(--radius); }
+.settingsLink:hover { background: var(--color-surface); }
+@media (max-width: 600px) { .header { padding: var(--space-sm); } .left { flex-wrap: wrap; gap: var(--space-sm); } }
