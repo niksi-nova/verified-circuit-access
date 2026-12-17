@@ -206,8 +206,8 @@ export function LessonReader({
 
   function renderStepText(text: { en: string; kn: string }, key: string) {
     const localized = localize(text, locale);
-    return <Localized>{(
-      <p key={key} className={styles.checkText}>
+    return <Localized key={key}>{(
+      <p className={styles.checkText}>
         {localized.text}
         {localized.usedFallback && <span className={styles.voiceWarning}> (English — ಕನ್ನಡ not yet available)</span>}
       </p>
