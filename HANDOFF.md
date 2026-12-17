@@ -1,4 +1,4 @@
-# HANDOFF — verified-circuit-access, wiring accuracy (after M2)
+Status (2026-12-17): wiring work closed at 0.905; final results doc written (claude.ai/artifact/5q7SsqhmmRNtrFz6LqdM5N); verifier retrained on final run, AUROC 0.708.
 
 Status as of 2026-12-16: M2 is done. Wiring fixes on branch
 `feat/wiring-accuracy` lift the
