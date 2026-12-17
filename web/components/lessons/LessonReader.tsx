@@ -2,14 +2,19 @@
 
 import { Localized } from "@/lib/i18n/Localized";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useId } from "react";
 import { AudioBar } from "@/components/ui/AudioBar";
 import { Button } from "@/components/ui/Button";
 import { Tabs } from "@/components/ui/Tabs";
+import { LessonChatbot } from "./LessonChatbot";
+import { LessonDownloads } from "./LessonDownloads";
 import { FigurePane } from "./FigurePane";
 import { localize } from "@/lib/lessons/localize";
 import { buildPlaybackQueue, firstIndexForTab, tabForItem, type LayerTab } from "@/lib/lessons/playback";
+import { useSpeechInput } from "@/lib/lessons/useSpeechInput";
+import { parseLessonCommand } from "@/lib/lessons/voiceCommands";
 import { useLessonAudio } from "@/lib/lessons/useLessonAudio";
+import { voiceId } from "@/lib/narrationVoices";
 import { useI18n } from "@/lib/i18n";
 import type { Lesson } from "@/lib/lessons/schema";
 import styles from "./LessonReader.module.css";
@@ -25,7 +30,9 @@ export function LessonReader({
   figureSrc?: string;
   figureAlt?: string;
 }) {
-  const { locale } = useI18n();
+  const { locale, text: translate } = useI18n();
+  const voiceSelectId = useId();
+  const rateSelectId = useId();
   const [tab, setTab] = useState<LayerTab>("overview");
   const [index, setIndex] = useState<number | null>(null);
   const [highlightIds, setHighlightIds] = useState<string[]>([]);
@@ -33,13 +40,30 @@ export function LessonReader({
   const [announcementFallback, setAnnouncementFallback] = useState(false);
   const [checkRevealed, setCheckRevealed] = useState(false);
   const [answerRevealed, setAnswerRevealed] = useState(false);
-  const audio = useLessonAudio(locale);
+  const audio = useLessonAudio(locale, locale === "en");
   const { play, stop } = audio;
   const [waiting, setWaiting] = useState(false);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingIndex = useRef<number | null>(null);
   const pausedSpeech = useRef(false);
   const answerActive = useRef(false);
+  const [voiceCommandsEnabled, setVoiceCommandsEnabled] = useState(true);
+  const [lastCommand, setLastCommand] = useState("");
+  const voiceInput = useSpeechInput(locale, handleVoiceCommand, true, (text) => parseLessonCommand(text) !== null);
+
+  function handleVoiceCommand(transcript: string) {
+    const command = parseLessonCommand(transcript);
+    if (!command || !voiceCommandsEnabled) return;
+    setLastCommand(transcript);
+    if (command === "pause" && (audio.playing || waiting)) playPause();
+    else if (command === "play" && !audio.playing && !waiting) playPause();
+    else if (command === "slower") audio.changeRate(-RATE_STEP);
+    else if (command === "faster") audio.changeRate(RATE_STEP);
+    else if (command === "next") next();
+    else if (command === "previous") previous();
+    else if (command === "repeat") repeat();
+    else if (command === "stop-listening") { setVoiceCommandsEnabled(false); voiceInput.stop(); }
+  }
 
   const clearAdvance = useCallback(() => {
     if (advanceTimer.current !== null) clearTimeout(advanceTimer.current);
@@ -91,6 +115,7 @@ export function LessonReader({
   }
 
   function playPause() {
+    if (!audio.playing && !waiting && voiceCommandsEnabled) void voiceInput.start();
     if (audio.playing || waiting) {
       pausedSpeech.current = audio.playing;
       clearAdvance();
@@ -110,6 +135,7 @@ export function LessonReader({
   }
 
   function next() {
+    if (index === null && voiceCommandsEnabled) void voiceInput.start();
     goTo((index ?? -1) + 1, { andPlay: audio.playing || waiting || index === null });
   }
 
@@ -123,6 +149,17 @@ export function LessonReader({
     pausedSpeech.current = false;
     if (answerActive.current) audio.repeat();
     else goTo(index ?? 0, { andPlay: true });
+  }
+
+  function testVoice() {
+    clearAdvance();
+    pendingIndex.current = null;
+    pausedSpeech.current = false;
+    answerActive.current = false;
+    const sample = translate("This is the selected reading voice. I will read your circuit explanation clearly.");
+    setAnnouncement(sample);
+    setAnnouncementFallback(false);
+    play({ text: sample, lang: locale });
   }
 
   function revealAnswer() {
@@ -169,8 +206,8 @@ export function LessonReader({
 
   function renderStepText(text: { en: string; kn: string }, key: string) {
     const localized = localize(text, locale);
-    return <Localized>{(
-      <p key={key} className={styles.checkText}>
+    return <Localized key={key}>{(
+      <p className={styles.checkText}>
         {localized.text}
         {localized.usedFallback && <span className={styles.voiceWarning}> (English — ಕನ್ನಡ not yet available)</span>}
       </p>
@@ -181,6 +218,44 @@ export function LessonReader({
     <div className={styles.layout}>
       <div className={styles.columns}>
         <div className={styles.leftCol}>
+          <div className={styles.voiceField}>
+            <label htmlFor={voiceSelectId}>Reading voice</label>
+            <select id={voiceSelectId} value={audio.selectedVoiceId}
+              onChange={(event) => audio.changeVoice(event.target.value)}
+              disabled={audio.availableVoices.length === 0}>
+              {audio.availableVoices.length === 0 && <option value="">Browser default</option>}
+              {audio.availableVoices.map((voice) => (
+                <option key={voiceId(voice)} value={voiceId(voice)}>{voice.name} ({voice.lang})</option>
+              ))}
+            </select>
+            <Button variant="secondary" onClick={testVoice}>Test voice</Button>
+          </div>
+          <div className={styles.speedField}>
+            <label htmlFor={rateSelectId}>Speed</label>
+            <select id={rateSelectId} value={audio.rate}
+              onChange={(event) => audio.changeRate(Number(event.target.value) - audio.rate)}>
+              {[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((rate) => (
+                <option key={rate} value={rate}>{rate}×</option>
+              ))}
+            </select>
+          </div>
+          {voiceInput.listening && <div className={styles.voiceStatus}>
+            <p role="status">Listening for voice commands</p>
+            <Button variant="secondary" onClick={() => { setVoiceCommandsEnabled(false); voiceInput.stop(); }}>Stop listening</Button>
+          </div>}
+          <details className={styles.voiceCommands}>
+            <summary>Voice commands</summary>
+            <label><input type="checkbox" checked={voiceCommandsEnabled} onChange={(event) => {
+              setVoiceCommandsEnabled(event.target.checked);
+              if (!event.target.checked) voiceInput.stop();
+              else if (audio.playing || waiting) void voiceInput.start();
+            }} /> Listen when I play the lesson</label>
+            <p>Say play, pause, continue, slow, faster, next or repeat in English or Kannada. The command language follows the lesson language.</p>
+            <p>Microphone audio uses browser speech recognition, or Sarvam transcription when browser recognition is unavailable.</p>
+            {!voiceInput.listening && <p>Microphone is off</p>}
+            {lastCommand && <p>Last command: {lastCommand}</p>}
+          </details>
+          {voiceInput.error && <p className={styles.voiceWarning} role="alert">{voiceInput.error}</p>}
           <Tabs
             className={styles.tabs}
             label="Explanation layer"
@@ -282,10 +357,18 @@ export function LessonReader({
 
         <div className={styles.rightCol}>
           {figureSrc && <FigurePane src={figureSrc} alt={figureAlt ?? lesson.title.en} />}
+          <LessonDownloads lessonId={lesson.id} />
+          <LessonChatbot key={`${lesson.id}:${locale}`} lessonId={lesson.id} title={localize(lesson.title, locale).text}
+            currentText={announcement || localize(lesson.steps[0].text, locale).text}
+            rate={audio.rate} onOpen={() => {
+              voiceInput.stop(); clearAdvance();
+              pausedSpeech.current = audio.playing; audio.pause();
+            }} />
         </div>
       </div>
 
       <AudioBar
+        className={styles.lessonAudio}
         playing={audio.playing || waiting}
         caption={announcement || "Nothing is playing."}
         onPlayPause={playPause}

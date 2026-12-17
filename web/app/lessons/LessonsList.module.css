@@ -10,9 +10,13 @@
   padding: var(--space-lg);
 }
 
-.levelTabs {
-  flex: 0 0 auto;
+.wrap > .levelTabs {
+  flex: 1 1 auto;
+  min-height: 0;
 }
+.levelTabs [role="tablist"] { flex-wrap: wrap; width: auto; }
+.levelTabs > [role="tabpanel"] { margin-top: var(--space-sm); }
+@media (max-width: 600px) { .wrap { padding: var(--space-sm); } .levelTabs [role="tab"] { padding-inline: var(--space-sm); } }
 
 .list {
   flex: 1 1 auto;

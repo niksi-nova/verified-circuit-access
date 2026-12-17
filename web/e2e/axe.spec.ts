@@ -24,8 +24,7 @@ test("The offline upload controls retain a selection and keep the picker availab
   await dropExample(page);
   await expect(page.getByText(/015.png selected/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Analyse selected image" })).toBeDisabled();
-  await page.getByRole("button", { name: "Example 015" }).click();
-  await expect(page.getByText(/Example 015 selected/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Example/ })).toHaveCount(0);
 });
 
 const THEMES = ["braille-press", "night-press"] as const;
@@ -75,7 +74,7 @@ for (const theme of THEMES) {
       test.skip(await engine.textContent() === "Engine offline",
         "The local analysis engine is offline; live reading and result require real inference.");
 
-      await page.getByRole("switch", { name: /Use the saved result/ }).click();
+      await expect(page.getByRole("switch", { name: /Use the saved result/ })).toHaveAttribute("aria-checked", "false");
 
       // Hold the first real job response while axe checks the reading view.
       // This works even when the CPU finishes before Chromium starts the scan.
@@ -87,8 +86,7 @@ for (const theme of THEMES) {
         await route.fulfill({ response });
       }, { times: 1 });
 
-      if (theme === "night-press") await dropExample(page);
-      else await page.getByRole("button", { name: "Example 015" }).click();
+      await dropExample(page);
       await expect(page).toHaveURL(/run=[a-f0-9]{64}&job=/);
       try {
         await expect(page.getByRole("heading", { name: "2. Reading the circuit" })).toBeVisible();

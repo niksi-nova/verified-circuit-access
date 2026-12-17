@@ -28,7 +28,7 @@ function matchesStatusFilter(filter: StatusFilter, status: ReviewStatus): boolea
   return status !== "teacher-confirmed";
 }
 
-export function LibraryList({ circuits }: { circuits: CircuitSummary[] }) {
+export function LibraryList({ circuits, embedded = false }: { circuits: CircuitSummary[]; embedded?: boolean }) {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [sortKey, setSortKey] = useState<SortKey>("id");
@@ -89,7 +89,7 @@ export function LibraryList({ circuits }: { circuits: CircuitSummary[] }) {
             <span>INDEX</span>
             <span>Braille Press</span>
           </div>
-          <h1 id="library-heading">Library</h1>
+          {embedded ? <h2 id="library-heading">Higher-level circuits</h2> : <h1 id="library-heading">Library</h1>}
           <p aria-live="polite" className={styles.liveCount}>
             Showing {filtered.length === 0 ? 0 : start + 1}–{Math.min(start + PAGE_SIZE, filtered.length)} of{" "}
             {filtered.length} · Up/Down &amp; Enter

@@ -30,6 +30,11 @@ bash scripts/start_demo.sh
 
 Open [the production demo](http://127.0.0.1:3017). Use `PORT=3018` before the
 launcher if 3017 is occupied. Ctrl-C stops the frontend and engine.
+Use `uv run python scripts/prepare_demo_images.py` to collect the local circuit
+images in `data/demo`, grouped into easy, medium, hard and higher-level folders.
+Drag these PNGs onto **Upload a circuit** during the demo. The home page links
+to upload and the unified library; the navbar keeps upload, library and settings
+within reach while reading. Dataset images remain local and are not committed.
 For development, run `uv run --extra train --extra api python scripts/serve_api.py`
 and `npm --prefix web run dev -- --hostname 127.0.0.1 --port 3017` in separate
 terminals. The Next.js proxy forwards API requests to the engine at
@@ -62,6 +67,48 @@ project-root `.env` and restart the API. `SARVAM_TRANSLATE_MODEL` defaults to
 the server. Translation responses that change protected IDs or values are
 rejected and the source text remains visible. No Gemini calls are used for
 translation. This does not replace a Kannada-speaking teacher's review.
+
+## Prepared lesson controls
+
+Prepared lessons offer saved voice selection, voice preview, a 0.5×–2× speed
+selector, and slower/faster buttons. Starting lesson playback also starts voice
+commands after browser microphone permission. Say play, continue, pause, slow,
+faster, next, previous or repeat; Kannada commands follow the selected language.
+Use **Stop listening** or turn off the voice-command checkbox to stop microphone
+capture. Browser recognition is used where available; otherwise short speech
+clips go to Sarvam using `SARVAM_API_KEY` and `SARVAM_STT_MODEL` (default `saaras:v4`).
+Recordings are not saved by this application.
+
+Each lesson downloads complete English/Kannada braille text as BRF. The tactile
+ZIP contains print-sized A4 or Letter SVG pages: a raised circuit schematic
+with braille part numbers and separate braille key pages. Print at 100% scale
+with appropriate tactile production equipment. Layouts are authored from the
+prepared lessons, with all 20 covered; they need teacher and tactile-specialist
+review before student use.
+
+**Ask about this lesson** opens a spoken or typed conversation. The server sends
+that lesson's original diagram, explanation, current passage and limited chat
+history to Gemini, using the existing `GEMINI_API_KEY` and `GEMINI_MODEL`. Answers
+use the selected language and may be read aloud. Opening the tutor pauses lesson
+playback and command listening; question listening stops before the answer is
+spoken. Closing the tutor stops its microphone/audio and cancels the pending
+request.
+
+## Uploaded circuit voice controls and tutor
+
+Uploaded results offer the same English/Kannada voice commands when **Start
+reading** or **Resume** is pressed. Listening stays on while narration is paused;
+use **Stop listening** or the checkbox in **Reading options** to switch it off.
+Switching results, language, or reader mode releases the microphone.
+
+**Ask about this circuit** opens a spoken or typed conversation for that saved
+upload. The server loads its original PNG/JPEG, extracted circuit, current
+explanation, confirmed labels and uncertainty flags, and passes that context to
+Gemini using the existing environment configuration. Answers do not change the
+analysis or certify the extracted connections. Opening the tutor pauses the
+reader and its command microphone; closing it releases the tutor microphone and
+audio. Press **Resume** to return to reading and voice commands. Conversations
+are kept only in the current interface session. Tactile generation is unchanged.
 
 ## System architecture
 

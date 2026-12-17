@@ -3,11 +3,12 @@
 import { Localized } from "@/lib/i18n/Localized";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { BrailleCell, DIVIDER_PATTERN } from "@/components/BrailleCell";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { ChevronLeftIcon } from "@/components/ui/icons";
+import { ChevronLeftIcon, SettingsIcon } from "@/components/ui/icons";
 import { useT } from "@/lib/i18n";
 import styles from "./ScreenHeader.module.css";
 
@@ -38,6 +39,7 @@ export function ScreenHeader({
   compactPreferences?: boolean;
 }) {
   const t = useT();
+  const pathname = usePathname();
   const preferences = (
     <div className={styles.right}>
       {extra}
@@ -83,12 +85,21 @@ export function ScreenHeader({
         {stamp}
       </div>
 
-      {compactPreferences ? (
-        <details className={styles.preferences}>
-          <summary>Preferences</summary>
-          {preferences}
-        </details>
-      ) : preferences}
+      <div className={styles.tools}>
+        <nav className={styles.navigation} aria-label="Circuit navigation">
+          {pathname !== "/" && pathname !== "/try" && <Link href="/try" className={styles.breadcrumbLink}>Upload a circuit</Link>}
+          {pathname !== "/" && pathname !== "/library" && <Link href="/library" className={styles.breadcrumbLink}>Library</Link>}
+          <Link href="/settings" className={styles.settingsLink} aria-label="Settings" title="Settings">
+            <SettingsIcon width={24} height={24} />
+          </Link>
+        </nav>
+        {compactPreferences ? (
+          <details className={styles.preferences}>
+            <summary>Preferences</summary>
+            {preferences}
+          </details>
+        ) : preferences}
+      </div>
     </header>
   )}</Localized>;
 }

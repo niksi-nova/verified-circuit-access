@@ -15,6 +15,7 @@
 
 .leftCol {
   flex: 1 1 55%;
+  overflow-y: auto;
   min-height: 0;
   min-width: 0;
   display: flex;
@@ -24,6 +25,7 @@
 
 .rightCol {
   flex: 1 1 45%;
+  overflow-y: auto;
   min-height: 0;
   min-width: 0;
   display: flex;
@@ -31,7 +33,7 @@
   gap: var(--space-sm);
 }
 
-.tabs {
+.leftCol > .tabs {
   min-height: 140px;
 }
 
@@ -94,3 +96,45 @@
     flex: 0 0 auto;
   }
 }
+
+.voiceField {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: var(--space-xs);
+  flex: 0 0 auto;
+}
+.voiceField select,
+.speedField select {
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius);
+  padding: var(--space-xs);
+}
+@media (max-width: 600px) {
+  .voiceField { grid-template-columns: minmax(0, 1fr) max-content; }
+  .voiceField label { grid-column: 1 / -1; }
+}
+
+.speedField {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 0 0 auto;
+}
+.speedField select { width: auto; }
+
+.voiceCommands { flex: 0 0 auto; }
+.voiceCommands summary { cursor: pointer; padding-block: var(--space-xs); font-weight: 700; }
+.voiceCommands p { margin: var(--space-xs) 0; font-size: .85rem; }
+.voiceCommands input { margin-right: var(--space-xs); }
+
+.voiceStatus { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); flex: 0 0 auto; }
+.voiceStatus p { margin: 0; font-size: .85rem; }
+
+.lessonAudio > div { flex-wrap: wrap; max-width: 100%; }

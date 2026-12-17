@@ -26,7 +26,7 @@ export function LessonScreen({
     <ScreenShell
       header={
         <ScreenHeader
-          back={{ href: "/lessons", label: "Lessons" }}
+          back={{ href: `/library?level=${lesson.level}`, label: "Library" }}
           title={title}
           stamp={<LessonStamp review={lesson.review} />}
         />

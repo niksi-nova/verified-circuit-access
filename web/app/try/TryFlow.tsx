@@ -3,7 +3,7 @@
 import { Localized } from "@/lib/i18n/Localized";
 
 import * as Switch from "@radix-ui/react-switch";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CircuitClient } from "@/components/circuit/CircuitClient";
 import switchStyles from "@/components/ui/Switch.module.css";
@@ -22,8 +22,6 @@ const STEPS = [
   { num: 3, label: "Result" },
 ];
 
-const EXAMPLE_DRAG_TYPE = "application/x-braille-press-example";
-const EXAMPLES = ["002", "003", "014", "015", "019", "085", "095"];
 const LAYERS = ["layer1", "layer2", "layer3", "all"];
 const STAGES: Record<string, string> = {
   read_image: "Reading the image",
@@ -74,11 +72,12 @@ function typicalDuration(runs: Run[]) {
 
 export function TryFlow() {
   const params = useSearchParams();
+  const router = useRouter();
   const run = params.get("run");
   const jobId = params.get("job");
   const engine = useEngineStatus();
   const [runs, setRuns] = useState<Run[]>([]);
-  const [useSaved, setUseSaved] = useState(true);
+  const [useSaved, setUseSaved] = useState(false);
   const [progress, setProgress] = useState<Job>();
   const [result, setResult] = useState<(Result & { run: string })>();
   const [pending, setPending] = useState<{ name: string; load: () => Promise<Blob> }>();
@@ -157,7 +156,7 @@ export function TryFlow() {
   }, [current]);
 
   async function submit(getImage: () => Promise<Blob>, saved: boolean) {
-    if (!ready || uploadInFlight.current || jobId) return;
+    if (uploadInFlight.current || jobId) return;
     uploadInFlight.current = true;
     setBusy(true);
     setError("");
@@ -166,6 +165,14 @@ export function TryFlow() {
     try {
       const image = await getImage();
       if (image.size > 10 * 1024 * 1024) throw new Error("The image is larger than 10 MB.");
+      const matchForm = new FormData();
+      matchForm.set("file", image);
+      const match = await api<{ lesson_id: string | null }>("lessons/match", { method: "POST", body: matchForm });
+      if (match.lesson_id) {
+        router.push(`/lessons/${encodeURIComponent(match.lesson_id)}`);
+        return;
+      }
+      if (!ready) return;
       const form = new FormData();
       form.set("file", image);
       form.set("use_saved", String(saved));
@@ -187,11 +194,7 @@ export function TryFlow() {
   function selectImage(name: string, load: () => Promise<Blob>) {
     setError("");
     setPending({ name, load });
-    if (ready) void submit(load, useSaved);
-  }
-
-  function selectExample(id: string) {
-    selectImage(`Example ${id}`, () => fetchImage(`/api/examples/${id}`));
+    void submit(load, useSaved);
   }
 
   async function fetchImage(url: string) {
@@ -319,8 +322,6 @@ export function TryFlow() {
                     selectImage(file.name, async () => file);
                     return;
                   }
-                  const example = event.dataTransfer.getData(EXAMPLE_DRAG_TYPE);
-                  if (EXAMPLES.includes(example)) selectExample(example);
                 }}
                 onPaste={(event) => {
                   const file = event.clipboardData.files[0];
@@ -357,23 +358,6 @@ export function TryFlow() {
               )}
 
               <div className={styles.scrollArea}>
-                <h3>Or try one of {EXAMPLES.length} example figures:</h3>
-                <ul className={styles.examples}>
-                  {EXAMPLES.map((id) => (
-                    <li key={id}>
-                      <button type="button" className={styles.exampleBtn} onClick={() => selectExample(id)}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={`/api/examples/${id}`} alt="" draggable
-                          onDragStart={(event) => {
-                            event.dataTransfer.effectAllowed = "copy";
-                            event.dataTransfer.setData(EXAMPLE_DRAG_TYPE, id);
-                          }}
-                          width={108} height={76} />
-                        Example {id}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
                 <div className={switchStyles.group}>
                   <Switch.Root id="use-saved" className={switchStyles.switchRoot} checked={useSaved} onCheckedChange={setUseSaved}>
                     <Switch.Thumb className={switchStyles.switchThumb} />

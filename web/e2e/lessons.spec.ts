@@ -149,6 +149,7 @@ test("lesson read aloud uses speech, advances, and pauses without loading media 
       current?.onend?.(new Event("end") as SpeechSynthesisEvent);
     });
   });
+  await page.route("**/api/narration/voices", (route) => route.fulfill({ json: [] }));
   await page.goto("/lessons/easy-01-basic-closed-circuit");
   await page.getByRole("button", { name: "Start", exact: true }).click();
   const speaking = page.getByRole("region", { name: "Now speaking" }).getByRole("status");

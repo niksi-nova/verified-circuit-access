@@ -2,7 +2,7 @@
 
 import { Localized } from "@/lib/i18n/Localized";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Tabs } from "@/components/ui/Tabs";
 import { LessonStamp } from "@/components/lessons/LessonStamp";
@@ -17,8 +17,10 @@ const LEVEL_LABELS: Record<LessonLevel, string> = {
   hard: "Hard",
 };
 
-export function LessonsList({ lessonsByLevel }: { lessonsByLevel: Record<LessonLevel, Lesson[]> }) {
-  const [level, setLevel] = useState<LessonLevel>("easy");
+export function LessonsList({ lessonsByLevel, higherContent, higherCount = 0, initialLevel = "easy" }: {
+  lessonsByLevel: Record<LessonLevel, Lesson[]>; higherContent?: ReactNode; higherCount?: number; initialLevel?: LessonLevel | "higher";
+}) {
+  const [level, setLevel] = useState<LessonLevel | "higher">(initialLevel);
   const { locale } = useI18n();
   const levels: LessonLevel[] = ["easy", "medium", "hard"];
 
@@ -28,8 +30,15 @@ export function LessonsList({ lessonsByLevel }: { lessonsByLevel: Record<LessonL
         className={styles.levelTabs}
         label="Lesson level"
         value={level}
-        onValueChange={(v) => setLevel(v as LessonLevel)}
-        items={levels.map((lvl) => ({
+        onValueChange={(v) => {
+          setLevel(v as LessonLevel | "higher");
+          if (higherContent) {
+            const url = new URL(window.location.href);
+            url.searchParams.set("level", v);
+            window.history.replaceState(null, "", url);
+          }
+        }}
+        items={[...levels.map((lvl) => ({
           value: lvl,
           label: `${LEVEL_LABELS[lvl]} ${lessonsByLevel[lvl].length}`,
           content:
@@ -47,7 +56,7 @@ export function LessonsList({ lessonsByLevel }: { lessonsByLevel: Record<LessonL
                 ))}
               </ul>
             ),
-        }))}
+        })), ...(higherContent ? [{ value: "higher", label: `Higher-level circuits ${higherCount}`, content: higherContent }] : [])]}
       />
     </div>
   )}</Localized>;

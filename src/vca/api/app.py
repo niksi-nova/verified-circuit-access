@@ -13,6 +13,7 @@ from contextlib import asynccontextmanager
 from functools import lru_cache
 from importlib.metadata import version
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
@@ -24,6 +25,7 @@ from vca.api.storage import MAX_UPLOAD_BYTES, RunStore, UploadError, validate_up
 from vca.explain.build import text_layers
 from vca.explain.student import VERSION, explain_record
 from vca.outputs.braille import braille_output
+from vca.outputs.lessons import get_lesson, lesson_text
 from vca.outputs.localization import translate_text
 from vca.outputs.narration import render_narration, system_voices
 from vca.outputs.spice import SpiceRequest, available, simulate
@@ -101,6 +103,19 @@ def health():
     if state.engine_error:
         body["error"] = state.engine_error
     return body
+
+
+@app.post("/api/lessons/match")
+async def match_uploaded_lesson(file: UploadFile = File(...)):
+    from vca.outputs.lesson_match import match_lesson
+
+    data = await file.read(MAX_UPLOAD_BYTES + 1)
+    try:
+        validate_upload(data)
+        lesson_id = match_lesson(data)
+    except UploadError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+    return {"lesson_id": lesson_id}
 
 
 @app.post("/api/analyze")
@@ -389,4 +404,183 @@ def kannada_braille(payload: LocalizedBrailleRequest):
         raise HTTPException(
             status_code=503,
             detail="Kannada braille is unavailable on this installation.",
+        ) from None
+
+
+@app.get("/api/lessons/{lesson_id}/braille")
+def lesson_braille(lesson_id: str, lang: Literal["en", "kn"] = "en"):
+    try:
+        lesson = get_lesson(lesson_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Unknown lesson.") from None
+    try:
+        from vca.outputs.braille import translate
+
+        result = translate(
+            lesson_text(lesson, lang), "kn.tbl" if lang == "kn" else None
+        )
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        raise HTTPException(
+            status_code=503, detail="Braille is unavailable on this installation."
+        ) from None
+    return Response(
+        result["brf"],
+        media_type="application/octet-stream",
+        headers={
+            "Content-Disposition": f'attachment; filename="{lesson_id}-{lang}.brf"',
+        },
+    )
+
+
+@app.get("/api/lessons/{lesson_id}/tactile")
+def lesson_tactile(
+    lesson_id: str,
+    lang: Literal["en", "kn"] = "en",
+    page_size: Literal["A4", "Letter"] = "A4",
+):
+    from vca.outputs.lesson_tactile import tactile_bundle
+
+    try:
+        lesson = get_lesson(lesson_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Unknown lesson.") from None
+    try:
+        bundle = tactile_bundle(lesson, lang, page_size)
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        raise HTTPException(
+            status_code=503, detail="The tactile lesson diagram is unavailable."
+        ) from None
+    return Response(
+        bundle,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": (
+                f'attachment; filename="{lesson_id}-{lang}-{page_size}-tactile.zip"'
+            ),
+        },
+    )
+
+
+@app.post("/api/lessons/speech/transcribe")
+async def lesson_transcription(
+    file: UploadFile = File(...), lang: Literal["en", "kn"] = Form("en")
+):
+    from starlette.concurrency import run_in_threadpool
+
+    from vca.outputs.lesson_speech import transcribe
+
+    audio = await file.read(2 * 1024 * 1024 + 1)
+    await file.close()
+    mime = (file.content_type or "").split(";")[0]
+    if len(audio) > 2 * 1024 * 1024 or not audio:
+        raise HTTPException(
+            status_code=413, detail="Microphone clip is empty or too large."
+        )
+    try:
+        text = await run_in_threadpool(transcribe, audio, mime, lang)
+    except (OSError, ValueError, RuntimeError, KeyError):
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Speech transcription is unavailable. "
+                "Use the lesson controls or type your question."
+            ),
+        ) from None
+    return {"transcript": text}
+
+
+class DiagramChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    text: str = Field(min_length=1, max_length=10000)
+
+
+class DiagramChatRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+    lang: Literal["en", "kn"] = "en"
+    history: list[DiagramChatMessage] = Field(default_factory=list, max_length=8)
+    current_text: str = Field(default="", max_length=5000)
+
+    @field_validator("question")
+    @classmethod
+    def question_not_blank(cls, question: str) -> str:
+        if not question.strip():
+            raise ValueError("Question cannot be blank")
+        return question.strip()
+
+
+@app.post("/api/runs/{run_id}/chat")
+def circuit_chat(run_id: str, payload: DiagramChatRequest):
+    from vca.outputs.diagram_chat import answer_from_context
+
+    store, meta = _saved_run(run_id)
+    record = store.load_result(run_id)
+    if record is None:
+        raise HTTPException(
+            status_code=404, detail="This saved analysis was not found."
+        )
+    extension = meta.get("extension")
+    if extension not in {"png", "jpg"}:
+        raise HTTPException(
+            status_code=404, detail="The uploaded diagram was not found."
+        )
+    image = store.input_path(run_id, extension)
+    if not image.is_file() or image.stat().st_size > MAX_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=404, detail="The uploaded diagram was not found."
+        )
+    try:
+        record = _public_result(record, run_id)
+        context = {
+            "run_id": run_id,
+            "components": record.get("components", []),
+            "netlist": record.get("netlist"),
+            "explanation": record.get("student_explanation")
+            or record.get("explanation"),
+            "confirmed_labels": record.get("confirmed_labels", {}),
+            "flags": record.get("flags"),
+            "verification_note": record.get("verification_note"),
+            "current_passage": payload.current_text,
+        }
+        result = answer_from_context(
+            context,
+            image.read_bytes(),
+            "image/png" if extension == "png" else "image/jpeg",
+            [part["id"] for part in record.get("components", [])],
+            payload.question,
+            payload.lang,
+            [message.model_dump() for message in payload.history],
+        )
+        return dict(result, run_id=run_id)
+    except (OSError, ValueError, RuntimeError, KeyError, IndexError, TypeError):
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "The circuit tutor is unavailable. "
+                "Please try again or ask your teacher."
+            ),
+        ) from None
+
+
+@app.post("/api/lessons/{lesson_id}/chat")
+def lesson_chat(lesson_id: str, payload: DiagramChatRequest):
+    from vca.outputs.lesson_chat import answer_question
+
+    try:
+        get_lesson(lesson_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Unknown lesson.") from None
+    try:
+        return answer_question(
+            lesson_id,
+            payload.question.strip(),
+            payload.lang,
+            [message.model_dump() for message in payload.history],
+            payload.current_text,
+        )
+    except (OSError, ValueError, RuntimeError, KeyError, IndexError, TypeError):
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "The lesson tutor is unavailable. Please try again or ask your teacher."
+            ),
         ) from None

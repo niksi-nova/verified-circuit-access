@@ -1,6 +1,7 @@
 .book {
   flex: 1 1 auto;
   min-height: 0;
+  min-width: 0;
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   gap: var(--space-md);
@@ -27,6 +28,7 @@
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--color-surface-low) 95%, transparent);
   min-height: 0;
+  min-width: 0;
 }
 
 .runningHeader {
@@ -44,7 +46,7 @@
   color: var(--color-ink-muted);
 }
 
-.leftPage h1 {
+.leftPage h1, .leftPage h2 {
   margin: var(--space-xs) 0 0;
   font-size: 1.4rem;
 }
@@ -76,6 +78,8 @@
 
 .field input,
 .field select {
+  min-width: 0;
+  width: 100%;
   font-family: var(--font-body);
   font-size: 1rem;
   min-height: 48px;
@@ -88,7 +92,7 @@
 
 .statusTabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-xs);
   padding: var(--space-xs);
   border: 2px solid var(--color-outline);
@@ -239,4 +243,11 @@
 .pageIndicator {
   font-family: var(--font-mono);
   color: var(--color-ink);
+}
+
+@media (max-width: 600px) {
+  .leftPage, .rightPage { padding: var(--space-sm); }
+  .runningHeader, .rightPageHeader, .folioFooter, .row, .pagination { flex-wrap: wrap; gap: var(--space-xs); }
+  .statusTabs { grid-template-columns: 1fr; }
+  .rowMain { flex-basis: 55%; }
 }
