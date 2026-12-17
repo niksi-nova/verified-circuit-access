@@ -13,6 +13,9 @@ import { summarizeCircuit } from "@/lib/circuitSummary";
 import { followTheWireOrder } from "@/lib/followTheWire";
 import { useI18n, useT } from "@/lib/i18n";
 import { useLessonAudio } from "@/lib/lessons/useLessonAudio";
+import { useSpeechInput } from "@/lib/lessons/useSpeechInput";
+import { parseLessonCommand } from "@/lib/lessons/voiceCommands";
+import { DiagramChatbot } from "@/components/DiagramChatbot";
 import { plainName } from "@/lib/plainNames";
 import { isTypingTarget } from "@/lib/shortcuts";
 import type { Circuit, ExplanationSentence, ReviewStatus } from "@/lib/types";
@@ -93,6 +96,27 @@ export function ReaderMode({
   const pausedSpeech = useRef(false);
   const continueReading = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [voiceCommandsEnabled, setVoiceCommandsEnabled] = useState(true);
+  const [lastCommand, setLastCommand] = useState("");
+  const [chatOpen, setChatOpen] = useState(false);
+  const runId = circuit.image_url?.match(/^\/api\/runs\/([a-f0-9]{64})\/image(?:\?|$)/)?.[1];
+  const voiceInput = useSpeechInput(locale, handleVoiceCommand, true, (text) => parseLessonCommand(text) !== null);
+  const { stop: stopVoice } = voiceInput;
+
+  function handleVoiceCommand(transcript: string) {
+    if (!voiceCommandsEnabled || chatOpen) return;
+    const command = parseLessonCommand(transcript);
+    if (!command) return;
+    setLastCommand(transcript);
+    if (command === "pause" && (audio.playing || waiting)) playPause();
+    else if (command === "play" && !audio.playing && !waiting) playPause();
+    else if (command === "slower") changeRate(-RATE_STEP);
+    else if (command === "faster") changeRate(RATE_STEP);
+    else if (command === "next") goTo((followIndex ?? -1) + 1, { andSpeak: audio.playing || waiting });
+    else if (command === "previous") goTo((followIndex ?? 1) - 1, { andSpeak: audio.playing || waiting });
+    else if (command === "repeat") repeat();
+    else if (command === "stop-listening") { setVoiceCommandsEnabled(false); voiceInput.stop(); }
+  }
 
   useEffect(() => {
     // Collapse the picture by default on narrow screens so "Now speaking"
@@ -145,6 +169,7 @@ export function ReaderMode({
   }, [narration, play, stop, prefetch, clearAdvance, locale]);
 
   function playPause() {
+    if (!audio.playing && !waiting && voiceCommandsEnabled && !chatOpen) void voiceInput.start();
     if (audio.playing || waiting) {
       pausedSpeech.current = audio.playing;
       continueReading.current = false;
@@ -194,15 +219,20 @@ export function ReaderMode({
     setWaiting(false);
     pendingIndex.current = null;
     pausedSpeech.current = false;
+    continueReading.current = false;
+    setChatOpen(false);
+    setLastCommand("");
+    stopVoice();
     return () => {
       if (advanceTimer.current !== null) clearTimeout(advanceTimer.current);
       stop();
+      stopVoice();
     };
-  }, [stop, circuit.id, circuit.image_url, circuit.student_explanation?.text_sha256, circuit.student_explanation?.text]);
+  }, [stop, stopVoice, locale, circuit.id, circuit.image_url, circuit.student_explanation?.text_sha256, circuit.student_explanation?.text]);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (shortcutsDisabled || isTypingTarget(e.target)) return;
+      if (shortcutsDisabled || chatOpen || isTypingTarget(e.target)) return;
       if (e.key === "1") setTab("overview");
       else if (e.key === "2") setTab("blocks");
       else if (e.key === "3") setTab("details");
@@ -265,10 +295,31 @@ export function ReaderMode({
         <Button variant="secondary" onClick={() => goTo((followIndex ?? -1) + 1, { andSpeak: audio.playing || waiting })}
           disabled={followIndex !== null && followIndex >= narration.length - 1}>Next part</Button>
         <BrailleDownload circuit={circuit} />
+        {runId && <DiagramChatbot key={`${runId}:${locale}:${circuit.student_explanation?.text_sha256 ?? circuit.student_explanation?.text ?? ""}`}
+          uploaded contextId={runId} endpoint={`/api/runs/${runId}/chat`}
+          title={`Circuit ${circuit.id}`} currentText={announcement} rate={audio.rate}
+          onOpen={() => {
+            setChatOpen(true); voiceInput.stop();
+            pausedSpeech.current = audio.playing;
+            continueReading.current = false; clearAdvance(); audio.pause();
+          }} onClose={() => setChatOpen(false)} />}
 
       </div>
+      {voiceInput.listening && <div className={styles.optionActions}>
+        <span role="status">Listening for voice commands</span>
+        <Button variant="secondary" onClick={() => { setVoiceCommandsEnabled(false); voiceInput.stop(); }}>Stop listening</Button>
+      </div>}
+      {voiceInput.error && <p role="alert">{voiceInput.error}</p>}
       <details className={styles.readingOptions}>
         <summary>Reading options</summary>
+        <label><input type="checkbox" checked={voiceCommandsEnabled} onChange={(event) => {
+          setVoiceCommandsEnabled(event.target.checked);
+          if (!event.target.checked) voiceInput.stop();
+          else if (audio.playing || waiting) void voiceInput.start();
+        }} /> Listen when I play the explanation</label>
+        <p>Say play, pause, continue, slow, faster, next or repeat in English or Kannada. The command language follows the reading language.</p>
+        <p>Microphone audio uses browser speech recognition, or Sarvam transcription when browser recognition is unavailable.</p>
+        {lastCommand && <p>Last command: {lastCommand}</p>}
           <div className={styles.voiceField}>
             <label htmlFor={voiceSelectId}>Reading voice</label>
             <select id={voiceSelectId} value={audio.selectedVoiceId}

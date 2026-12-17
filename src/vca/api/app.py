@@ -476,15 +476,15 @@ async def lesson_transcription(
     return {"transcript": text}
 
 
-class LessonChatMessage(BaseModel):
+class DiagramChatMessage(BaseModel):
     role: Literal["user", "assistant"]
     text: str = Field(min_length=1, max_length=10000)
 
 
-class LessonChatRequest(BaseModel):
+class DiagramChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     lang: Literal["en", "kn"] = "en"
-    history: list[LessonChatMessage] = Field(default_factory=list, max_length=8)
+    history: list[DiagramChatMessage] = Field(default_factory=list, max_length=8)
     current_text: str = Field(default="", max_length=5000)
 
     @field_validator("question")
@@ -495,8 +495,61 @@ class LessonChatRequest(BaseModel):
         return question.strip()
 
 
+@app.post("/api/runs/{run_id}/chat")
+def circuit_chat(run_id: str, payload: DiagramChatRequest):
+    from vca.outputs.diagram_chat import answer_from_context
+
+    store, meta = _saved_run(run_id)
+    record = store.load_result(run_id)
+    if record is None:
+        raise HTTPException(
+            status_code=404, detail="This saved analysis was not found."
+        )
+    extension = meta.get("extension")
+    if extension not in {"png", "jpg"}:
+        raise HTTPException(
+            status_code=404, detail="The uploaded diagram was not found."
+        )
+    image = store.input_path(run_id, extension)
+    if not image.is_file() or image.stat().st_size > MAX_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=404, detail="The uploaded diagram was not found."
+        )
+    try:
+        record = _public_result(record, run_id)
+        context = {
+            "run_id": run_id,
+            "components": record.get("components", []),
+            "netlist": record.get("netlist"),
+            "explanation": record.get("student_explanation")
+            or record.get("explanation"),
+            "confirmed_labels": record.get("confirmed_labels", {}),
+            "flags": record.get("flags"),
+            "verification_note": record.get("verification_note"),
+            "current_passage": payload.current_text,
+        }
+        result = answer_from_context(
+            context,
+            image.read_bytes(),
+            "image/png" if extension == "png" else "image/jpeg",
+            [part["id"] for part in record.get("components", [])],
+            payload.question,
+            payload.lang,
+            [message.model_dump() for message in payload.history],
+        )
+        return dict(result, run_id=run_id)
+    except (OSError, ValueError, RuntimeError, KeyError, IndexError, TypeError):
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "The circuit tutor is unavailable. "
+                "Please try again or ask your teacher."
+            ),
+        ) from None
+
+
 @app.post("/api/lessons/{lesson_id}/chat")
-def lesson_chat(lesson_id: str, payload: LessonChatRequest):
+def lesson_chat(lesson_id: str, payload: DiagramChatRequest):
     from vca.outputs.lesson_chat import answer_question
 
     try:

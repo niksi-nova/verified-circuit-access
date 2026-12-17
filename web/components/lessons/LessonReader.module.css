@@ -33,7 +33,7 @@
   gap: var(--space-sm);
 }
 
-.tabs {
+.leftCol > .tabs {
   min-height: 140px;
 }
 

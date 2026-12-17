@@ -223,7 +223,9 @@ test(`lesson voice input falls back to Sarvam clips and releases the microphone 
   }, speechMode);
   await page.route("**/api/lessons/speech/transcribe", async (route) => {
     const body = route.request().postDataBuffer()!;
-    expect(body.length).toBeGreaterThan(500);
+    // Opus size varies with browser scheduling and compression. Verify the
+    // actual WebM container rather than an arbitrary multipart byte count.
+    expect(body.indexOf(Buffer.from([0x1a, 0x45, 0xdf, 0xa3]))).toBeGreaterThan(0);
     expect(body.toString()).toContain("audio/webm");
     await route.fulfill({ json: { transcript: "pause" } });
   });

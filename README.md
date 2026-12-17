@@ -87,7 +87,23 @@ history to Gemini, using the existing `GEMINI_API_KEY` and `GEMINI_MODEL`. Answe
 use the selected language and may be read aloud. Opening the tutor pauses lesson
 playback and command listening; question listening stops before the answer is
 spoken. Closing the tutor stops its microphone/audio and cancels the pending
-request. This feature is available only in prepared lessons.
+request.
+
+## Uploaded circuit voice controls and tutor
+
+Uploaded results offer the same English/Kannada voice commands when **Start
+reading** or **Resume** is pressed. Listening stays on while narration is paused;
+use **Stop listening** or the checkbox in **Reading options** to switch it off.
+Switching results, language, or reader mode releases the microphone.
+
+**Ask about this circuit** opens a spoken or typed conversation for that saved
+upload. The server loads its original PNG/JPEG, extracted circuit, current
+explanation, confirmed labels and uncertainty flags, and passes that context to
+Gemini using the existing environment configuration. Answers do not change the
+analysis or certify the extracted connections. Opening the tutor pauses the
+reader and its command microphone; closing it releases the tutor microphone and
+audio. Press **Resume** to return to reading and voice commands. Conversations
+are kept only in the current interface session. Tactile generation is unchanged.
 
 ## System architecture
 
